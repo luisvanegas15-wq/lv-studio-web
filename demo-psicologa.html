@@ -11,6 +11,7 @@
 <style>
 :root{--bg:#F7F5F0;--card:#fff;--green:#4E7A5A;--green2:#3D6248;--soft:#E3ECE2;--txt:#24302A;--mut:#6B756E;--line:#E2DED5;--amb:#E9A23B;--red:#C2410C;--wa:#22C55E}
 *{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none !important}
 html{scroll-behavior:smooth}
 body{font-family:'Poppins',sans-serif;background:var(--bg);color:var(--txt);line-height:1.6}
 a{color:inherit;text-decoration:none}
@@ -186,7 +187,7 @@ footer a{color:var(--green);font-weight:600;cursor:pointer}
       <form class="login" id="fLogin">
         <label>Correo<input type="email" id="lEmail" required autocomplete="username"></label>
         <label>Contraseña<input type="password" id="lPass" required autocomplete="current-password"></label>
-        <button class="btn btn-g" type="submit">Entrar</button>
+        <button class="btn btn-g" type="submit" id="btnEntrar">Entrar</button>
         <div class="msg" id="lMsg"></div>
       </form>
 
@@ -349,19 +350,30 @@ if (location.hash === "#panel") $("panel").hidden = false;
 $("fLogin").addEventListener("submit", async e => {
   e.preventDefault();
   const m = $("lMsg"); m.className = "msg"; m.textContent = "";
+  const btn = $("btnEntrar"); btn.disabled = true; btn.textContent = "Entrando…";
   const { error } = await db.auth.signInWithPassword({ email: $("lEmail").value.trim(), password: $("lPass").value });
+  btn.disabled = false; btn.textContent = "Entrar";
+  $("lPass").value = ""; // la contraseña nunca queda escrita en pantalla
   if (error) { m.className = "msg err"; m.textContent = "Correo o contraseña incorrectos."; return; }
   mostrarPanel();
 });
 
-$("salir").onclick = async () => { await db.auth.signOut(); $("dash").hidden = true; $("fLogin").hidden = false; };
+$("salir").onclick = async () => {
+  await db.auth.signOut();
+  $("fLogin").reset();
+  $("lista").innerHTML = "";
+  $("dash").hidden = true;
+  $("fLogin").hidden = false;
+};
 $("recargar").onclick = () => cargarCitas();
 
 async function mostrarPanel() {
   const { data } = await db.auth.getUser();
   if (!data.user) return;
   $("who").textContent = data.user.email;
-  $("fLogin").hidden = true; $("dash").hidden = false;
+  $("fLogin").reset();
+  $("fLogin").hidden = true;
+  $("dash").hidden = false;
   cargarCitas();
 }
 
