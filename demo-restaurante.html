@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>La Buena Mesa · Demo LV Studio</title>
+<meta name="description" content="Restaurante La Buena Mesa: comida colombiana, reservas y domicilios. Página de ejemplo creada por LV Studio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#FFF8EE;--card:#FFFFFF;--dark:#2B1A12;--terra:#C2410C;--gold:#E9A23B;--mut:#7A6A5E;--line:#EADFD0;--green:#22C55E}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Poppins',sans-serif;background:var(--cream);color:var(--dark);line-height:1.6}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+.serif{font-family:'Playfair Display',serif}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 26px;border-radius:999px;font-weight:600;font-size:16px;border:none;cursor:pointer;font-family:inherit}
+.btn-terra{background:var(--terra);color:#fff}
+.btn-gold{background:var(--gold);color:var(--dark)}
+.btn-wa{background:var(--green);color:#fff}
+.btn-out{border:2px solid rgba(255,255,255,.6);color:#fff}
+/* Franja demo */
+.demo-bar{background:#8B7CF6;color:#fff;font-size:13px;text-align:center;padding:9px 14px;font-weight:500}
+.demo-bar a{font-weight:700;text-decoration:underline}
+/* Nav */
+nav{position:sticky;top:0;z-index:30;background:rgba(255,248,238,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:14px}
+.logo{font-family:'Playfair Display';font-size:22px;font-weight:700;white-space:nowrap}
+.logo i{color:var(--terra)}
+.menu-links{display:flex;gap:20px;font-size:15px;font-weight:500;overflow-x:auto}
+.menu-links a{white-space:nowrap;color:var(--mut)}
+.menu-links a:hover{color:var(--terra)}
+@media(max-width:700px){.menu-links{display:none}}
+/* Hero */
+.hero{color:#fff;padding:90px 0 80px;background:
+ linear-gradient(180deg,rgba(43,26,18,.55),rgba(43,26,18,.9)),
+ radial-gradient(circle at 75% 35%,#8a3b12 0,#4a200c 45%,#2B1A12 80%)}
+.hero small{color:var(--gold);letter-spacing:3px;font-weight:600;font-size:13px}
+.hero h1{font-size:clamp(44px,9vw,84px);line-height:1.05;margin:10px 0 6px}
+.hero h1 i{color:var(--gold)}
+.hero p{max-width:520px;color:#F1E4D6;font-size:17px}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.badges span{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);padding:7px 14px;border-radius:999px;font-size:13px}
+/* Secciones */
+section{padding:70px 0}
+.st{text-align:center;margin-bottom:30px}
+.st small{color:var(--terra);font-weight:600;letter-spacing:2px;font-size:13px}
+.st h2{font-size:clamp(34px,6vw,50px);line-height:1.1}
+.st p{color:var(--mut);margin-top:6px}
+/* Menú */
+.tabs{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:26px}
+.tab{padding:10px 20px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-weight:600;font-size:15px;cursor:pointer;font-family:inherit;color:var(--dark)}
+.tab.on{background:var(--dark);color:#fff;border-color:var(--dark)}
+.items{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+@media(max-width:720px){.items{grid-template-columns:1fr}}
+.item{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px;display:flex;justify-content:space-between;gap:14px}
+.item b{font-size:17px}
+.item small{display:block;color:var(--mut);font-size:14px}
+.item .p{font-family:'Playfair Display';font-weight:700;font-size:20px;color:var(--terra);white-space:nowrap}
+.cat{display:none}.cat.on{display:grid}
+/* Galería */
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:720px){.gal{grid-template-columns:1fr 1fr}}
+.ph{aspect-ratio:1;border-radius:20px;display:flex;align-items:flex-end;padding:16px;color:#fff;font-weight:600;font-size:15px;position:relative;overflow:hidden}
+.ph:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(0,0,0,.6))}
+.ph span{position:relative}
+.ph.big{grid-column:span 2;aspect-ratio:auto}
+@media(max-width:720px){.ph.big{grid-column:span 2;aspect-ratio:2/1}}
+.c1{background:radial-gradient(circle at 30% 30%,#E9A23B,#8a3b12)}
+.c2{background:radial-gradient(circle at 70% 30%,#7BAA4F,#2F5A1E)}
+.c3{background:radial-gradient(circle at 40% 60%,#F2C14E,#B4561C)}
+.c4{background:radial-gradient(circle at 60% 40%,#D9663A,#5A1F0B)}
+.c5{background:radial-gradient(circle at 30% 70%,#F4E1C1,#B98B5A)}
+.c6{background:radial-gradient(circle at 50% 50%,#9C4A2B,#2B1A12)}
+.gnote{text-align:center;color:var(--mut);font-size:13px;margin-top:12px}
+/* Contacto */
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+@media(max-width:820px){.contact{grid-template-columns:1fr}}
+.box{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px}
+.box h3{font-family:'Playfair Display';font-size:24px;margin-bottom:12px}
+.info{display:flex;flex-direction:column;gap:12px;margin-bottom:16px}
+.info div{display:flex;gap:12px;align-items:flex-start;font-size:15px}
+.info svg{width:22px;height:22px;flex:none;stroke:var(--terra);margin-top:2px}
+.map{width:100%;height:240px;border:0;border-radius:16px}
+form{display:flex;flex-direction:column;gap:12px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label{font-size:13px;font-weight:600;color:var(--mut);display:flex;flex-direction:column;gap:5px}
+input,select,textarea{font-family:inherit;font-size:15px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--cream);color:var(--dark)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--terra)}
+textarea{resize:vertical;min-height:80px}
+.ok{display:none;background:#E9F8EF;color:#166534;border-radius:12px;padding:12px;font-size:14px}
+/* Footer */
+footer{background:var(--dark);color:#D9C9B8;text-align:center;padding:34px 20px;font-size:14px}
+footer .logo{color:#fff;margin-bottom:6px}
+footer a{color:var(--gold);font-weight:600}
+.float{position:fixed;right:18px;bottom:18px;width:60px;height:60px;border-radius:50%;background:var(--green);display:grid;place-items:center;box-shadow:0 8px 28px rgba(34,197,94,.45);z-index:40}
+.float svg{width:30px;height:30px}
+</style>
+</head>
+<body>
+
+<div class="demo-bar">Página de ejemplo creada por LV Studio · Plan Negocio · <a data-wa="Hola LV Studio, vi la demo del RESTAURANTE y quiero una página así para mi negocio.">Quiero una así</a></div>
+
+<nav>
+  <div class="wrap">
+    <a href="#inicio" class="logo">La Buena <i>Mesa</i></a>
+    <div class="menu-links">
+      <a href="#inicio">Inicio</a><a href="#menu">Menú</a><a href="#galeria">Galería</a><a href="#contacto">Contacto</a>
+    </div>
+    <a href="#contacto" class="btn btn-terra" style="padding:9px 18px;font-size:14px">Reservar</a>
+  </div>
+</nav>
+
+<!-- 1. INICIO -->
+<header class="hero" id="inicio">
+  <div class="wrap">
+    <small>COCINA COLOMBIANA · PALMIRA</small>
+    <h1 class="serif">Sabor que <i>enamora</i></h1>
+    <p>Platos caseros hechos con ingredientes frescos del Valle. Ven a disfrutar en familia o pide a domicilio.</p>
+    <div class="cta">
+      <a href="#menu" class="btn btn-gold">Ver menú</a>
+      <a class="btn btn-out" data-wa="Hola, vi la demo de La Buena Mesa. Quiero hacer un pedido a domicilio.">Pedir a domicilio</a>
+    </div>
+    <div class="badges"><span>🍽 Almuerzos ejecutivos</span><span>🛵 Domicilios</span><span>🎉 Eventos</span><span>🅿 Parqueadero</span></div>
+  </div>
+</header>
+
+<!-- 2. MENÚ -->
+<section id="menu">
+  <div class="wrap">
+    <div class="st"><small>NUESTRA CARTA</small><h2 class="serif">Menú</h2><p>Precios de referencia en pesos colombianos.</p></div>
+    <div class="tabs">
+      <button class="tab on" data-cat="entradas">Entradas</button>
+      <button class="tab" data-cat="fuertes">Platos fuertes</button>
+      <button class="tab" data-cat="bebidas">Bebidas</button>
+      <button class="tab" data-cat="postres">Postres</button>
+    </div>
+    <div class="items cat on" id="entradas">
+      <div class="item"><div><b>Empanadas x3</b><small>Con ají de la casa</small></div><div class="p">$9.000</div></div>
+      <div class="item"><div><b>Patacón con hogao</b><small>Plátano verde crocante</small></div><div class="p">$12.000</div></div>
+      <div class="item"><div><b>Ceviche de camarón</b><small>Con galletas y aguacate</small></div><div class="p">$22.000</div></div>
+      <div class="item"><div><b>Chicharrón con arepa</b><small>Para compartir</small></div><div class="p">$16.000</div></div>
+    </div>
+    <div class="items cat" id="fuertes">
+      <div class="item"><div><b>Bandeja paisa</b><small>Frijoles, chicharrón, carne molida, huevo, arroz y aguacate</small></div><div class="p">$32.000</div></div>
+      <div class="item"><div><b>Churrasco 350 g</b><small>Con papa a la francesa y ensalada</small></div><div class="p">$45.000</div></div>
+      <div class="item"><div><b>Pechuga a la plancha</b><small>Con arroz, ensalada y patacón</small></div><div class="p">$28.000</div></div>
+      <div class="item"><div><b>Sancocho de gallina</b><small>Solo fines de semana</small></div><div class="p">$26.000</div></div>
+    </div>
+    <div class="items cat" id="bebidas">
+      <div class="item"><div><b>Limonada de coco</b><small>La favorita de la casa</small></div><div class="p">$9.000</div></div>
+      <div class="item"><div><b>Jugo natural</b><small>En agua o en leche</small></div><div class="p">$7.000</div></div>
+      <div class="item"><div><b>Gaseosa</b><small>Personal</small></div><div class="p">$5.000</div></div>
+      <div class="item"><div><b>Cerveza nacional</b><small>Fría</small></div><div class="p">$6.000</div></div>
+    </div>
+    <div class="items cat" id="postres">
+      <div class="item"><div><b>Tres leches</b><small>Receta de la abuela</small></div><div class="p">$10.000</div></div>
+      <div class="item"><div><b>Brownie con helado</b><small>Tibio, con salsa de chocolate</small></div><div class="p">$12.000</div></div>
+      <div class="item"><div><b>Arroz con leche</b><small>Con canela</small></div><div class="p">$8.000</div></div>
+      <div class="item"><div><b>Postre de natas</b><small>Tradicional vallecaucano</small></div><div class="p">$9.000</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. GALERÍA -->
+<section id="galeria" style="background:#fff">
+  <div class="wrap">
+    <div class="st"><small>MOMENTOS</small><h2 class="serif">Galería</h2></div>
+    <div class="gal">
+      <div class="ph big c1"><span>Churrasco a la parrilla</span></div>
+      <div class="ph c2"><span>Ensaladas frescas</span></div>
+      <div class="ph c3"><span>Empanadas</span></div>
+      <div class="ph c4"><span>Bandeja paisa</span></div>
+      <div class="ph c5"><span>Postres caseros</span></div>
+    </div>
+    <p class="gnote">En la página del cliente aquí van las fotos reales de su restaurante.</p>
+  </div>
+</section>
+
+<!-- 4. CONTACTO -->
+<section id="contacto">
+  <div class="wrap">
+    <div class="st"><small>VISÍTANOS</small><h2 class="serif">Contacto y reservas</h2></div>
+    <div class="contact">
+      <div class="box">
+        <h3>Dónde estamos</h3>
+        <div class="info">
+          <div><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Calle 30 # 25-40, Palmira, Valle<br><small style="color:var(--mut)">Dirección de ejemplo para la demo</small></span></div>
+          <div><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Lun a Sáb: 11:00 a. m. – 9:00 p. m.<br>Dom y festivos: 11:00 a. m. – 5:00 p. m.</span></div>
+        </div>
+        <iframe class="map" src="https://maps.google.com/maps?q=Palmira%2C%20Valle%20del%20Cauca&z=14&output=embed" loading="lazy" title="Mapa de ubicación"></iframe>
+      </div>
+      <div class="box">
+        <h3>Reserva tu mesa</h3>
+        <form id="reserva">
+          <label>Nombre<input id="f-nombre" required placeholder="Tu nombre"></label>
+          <div class="row">
+            <label>Personas<select id="f-personas"><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>Más de 6</option></select></label>
+            <label>Fecha<input type="date" id="f-fecha" required></label>
+          </div>
+          <label>Hora<select id="f-hora"><option>12:00 m.</option><option>1:00 p. m.</option><option>2:00 p. m.</option><option>6:00 p. m.</option><option>7:00 p. m.</option><option>8:00 p. m.</option></select></label>
+          <label>Comentario (opcional)<textarea id="f-msg" placeholder="Ej.: es un cumpleaños, necesitamos silla para bebé…"></textarea></label>
+          <button class="btn btn-wa" type="submit">Enviar reserva por WhatsApp</button>
+          <div class="ok" id="ok">¡Listo! Se abrió WhatsApp con tu reserva. Solo toca enviar.</div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="logo serif">La Buena <i style="color:var(--gold)">Mesa</i></div>
+  Página de ejemplo creada por <a data-wa="Hola LV Studio, vi la demo del RESTAURANTE y quiero una página así para mi negocio.">LV Studio</a> · Plan Negocio desde $450.000<br>
+  <a href="index.html">← Volver a LV Studio</a>
+</footer>
+
+<a class="float" aria-label="WhatsApp" data-wa="Hola, vi la demo de La Buena Mesa. Quiero hacer un pedido.">
+  <svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>
+</a>
+
+<script>
+// En la demo, todo llega al WhatsApp de LV Studio.
+// Para un cliente real, cambia este número por el del restaurante.
+const WHATSAPP = "573187179215";
+const wa = t => "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(t);
+
+document.querySelectorAll('[data-wa]').forEach(el => {
+  el.href = wa(el.dataset.wa); el.target = "_blank"; el.rel = "noopener";
+});
+
+// Pestañas del menú
+document.querySelectorAll('.tab').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('.tab').forEach(x => x.classList.remove('on'));
+  document.querySelectorAll('.cat').forEach(x => x.classList.remove('on'));
+  b.classList.add('on');
+  document.getElementById(b.dataset.cat).classList.add('on');
+}));
+
+// Fecha mínima = hoy
+const hoy = new Date(); hoy.setMinutes(hoy.getMinutes() - hoy.getTimezoneOffset());
+document.getElementById('f-fecha').min = hoy.toISOString().slice(0,10);
+
+// Formulario -> WhatsApp
+document.getElementById('reserva').addEventListener('submit', e => {
+  e.preventDefault();
+  const v = id => document.getElementById(id).value.trim();
+  const [y,m,d] = v('f-fecha').split('-');
+  let txt = "Hola, quiero reservar una mesa en La Buena Mesa (demo):\n" +
+    "• Nombre: " + v('f-nombre') + "\n" +
+    "• Personas: " + v('f-personas') + "\n" +
+    "• Fecha: " + d + "/" + m + "/" + y + "\n" +
+    "• Hora: " + v('f-hora');
+  if (v('f-msg')) txt += "\n• Comentario: " + v('f-msg');
+  window.open(wa(txt), "_blank");
+  document.getElementById('ok').style.display = "block";
+});
+</script>
+</body>
+</html>
