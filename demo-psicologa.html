@@ -22,7 +22,7 @@ a{color:inherit;text-decoration:none}
 .btn-g{background:var(--green);color:#fff}
 .btn-o{background:transparent;border:1.5px solid var(--green);color:var(--green)}
 .btn-wa{background:var(--wa);color:#fff}
-.btn-s{padding:8px 14px;font-size:13px}
+.btn-s{padding:10px 18px;font-size:14px}
 .demo-bar{background:#8B7CF6;color:#fff;font-size:13px;text-align:center;padding:9px 14px;font-weight:500}
 .demo-bar a{font-weight:700;text-decoration:underline;cursor:pointer}
 nav{position:sticky;top:0;z-index:20;background:rgba(247,245,240,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
@@ -94,8 +94,9 @@ input:focus,textarea:focus{outline:none;border-color:var(--green)}
 .badge{display:inline-block;font-size:11px;font-weight:700;padding:3px 10px;border-radius:999px;margin-left:6px;vertical-align:middle}
 .b-pendiente{background:#FFF3D6;color:#8A5A00}.b-confirmada{background:#DDF3E4;color:#166534}.b-cancelada{background:#F3E2DC;color:#8A2C14}
 .empty{text-align:center;color:var(--mut);padding:24px}
-footer{text-align:center;color:var(--mut);font-size:13px;padding:28px 20px}
-footer a{color:var(--green);font-weight:600;cursor:pointer}
+footer{text-align:center;color:var(--mut);font-size:13px;padding:30px 20px 40px}
+footer .credit a{color:var(--green);font-weight:600}
+.fbtns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:18px}
 </style>
 </head>
 <body>
@@ -211,8 +212,11 @@ footer a{color:var(--green);font-weight:600;cursor:pointer}
 </section>
 
 <footer>
-  Página de ejemplo creada por <a data-wa="Hola LV Studio, vi la demo de la PSICÓLOGA con agenda y quiero una página así.">LV Studio</a> · Plan Pro con agenda desde $750.000<br>
-  <a href="index.html">← Volver a LV Studio</a> · <a id="abrirPanel">Acceso profesional</a>
+  <p class="credit">Página de ejemplo creada por <a data-wa="Hola LV Studio, vi la demo de la PSICÓLOGA con agenda y quiero una página así.">LV Studio</a> · Plan Pro con agenda desde $750.000</p>
+  <div class="fbtns">
+    <a href="index.html" class="btn btn-o btn-s">← Volver a LV Studio</a>
+    <a href="#panel" id="abrirPanel" class="btn btn-g btn-s">🔒 Acceso profesional</a>
+  </div>
 </footer>
 
 <script>
@@ -344,8 +348,17 @@ function init() {
 init();
 
 // ===== PANEL DEL PROFESIONAL =====
-$("abrirPanel").onclick = () => { $("panel").hidden = false; $("panel").scrollIntoView(); };
-if (location.hash === "#panel") $("panel").hidden = false;
+function abrirPanel() {
+  $("panel").hidden = false;
+  setTimeout(() => $("panel").scrollIntoView({ behavior: "smooth" }), 60);
+}
+$("abrirPanel").addEventListener("click", e => {
+  e.preventDefault();
+  history.replaceState(null, "", "#panel");
+  abrirPanel();
+});
+window.addEventListener("hashchange", () => { if (location.hash === "#panel") abrirPanel(); });
+if (location.hash === "#panel") abrirPanel();
 
 $("fLogin").addEventListener("submit", async e => {
   e.preventDefault();
@@ -408,7 +421,7 @@ async function cargarCitas() {
   });
 }
 
-db.auth.getSession().then(({ data }) => { if (data.session) { $("panel").hidden = false; mostrarPanel(); } });
+db.auth.getSession().then(({ data }) => { if (data.session) { abrirPanel(); mostrarPanel(); } });
 </script>
 </body>
 </html>
