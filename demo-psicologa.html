@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Psic. Andrea Ruiz · Demo LV Studio</title>
+<meta name="description" content="Consultorio de psicología con agenda de citas en línea. Página de ejemplo creada por LV Studio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,600;0,700;1,600&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--bg:#F7F5F0;--card:#fff;--green:#4E7A5A;--green2:#3D6248;--soft:#E3ECE2;--txt:#24302A;--mut:#6B756E;--line:#E2DED5;--amb:#E9A23B;--red:#C2410C;--wa:#22C55E}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Poppins',sans-serif;background:var(--bg);color:var(--txt);line-height:1.6}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+.serif{font-family:'Lora',serif}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 24px;border-radius:999px;font-weight:600;font-size:15px;border:none;cursor:pointer;font-family:inherit;transition:opacity .15s}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn-g{background:var(--green);color:#fff}
+.btn-o{background:transparent;border:1.5px solid var(--green);color:var(--green)}
+.btn-wa{background:var(--wa);color:#fff}
+.btn-s{padding:8px 14px;font-size:13px}
+.demo-bar{background:#8B7CF6;color:#fff;font-size:13px;text-align:center;padding:9px 14px;font-weight:500}
+.demo-bar a{font-weight:700;text-decoration:underline;cursor:pointer}
+nav{position:sticky;top:0;z-index:20;background:rgba(247,245,240,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;height:64px}
+.logo{font-family:'Lora';font-weight:700;font-size:20px;color:var(--green2)}
+.hero{padding:70px 0 60px}
+.hero .wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center}
+@media(max-width:800px){.hero .wrap{grid-template-columns:1fr}}
+.hero small{color:var(--green);font-weight:600;letter-spacing:2px;font-size:13px}
+.hero h1{font-size:clamp(38px,6vw,58px);line-height:1.1;margin:10px 0}
+.hero h1 i{color:var(--green)}
+.hero p{color:var(--mut);font-size:17px;max-width:480px}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.art{aspect-ratio:1;border-radius:32px;background:radial-gradient(circle at 30% 30%,#DCE8D9,#B9CFB5);display:grid;place-items:center}
+.art svg{width:45%;height:45%}
+section{padding:60px 0}
+.st{text-align:center;margin-bottom:28px}
+.st small{color:var(--green);font-weight:600;letter-spacing:2px;font-size:13px}
+.st h2{font-size:clamp(30px,5vw,42px);line-height:1.15}
+.servs{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+@media(max-width:860px){.servs{grid-template-columns:1fr 1fr}}
+@media(max-width:500px){.servs{grid-template-columns:1fr}}
+.sv{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px}
+.sv b{display:block;font-size:16px}
+.sv small{color:var(--mut);font-size:13px}
+.sv .p{font-family:'Lora';font-weight:700;color:var(--green2);font-size:20px;margin-top:8px}
+/* Agenda */
+.agenda{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:28px;max-width:760px;margin:0 auto}
+.stepT{font-weight:700;font-size:15px;margin:18px 0 10px;display:flex;gap:10px;align-items:center}
+.stepT span{width:26px;height:26px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-size:13px}
+.opts{display:flex;gap:8px;flex-wrap:wrap}
+.opt{padding:10px 16px;border-radius:14px;border:1.5px solid var(--line);background:#fff;cursor:pointer;font-family:inherit;font-size:14px;font-weight:500;color:var(--txt)}
+.opt.on{background:var(--green);border-color:var(--green);color:#fff}
+.opt:disabled{background:#F1EFEA;color:#B5B1A8;text-decoration:line-through;cursor:not-allowed}
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}
+.day{min-width:64px;text-align:center;padding:10px 6px;line-height:1.2}
+.day b{display:block;font-size:18px}
+.hint{color:var(--mut);font-size:13px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:600px){.fields{grid-template-columns:1fr}}
+label{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:600;color:var(--mut)}
+input,textarea{font-family:inherit;font-size:15px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--txt)}
+input:focus,textarea:focus{outline:none;border-color:var(--green)}
+.full{grid-column:1/-1}
+.check{flex-direction:row;align-items:flex-start;gap:10px;font-weight:400;color:var(--txt);font-size:13px;margin-top:6px}
+.check input{width:20px;height:20px;margin-top:2px;flex:none}
+.resumen{background:var(--soft);border-radius:16px;padding:14px 16px;margin-top:16px;font-size:14px;display:none}
+.msg{margin-top:14px;padding:12px 14px;border-radius:12px;font-size:14px;display:none}
+.msg.err{display:block;background:#FDECEA;color:#9B2C1F}
+.done{text-align:center;padding:20px 0;display:none}
+.done .ok{width:70px;height:70px;border-radius:50%;background:var(--soft);display:grid;place-items:center;margin:0 auto 12px}
+/* Panel */
+#panel{background:#EDEAE3}
+.pbox{background:var(--card);border-radius:24px;padding:26px;max-width:860px;margin:0 auto;border:1px solid var(--line)}
+.login{max-width:380px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+.ptop{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:16px}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+.kpi{background:var(--bg);border-radius:14px;padding:12px;text-align:center}
+.kpi b{display:block;font-size:24px;font-family:'Lora'}
+.kpi small{color:var(--mut);font-size:12px}
+.list{display:flex;flex-direction:column;gap:10px}
+.cita{border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:grid;grid-template-columns:90px 1fr;gap:12px}
+@media(max-width:560px){.cita{grid-template-columns:1fr}}
+.cita .when{font-weight:700;color:var(--green2);line-height:1.3}
+.cita .when small{display:block;font-weight:500;color:var(--mut)}
+.cita .who b{font-size:16px}
+.cita .who small{display:block;color:var(--mut);font-size:13px}
+.cita .acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.badge{display:inline-block;font-size:11px;font-weight:700;padding:3px 10px;border-radius:999px;margin-left:6px;vertical-align:middle}
+.b-pendiente{background:#FFF3D6;color:#8A5A00}.b-confirmada{background:#DDF3E4;color:#166534}.b-cancelada{background:#F3E2DC;color:#8A2C14}
+.empty{text-align:center;color:var(--mut);padding:24px}
+footer{text-align:center;color:var(--mut);font-size:13px;padding:28px 20px}
+footer a{color:var(--green);font-weight:600;cursor:pointer}
+</style>
+</head>
+<body>
+
+<div class="demo-bar">Página de ejemplo creada por LV Studio · Plan Pro con agenda · <a data-wa="Hola LV Studio, vi la demo de la PSICÓLOGA con agenda y quiero una página así.">Quiero una así</a></div>
+
+<nav>
+  <div class="wrap">
+    <a href="#" class="logo">Psic. Andrea Ruiz</a>
+    <a href="#agenda" class="btn btn-g btn-s">Agendar cita</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <small>PSICOLOGÍA CLÍNICA · ENFOQUE TCC</small>
+      <h1 class="serif">Cuida tu mente, <i>mejora tu vida</i></h1>
+      <p>Un espacio seguro y confidencial para trabajar ansiedad, estrés, autoestima y relaciones. Atención presencial y virtual.</p>
+      <div class="cta">
+        <a href="#agenda" class="btn btn-g">Agendar mi cita</a>
+        <a href="#servicios" class="btn btn-o">Ver servicios</a>
+      </div>
+    </div>
+    <div class="art" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#4E7A5A" stroke-width="1.2" stroke-linecap="round"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/><path d="M12 8.5v6M9 11.5h6"/></svg>
+    </div>
+  </div>
+</header>
+
+<section id="servicios">
+  <div class="wrap">
+    <div class="st"><small>SERVICIOS</small><h2 class="serif">¿En qué te puedo ayudar?</h2></div>
+    <div class="servs">
+      <div class="sv"><b>Primera consulta</b><small>Evaluación inicial · 60 min</small><div class="p">$90.000</div></div>
+      <div class="sv"><b>Terapia individual</b><small>Sesión de seguimiento · 50 min</small><div class="p">$80.000</div></div>
+      <div class="sv"><b>Terapia de pareja</b><small>Sesión · 60 min</small><div class="p">$120.000</div></div>
+      <div class="sv"><b>Orientación virtual</b><small>Videollamada · 50 min</small><div class="p">$70.000</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="agenda">
+  <div class="wrap">
+    <div class="st"><small>AGENDA EN LÍNEA</small><h2 class="serif">Reserva tu cita</h2></div>
+    <div class="agenda">
+      <div id="formZone">
+        <div class="stepT"><span>1</span>Servicio</div>
+        <div class="opts" id="optServ"></div>
+
+        <div class="stepT"><span>2</span>Modalidad</div>
+        <div class="opts" id="optMod"></div>
+
+        <div class="stepT"><span>3</span>Día</div>
+        <div class="days" id="optDias"></div>
+
+        <div class="stepT"><span>4</span>Hora</div>
+        <div class="opts" id="optHoras"><span class="hint">Primero elige un día.</span></div>
+
+        <div class="stepT"><span>5</span>Tus datos</div>
+        <form id="fCita" class="fields" autocomplete="on">
+          <label>Nombre completo<input id="nombre" required maxlength="80" placeholder="Tu nombre"></label>
+          <label>Celular (WhatsApp)<input id="telefono" required inputmode="tel" maxlength="15" placeholder="300 123 4567"></label>
+          <label class="full">Motivo o comentario (opcional)<textarea id="nota" maxlength="300" rows="2" placeholder="No es necesario dar detalles. Puedes contarlo en la cita."></textarea></label>
+          <label class="check full"><input type="checkbox" id="acepta" required><span>Autorizo el tratamiento de mis datos personales para gestionar mi cita, conforme a la Ley 1581 de 2012. Mis datos son confidenciales y no se comparten con terceros.</span></label>
+          <div class="resumen full" id="resumen"></div>
+          <button class="btn btn-g full" id="btnReservar" type="submit" disabled>Confirmar cita</button>
+          <div class="msg full" id="msg"></div>
+        </form>
+      </div>
+
+      <div class="done" id="done">
+        <div class="ok"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#4E7A5A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+        <h3 class="serif" style="font-size:26px">¡Tu cita quedó reservada!</h3>
+        <p class="hint" id="doneTxt" style="font-size:15px;margin:6px 0 18px"></p>
+        <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+          <a class="btn btn-wa" id="doneWa" target="_blank" rel="noopener">Avisar por WhatsApp</a>
+          <button class="btn btn-o" id="otra" type="button">Reservar otra cita</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="panel" hidden>
+  <div class="wrap">
+    <div class="st"><small>SOLO PARA EL PROFESIONAL</small><h2 class="serif">Panel de citas</h2></div>
+    <div class="pbox">
+      <form class="login" id="fLogin">
+        <label>Correo<input type="email" id="lEmail" required autocomplete="username"></label>
+        <label>Contraseña<input type="password" id="lPass" required autocomplete="current-password"></label>
+        <button class="btn btn-g" type="submit">Entrar</button>
+        <div class="msg" id="lMsg"></div>
+      </form>
+
+      <div id="dash" hidden>
+        <div class="ptop">
+          <b id="who"></b>
+          <div style="display:flex;gap:8px">
+            <button class="btn btn-o btn-s" id="recargar" type="button">↻ Actualizar</button>
+            <button class="btn btn-o btn-s" id="salir" type="button">Salir</button>
+          </div>
+        </div>
+        <div class="kpis">
+          <div class="kpi"><b id="kHoy">0</b><small>Citas hoy</small></div>
+          <div class="kpi"><b id="kPen">0</b><small>Pendientes</small></div>
+          <div class="kpi"><b id="kConf">0</b><small>Confirmadas</small></div>
+        </div>
+        <div class="list" id="lista"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Página de ejemplo creada por <a data-wa="Hola LV Studio, vi la demo de la PSICÓLOGA con agenda y quiero una página así.">LV Studio</a> · Plan Pro con agenda desde $750.000<br>
+  <a href="index.html">← Volver a LV Studio</a> · <a id="abrirPanel">Acceso profesional</a>
+</footer>
+
+<script>
+// ===== CONFIGURACIÓN =====
+const SUPABASE_URL = "https://sinxqgtdvoqjypgytrce.supabase.co";
+const SUPABASE_KEY = "sb_publishable_zrc5qqxNfy9X_LUef2HU4Q_5WKGZZgD";
+const WHATSAPP = "573187179215"; // En la demo llega a LV Studio. Para un cliente: su número.
+const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+const SERVICIOS = ["Primera consulta","Terapia individual","Terapia de pareja","Orientación virtual"];
+const MODALIDADES = ["Presencial","Virtual"];
+const DIAS = ["Dom","Lun","Mar","Mié","Jue","Vie","Sáb"];
+const MESES = ["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
+
+const $ = id => document.getElementById(id);
+const wa = (num, t) => "https://wa.me/" + num + "?text=" + encodeURIComponent(t);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ymd = d => d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
+const fechaBonita = s => { const [y,m,d] = s.split("-").map(Number); const f = new Date(y, m-1, d); return DIAS[f.getDay()] + " " + d + " de " + MESES[m-1]; };
+const hora12 = h => { let [H,M] = h.slice(0,5).split(":").map(Number); const ap = H >= 12 ? "p. m." : "a. m."; H = H % 12 || 12; return H + ":" + String(M).padStart(2,"0") + " " + ap; };
+
+document.querySelectorAll("[data-wa]").forEach(el => { el.href = wa(WHATSAPP, el.dataset.wa); el.target = "_blank"; el.rel = "noopener"; });
+
+// ===== ESTADO DE LA RESERVA =====
+const sel = { servicio: null, modalidad: "Presencial", fecha: null, hora: null };
+
+function horasDelDia(fecha) {
+  const d = new Date(fecha + "T00:00");
+  if (d.getDay() === 6) return ["08:00","09:00","10:00","11:00"];            // Sábado
+  return ["08:00","09:00","10:00","11:00","14:00","15:00","16:00","17:00"];  // Lun a Vie
+}
+
+function pintarOpciones(cont, lista, clave) {
+  cont.innerHTML = "";
+  lista.forEach(v => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "opt" + (sel[clave] === v ? " on" : ""); b.textContent = v;
+    b.onclick = () => { sel[clave] = v; pintarOpciones(cont, lista, clave); actualizar(); };
+    cont.appendChild(b);
+  });
+}
+
+function pintarDias() {
+  const cont = $("optDias"); cont.innerHTML = "";
+  const hoy = new Date(); let n = 0, i = 0;
+  while (n < 14) {
+    const d = new Date(hoy.getFullYear(), hoy.getMonth(), hoy.getDate() + i++);
+    if (d.getDay() === 0) continue; // Domingo cerrado
+    const f = ymd(d); n++;
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "opt day" + (sel.fecha === f ? " on" : "");
+    b.innerHTML = DIAS[d.getDay()] + "<b>" + d.getDate() + "</b>" + MESES[d.getMonth()];
+    b.onclick = () => { sel.fecha = f; sel.hora = null; pintarDias(); cargarHoras(); actualizar(); };
+    cont.appendChild(b);
+  }
+}
+
+async function cargarHoras() {
+  const cont = $("optHoras");
+  cont.innerHTML = '<span class="hint">Buscando horas disponibles…</span>';
+  const { data, error } = await db.rpc("demo_horas_ocupadas", { dia: sel.fecha });
+  if (error) { cont.innerHTML = '<span class="hint">No se pudieron cargar las horas. Intenta de nuevo.</span>'; return; }
+  const ocupadas = (data || []).map(r => r.hora.slice(0,5));
+  const ahora = new Date();
+  const esHoy = sel.fecha === ymd(ahora);
+  cont.innerHTML = "";
+  horasDelDia(sel.fecha).forEach(h => {
+    const pasada = esHoy && Number(h.slice(0,2)) <= ahora.getHours();
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "opt" + (sel.hora === h ? " on" : ""); b.textContent = hora12(h);
+    b.disabled = ocupadas.includes(h) || pasada;
+    b.onclick = () => { sel.hora = h; cargarHorasMarcar(); actualizar(); };
+    b.dataset.h = h;
+    cont.appendChild(b);
+  });
+  if (!cont.querySelector("button:not(:disabled)")) cont.insertAdjacentHTML("beforeend", '<span class="hint" style="width:100%">No hay horas libres este día. Elige otro.</span>');
+}
+function cargarHorasMarcar() { $("optHoras").querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.h === sel.hora)); }
+
+function actualizar() {
+  const listo = sel.servicio && sel.modalidad && sel.fecha && sel.hora;
+  $("btnReservar").disabled = !listo;
+  const r = $("resumen");
+  if (listo) { r.style.display = "block"; r.innerHTML = "<b>" + esc(sel.servicio) + "</b> · " + esc(sel.modalidad) + "<br>" + fechaBonita(sel.fecha) + " a las " + hora12(sel.hora); }
+  else r.style.display = "none";
+}
+
+$("fCita").addEventListener("submit", async e => {
+  e.preventDefault();
+  const msg = $("msg"); msg.className = "msg full"; msg.textContent = "";
+  const nombre = $("nombre").value.trim();
+  const telefono = $("telefono").value.replace(/[^0-9+]/g, "");
+  const nota = $("nota").value.trim();
+  if (nombre.length < 2) return mostrarError("Escribe tu nombre.");
+  if (!/^[0-9+]{7,15}$/.test(telefono)) return mostrarError("Revisa tu número de celular.");
+  if (!$("acepta").checked) return mostrarError("Debes autorizar el tratamiento de datos para reservar.");
+
+  const btn = $("btnReservar"); btn.disabled = true; btn.textContent = "Reservando…";
+  const { error } = await db.from("demo_citas").insert({
+    nombre, telefono, servicio: sel.servicio, modalidad: sel.modalidad,
+    fecha: sel.fecha, hora: sel.hora, nota: nota || null, acepta_datos: true
+  });
+  btn.textContent = "Confirmar cita";
+  if (error) {
+    if (error.code === "23505") { mostrarError("Esa hora acaba de ser reservada por otra persona. Elige otra."); sel.hora = null; cargarHoras(); }
+    else mostrarError("No se pudo reservar. Revisa tu conexión e intenta de nuevo.");
+    actualizar(); return;
+  }
+  const txt = fechaBonita(sel.fecha) + " a las " + hora12(sel.hora) + " · " + sel.servicio + " (" + sel.modalidad + ")";
+  $("doneTxt").textContent = txt + ". Te contactaremos por WhatsApp para confirmar.";
+  $("doneWa").href = wa(WHATSAPP, "Hola, acabo de reservar una cita (demo):\n• " + nombre + "\n• " + txt);
+  $("formZone").style.display = "none"; $("done").style.display = "block";
+});
+function mostrarError(t) { const m = $("msg"); m.className = "msg full err"; m.textContent = t; }
+
+$("otra").onclick = () => {
+  Object.assign(sel, { servicio: null, modalidad: "Presencial", fecha: null, hora: null });
+  $("fCita").reset(); $("done").style.display = "none"; $("formZone").style.display = "block";
+  init();
+};
+
+function init() {
+  pintarOpciones($("optServ"), SERVICIOS, "servicio");
+  pintarOpciones($("optMod"), MODALIDADES, "modalidad");
+  pintarDias();
+  $("optHoras").innerHTML = '<span class="hint">Primero elige un día.</span>';
+  actualizar();
+}
+init();
+
+// ===== PANEL DEL PROFESIONAL =====
+$("abrirPanel").onclick = () => { $("panel").hidden = false; $("panel").scrollIntoView(); };
+if (location.hash === "#panel") $("panel").hidden = false;
+
+$("fLogin").addEventListener("submit", async e => {
+  e.preventDefault();
+  const m = $("lMsg"); m.className = "msg"; m.textContent = "";
+  const { error } = await db.auth.signInWithPassword({ email: $("lEmail").value.trim(), password: $("lPass").value });
+  if (error) { m.className = "msg err"; m.textContent = "Correo o contraseña incorrectos."; return; }
+  mostrarPanel();
+});
+
+$("salir").onclick = async () => { await db.auth.signOut(); $("dash").hidden = true; $("fLogin").hidden = false; };
+$("recargar").onclick = () => cargarCitas();
+
+async function mostrarPanel() {
+  const { data } = await db.auth.getUser();
+  if (!data.user) return;
+  $("who").textContent = data.user.email;
+  $("fLogin").hidden = true; $("dash").hidden = false;
+  cargarCitas();
+}
+
+async function cargarCitas() {
+  const lista = $("lista"); lista.innerHTML = '<div class="empty">Cargando…</div>';
+  const hoy = ymd(new Date());
+  const { data, error } = await db.from("demo_citas").select("*").gte("fecha", hoy).order("fecha").order("hora");
+  if (error) { lista.innerHTML = '<div class="empty">No se pudieron cargar las citas.</div>'; return; }
+  $("kHoy").textContent = data.filter(c => c.fecha === hoy && c.estado !== "cancelada").length;
+  $("kPen").textContent = data.filter(c => c.estado === "pendiente").length;
+  $("kConf").textContent = data.filter(c => c.estado === "confirmada").length;
+  if (!data.length) { lista.innerHTML = '<div class="empty">No hay citas próximas.</div>'; return; }
+  lista.innerHTML = data.map(c => {
+    let tel = c.telefono.replace(/\D/g, ""); if (tel.length === 10 && tel.startsWith("3")) tel = "57" + tel;
+    const msjPac = "Hola " + c.nombre + ", te escribe la Psic. Andrea Ruiz. Confirmo tu cita: " + fechaBonita(c.fecha) + " a las " + hora12(c.hora) + " (" + c.modalidad + ").";
+    return '<div class="cita">' +
+      '<div class="when">' + hora12(c.hora) + '<small>' + fechaBonita(c.fecha) + '</small></div>' +
+      '<div class="who"><b>' + esc(c.nombre) + '</b><span class="badge b-' + esc(c.estado) + '">' + esc(c.estado) + '</span>' +
+      '<small>' + esc(c.servicio) + ' · ' + esc(c.modalidad) + ' · ' + esc(c.telefono) + '</small>' +
+      (c.nota ? '<small>“' + esc(c.nota) + '”</small>' : '') +
+      '<div class="acts">' +
+        (c.estado !== "confirmada" ? '<button class="btn btn-g btn-s" data-id="' + c.id + '" data-e="confirmada">Confirmar</button>' : '') +
+        (c.estado !== "cancelada" ? '<button class="btn btn-o btn-s" data-id="' + c.id + '" data-e="cancelada">Cancelar</button>' : '') +
+        '<a class="btn btn-wa btn-s" target="_blank" rel="noopener" href="' + wa(tel, msjPac) + '">WhatsApp</a>' +
+      '</div></div></div>';
+  }).join("");
+  lista.querySelectorAll("button[data-id]").forEach(b => b.onclick = async () => {
+    b.disabled = true;
+    const { error } = await db.from("demo_citas").update({ estado: b.dataset.e }).eq("id", b.dataset.id);
+    if (error) { alert("No se pudo actualizar la cita."); b.disabled = false; return; }
+    cargarCitas();
+  });
+}
+
+db.auth.getSession().then(({ data }) => { if (data.session) { $("panel").hidden = false; mostrarPanel(); } });
+</script>
+</body>
+</html>
