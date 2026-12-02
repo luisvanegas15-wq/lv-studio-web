@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>LV Studio · Páginas web para tu negocio</title>
-<meta name="description" content="Páginas web para negocios en Colombia con botón de WhatsApp y agenda de citas. Desde $250.000 COP. Entrega en 3 días.">
+<meta name="description" content="Páginas web para negocios en Colombia con dominio propio, botón de WhatsApp y agenda de citas. Pago único o mensual con cambios incluidos.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Permanent+Marker&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -17,7 +17,7 @@ a{color:inherit;text-decoration:none}
 .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
 .brush{font-family:'Anton',sans-serif;text-transform:uppercase;letter-spacing:1px;line-height:1.02}
 .marker{font-family:'Permanent Marker',cursive}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 26px;border-radius:999px;font-weight:700;font-size:16px;cursor:pointer;border:none;transition:transform .15s}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 26px;border-radius:999px;font-weight:700;font-size:16px;cursor:pointer;border:none;transition:transform .15s;font-family:inherit}
 .btn:hover{transform:translateY(-2px)}
 .btn-wa{background:var(--green);color:#fff;box-shadow:0 0 24px rgba(34,197,94,.45)}
 .btn-ghost{border:2px solid var(--line);color:var(--txt);background:transparent}
@@ -28,10 +28,10 @@ nav{position:sticky;top:0;z-index:50;background:rgba(11,11,16,.85);backdrop-filt
 nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
 .logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:1px}
 .logo svg{width:40px;height:40px;flex:none}
-.links{display:flex;gap:26px;font-size:15px;color:var(--mut)}
+.links{display:flex;gap:24px;font-size:15px;color:var(--mut)}
 .links a:hover{color:var(--txt)}
 nav .btn{padding:10px 18px;font-size:14px}
-@media(max-width:800px){.links{display:none}}
+@media(max-width:860px){.links{display:none}}
 /* HERO */
 .hero{padding:70px 0 50px;text-align:center;position:relative}
 .kick{display:inline-block;font-weight:700;color:var(--amb);letter-spacing:2px;font-size:14px;margin-bottom:14px}
@@ -42,7 +42,8 @@ nav .btn{padding:10px 18px;font-size:14px}
 .price{display:inline-block;margin-top:30px;background:var(--amb);color:#111;padding:12px 34px;transform:rotate(-2deg);border-radius:6px}
 .price small{display:block;font-family:'Poppins';font-weight:700;font-size:18px;text-align:left}
 .price span{font-size:clamp(46px,8vw,78px)}
-.note{display:block;font-size:13px;color:var(--mut);margin-top:12px}
+.note{display:block;font-size:14px;color:var(--mut);margin-top:12px}
+.note b{color:var(--txt)}
 .hero .cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:30px}
 .stamp{position:absolute;right:4%;top:60px;width:130px;height:130px;border:4px solid var(--pink);border-radius:50%;display:grid;place-items:center;text-align:center;transform:rotate(10deg);color:var(--amb);font-size:22px;line-height:1.05}
 @media(max-width:900px){.stamp{display:none}}
@@ -54,25 +55,38 @@ nav .btn{padding:10px 18px;font-size:14px}
 @media(max-width:900px){.feats{grid-template-columns:1fr 1fr}.feat{border-bottom:1px solid var(--line)}}
 /* SECTIONS */
 section{padding:70px 0}
-.st{text-align:center;margin-bottom:40px}
+.st{text-align:center;margin-bottom:30px}
 .st h2{font-size:clamp(38px,6vw,64px)}
 .st h2 em{font-style:normal;color:var(--pink)}
 .st p{color:var(--mut);margin-top:8px}
+/* TOGGLE */
+.toggle{display:flex;justify-content:center;margin-bottom:14px}
+.toggle div{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px}
+.tg{border:none;background:transparent;color:var(--mut);font-family:inherit;font-weight:700;font-size:15px;padding:12px 22px;border-radius:999px;cursor:pointer}
+.tg.on{background:var(--amb);color:#111}
+.mode-txt{text-align:center;color:var(--mut);max-width:680px;margin:0 auto 34px;font-size:15px}
+.mode-txt b{color:var(--txt)}
 /* PLANS */
 .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
 @media(max-width:900px){.plans{grid-template-columns:1fr}}
-.plan{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:30px;display:flex;flex-direction:column;gap:16px;position:relative}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:30px;display:flex;flex-direction:column;gap:14px;position:relative}
 .plan.pro{border:2px solid var(--vio);box-shadow:0 0 40px rgba(139,124,246,.35)}
 .tag{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--vio);color:#fff;font-size:13px;font-weight:700;padding:5px 16px;border-radius:999px;white-space:nowrap}
 .plan h3{font-size:22px}
-.plan .p{font-family:'Anton';font-size:48px;color:var(--amb);line-height:1}
+.plan .p{font-family:'Anton';font-size:46px;color:var(--amb);line-height:1}
 .plan .p small{font-family:'Poppins';font-size:14px;color:var(--mut)}
+.plan .p2{color:var(--mut);font-size:14px;margin-top:-6px}
+.plan .p2 b{color:var(--txt)}
+.plan .time{font-size:13px;color:var(--green);font-weight:600;line-height:1.4}
+.plan .time small{display:block;color:var(--mut);font-weight:400}
 .plan ul{list-style:none;display:flex;flex-direction:column;gap:9px;flex:1}
 .plan li{display:flex;gap:10px;font-size:15px}
 .plan li:before{content:"✓";color:var(--green);font-weight:800}
+.plan li.no:before{content:"✕";color:#F87171}
+.plan li.no{color:var(--mut)}
 .plan .btn{width:100%}
-.maint{margin-top:26px;text-align:center;background:var(--card);border:1px dashed var(--line);border-radius:18px;padding:18px;color:var(--mut)}
-.maint b{color:var(--txt)}
+.legal{margin-top:24px;text-align:center;background:var(--card);border:1px dashed var(--line);border-radius:18px;padding:18px;color:var(--mut);font-size:14px}
+.legal b{color:var(--txt)}
 /* PORTFOLIO */
 .port{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
 @media(max-width:900px){.port{grid-template-columns:1fr}}
@@ -96,6 +110,16 @@ section{padding:70px 0}
 .step .n{font-family:'Anton';font-size:44px;color:var(--pink);line-height:1}
 .step h4{margin:8px 0 4px;font-size:18px}
 .step p{color:var(--mut);font-size:14px}
+/* NECESITAMOS */
+.need{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+@media(max-width:760px){.need{grid-template-columns:1fr}}
+.nd{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px 22px;display:flex;gap:16px;align-items:flex-start}
+.nd .ni{width:48px;height:48px;border-radius:14px;background:rgba(245,181,68,.14);display:grid;place-items:center;font-size:24px;flex:none}
+.nd b{display:block;font-size:17px}
+.nd p{color:var(--mut);font-size:14px}
+.nd.ref{border:2px solid var(--vio);background:rgba(139,124,246,.08)}
+.warn{margin-top:20px;background:rgba(245,181,68,.10);border:1px solid rgba(245,181,68,.4);border-radius:18px;padding:18px 22px;font-size:15px}
+.warn b{color:var(--amb)}
 /* FAQ */
 .faq{max-width:780px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
 details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 22px}
@@ -119,12 +143,12 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 
 <nav>
   <div class="wrap">
-    <a href="#" class="logo">
+    <a href="https://luisvanegas15-wq.github.io/" class="logo">
       <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#14254A"/><path d="M10 9v20h9" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 21l4 5 8-12" stroke="#22C55E" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="33" cy="30" r="2.6" fill="#F5B544"/></svg>
       LV STUDIO
     </a>
     <div class="links">
-      <a href="#planes">Planes</a><a href="#portafolio">Portafolio</a><a href="#proceso">Cómo trabajamos</a><a href="#faq">Preguntas</a>
+      <a href="#planes">Planes</a><a href="#portafolio">Portafolio</a><a href="#proceso">Cómo trabajamos</a><a href="#material">Qué necesitamos</a><a href="#faq">Preguntas</a>
     </div>
     <a class="btn btn-wa" data-wa="Hola LV Studio, quiero información sobre una página web.">WhatsApp</a>
   </div>
@@ -135,9 +159,9 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   <span class="kick">LV STUDIO · PÁGINAS WEB PARA NEGOCIOS</span>
   <h1 class="brush">Tu página <span class="y">web</span></h1>
   <div class="band brush">con agenda de citas</div>
-  <p class="sub">Tu negocio merece que te encuentren. Creamos tu página web profesional, pensada para celular, con botón de WhatsApp y reservas en línea.</p>
-  <div class="price brush"><small>DESDE</small><span>$250.000 COP</span></div>
-  <span class="note">*Agenda de citas en plan Pro</span>
+  <p class="sub">Tu negocio merece que te encuentren. Creamos tu página web profesional con dominio propio, pensada para celular, con botón de WhatsApp y reservas en línea.</p>
+  <div class="price brush"><small>DESDE</small><span>$350.000 COP</span></div>
+  <span class="note">o desde <b>$49.900/mes</b> con cambios incluidos · *Agenda de citas en plan Pro</span>
   <div class="cta">
     <a class="btn btn-wa" data-wa="Hola LV Studio, quiero mi página web. ¿Me das más información?">
       <svg class="ic" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>
@@ -156,47 +180,14 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 
 <section id="planes">
   <div class="wrap">
-    <div class="st"><h2 class="brush">Elige tu <em>plan</em></h2><p>Pago único. 50% para iniciar y 50% al entregar.</p></div>
-    <div class="plans">
-      <div class="plan">
-        <h3>Presencia</h3>
-        <div class="p">$250.000 <small>COP</small></div>
-        <ul>
-          <li>Página de 1 sección</li>
-          <li>Diseño para celular</li>
-          <li>Botón de WhatsApp</li>
-          <li>Hosting gratis</li>
-          <li>Entrega en 3 días</li>
-        </ul>
-        <a class="btn btn-ghost" data-wa="Hola LV Studio, me interesa el plan PRESENCIA ($250.000).">Lo quiero</a>
-      </div>
-      <div class="plan">
-        <h3>Negocio</h3>
-        <div class="p">$450.000 <small>COP</small></div>
-        <ul>
-          <li>Hasta 4 secciones</li>
-          <li>Servicios, galería o catálogo</li>
-          <li>Mapa y formulario de contacto</li>
-          <li>Dominio propio por 1 año</li>
-          <li>SEO básico para Google</li>
-        </ul>
-        <a class="btn btn-amb" data-wa="Hola LV Studio, me interesa el plan NEGOCIO ($450.000).">Lo quiero</a>
-      </div>
-      <div class="plan pro">
-        <span class="tag">⭐ MÁS COMPLETO</span>
-        <h3>Pro con agenda</h3>
-        <div class="p">$750.000 <small>COP</small></div>
-        <ul>
-          <li>Todo lo del plan Negocio</li>
-          <li>Agenda de citas en línea</li>
-          <li>Panel para administrar reservas</li>
-          <li>Confirmación por WhatsApp</li>
-          <li>Capacitación de uso</li>
-        </ul>
-        <a class="btn btn-wa" data-wa="Hola LV Studio, me interesa el plan PRO CON AGENDA ($750.000).">Lo quiero</a>
-      </div>
-    </div>
-    <div class="maint"><b>Mantenimiento opcional: $40.000/mes</b> · Cambios de textos y fotos, soporte y tu web siempre en línea.</div>
+    <div class="st"><h2 class="brush">Elige tu <em>plan</em></h2><p>Todos incluyen dominio propio con el nombre de tu negocio.</p></div>
+    <div class="toggle"><div>
+      <button class="tg on" data-m="unico" type="button">Pago único</button>
+      <button class="tg" data-m="mensual" type="button">Mensual con cambios</button>
+    </div></div>
+    <p class="mode-txt" id="modeTxt"></p>
+    <div class="plans" id="plans"></div>
+    <div class="legal" id="legal"></div>
   </div>
 </section>
 
@@ -210,11 +201,11 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
       </a>
       <a class="demo" href="demo-restaurante.html">
         <div class="shot food"><b>LA BUENA MESA</b><span>Sabor que enamora</span><i>Ver menú →</i></div>
-        <div class="info"><small>PLAN NEGOCIO</small><h3>Restaurante</h3><p>Menú, galería, ubicación en el mapa y formulario de contacto.</p><span class="btn btn-ghost">Ver demo</span></div>
+        <div class="info"><small>PLAN NEGOCIO</small><h3>Restaurante</h3><p>Menú, galería, ubicación en el mapa y formulario de reservas.</p><span class="btn btn-ghost">Ver demo</span></div>
       </a>
       <a class="demo" href="demo-psicologa.html">
         <div class="shot psi"><b>Cuida tu mente, mejora tu vida</b><span>Consultorio de psicología</span><i>Agendar cita →</i></div>
-        <div class="info"><small>PLAN PRO CON AGENDA</small><h3>Psicóloga</h3><p>El paciente elige día y hora, y la cita queda registrada en el panel.</p><span class="btn btn-ghost">Ver demo</span></div>
+        <div class="info"><small>PLAN PRO CON AGENDA</small><h3>Psicóloga</h3><p>El paciente elige día y hora, y la cita queda guardada en un panel privado.</p><span class="btn btn-ghost">Ver demo</span></div>
       </a>
     </div>
   </div>
@@ -224,11 +215,26 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   <div class="wrap">
     <div class="st"><h2 class="brush">Cómo <em>trabajamos</em></h2><p>Simple, rápido y sin complicaciones.</p></div>
     <div class="steps">
-      <div class="step"><div class="n">01</div><h4>Nos escribes</h4><p>Por WhatsApp nos cuentas de tu negocio y eliges tu plan.</p></div>
-      <div class="step"><div class="n">02</div><h4>Nos envías tu info</h4><p>Logo, fotos, servicios, precios y horarios. Pagas el 50% para iniciar.</p></div>
-      <div class="step"><div class="n">03</div><h4>Diseñamos</h4><p>Te mostramos tu web y hacemos los ajustes que necesites.</p></div>
-      <div class="step"><div class="n">04</div><h4>¡Publicada!</h4><p>Pagas el 50% restante y tu web queda en línea, lista para recibir clientes.</p></div>
+      <div class="step"><div class="n">01</div><h4>Nos escribes</h4><p>Por WhatsApp nos cuentas de tu negocio y eliges plan y modalidad.</p></div>
+      <div class="step"><div class="n">02</div><h4>Nos envías tu material</h4><p>Fotos, logo, servicios, precios, horarios y <b style="color:var(--txt)">referencias de lo que quieres ver</b>. Pagas el 50% (o la inicial del plan mensual).</p></div>
+      <div class="step"><div class="n">03</div><h4>Diseñamos</h4><p>Te mostramos tu web en un enlace de prueba y hacemos la ronda de ajustes.</p></div>
+      <div class="step"><div class="n">04</div><h4>¡Publicada!</h4><p>Activamos tu dominio propio y tu web queda en línea, lista para recibir clientes.</p></div>
     </div>
+  </div>
+</section>
+
+<section id="material">
+  <div class="wrap">
+    <div class="st"><h2 class="brush">¿Qué necesitamos <em>de ti?</em></h2><p>Envíalo todo por WhatsApp. Entre más completo, más rápido y mejor queda tu página.</p></div>
+    <div class="need">
+      <div class="nd"><div class="ni">📸</div><div><b>Fotos de tu negocio</b><p>De 5 a 15 fotos en buena calidad: tu local, tus productos, tus trabajos o tu equipo. Si no tienes, usamos imágenes de bancos gratuitos.</p></div></div>
+      <div class="nd"><div class="ni">🎨</div><div><b>Logo y colores</b><p>Tu logo (si tienes) y los colores que te identifican o que te gustan.</p></div></div>
+      <div class="nd"><div class="ni">📝</div><div><b>Servicios y precios</b><p>Lista de lo que ofreces, con precios y duración si aplica. En restaurantes: tu menú.</p></div></div>
+      <div class="nd"><div class="ni">🕒</div><div><b>Horarios y ubicación</b><p>Días y horas de atención, dirección y el número de WhatsApp donde quieres recibir clientes.</p></div></div>
+      <div class="nd ref"><div class="ni">💡</div><div><b>Referencias de lo que quieres ver</b><p>De 1 a 3 páginas web o perfiles que te gusten, y qué te gusta de ellos (colores, estilo, cómo se ven las fotos). Así tu página queda como la imaginas.</p></div></div>
+      <div class="nd"><div class="ni">🔗</div><div><b>Tus redes y nombre de dominio</b><p>Tus redes sociales y el nombre que te gustaría para tu dominio (ej.: tunegocio.com). Te confirmamos si está disponible.</p></div></div>
+    </div>
+    <div class="warn">⏱ <b>Importante:</b> el tiempo de entrega empieza a contar cuando recibimos <b>todo el material</b> y el pago inicial. Si falta algo, te avisamos de inmediato para no retrasar tu página.</div>
   </div>
 </section>
 
@@ -236,12 +242,13 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   <div class="wrap">
     <div class="st"><h2 class="brush">Preguntas <em>frecuentes</em></h2></div>
     <div class="faq">
-      <details><summary>¿Cuánto tarda mi página?</summary><p>Presencia: 3 días hábiles. Negocio: 5 a 7 días. Pro con agenda: 7 a 10 días. El tiempo empieza cuando nos envías toda tu información.</p></details>
-      <details><summary>¿Qué necesito enviar?</summary><p>Nombre del negocio, logo (si tienes), fotos, servicios con precios, horarios, dirección y número de WhatsApp.</p></details>
-      <details><summary>¿Tengo que pagar hosting?</summary><p>No. El hosting está incluido sin costo. El dominio propio (tunegocio.com) viene incluido el primer año en los planes Negocio y Pro.</p></details>
-      <details><summary>¿Cómo pago?</summary><p>Por Nequi o Bancolombia: 50% para iniciar y 50% al entregar tu web.</p></details>
-      <details><summary>¿Puedo hacer cambios después?</summary><p>Sí. Incluimos una ronda de ajustes antes de publicar. Después puedes tomar el mantenimiento mensual o pedir cambios puntuales.</p></details>
-      <details><summary>¿Cómo funciona la agenda de citas?</summary><p>Tus clientes eligen día y hora desde tu web, y tú ves y administras las reservas en un panel privado. Está incluida en el plan Pro.</p></details>
+      <details><summary>¿Qué diferencia hay entre pago único y mensual?</summary><p>En el pago único pagas tu web una vez y desde el segundo año solo la renovación anual (dominio y web en línea); no incluye cambios después de publicada. En el mensual pagas una inicial más baja y una cuota que incluye cambios de textos, fotos, precios y horarios todo el año, con permanencia mínima de 12 meses.</p></details>
+      <details><summary>¿Cuánto tarda mi página?</summary><p>Presencia: 3 días hábiles. Negocio: 5 a 7 días hábiles. Pro con agenda: 7 a 10 días hábiles. El tiempo empieza cuando recibimos todo tu material y el pago inicial. El dominio propio tarda de 24 a 48 horas en activarse; mientras tanto ves tu web en un enlace de prueba.</p></details>
+      <details><summary>¿Mi página tendrá dominio propio?</summary><p>Sí. Todos los planes incluyen un dominio con el nombre de tu negocio, por ejemplo tunegocio.com, a tu nombre. En pago único viene incluido el primer año; en el mensual, mientras el plan esté activo.</p></details>
+      <details><summary>¿Y si no tengo fotos o logo?</summary><p>No hay problema. Podemos usar imágenes de bancos gratuitos y escribir el nombre de tu negocio con una tipografía bonita. Igual te recomendamos tomar fotos reales de tu negocio: generan más confianza.</p></details>
+      <details><summary>¿Qué cuenta como un «cambio» en el plan mensual?</summary><p>Editar textos, fotos, precios, horarios o datos de contacto. Agregar secciones o funciones nuevas se cotiza aparte.</p></details>
+      <details><summary>¿Cómo pago?</summary><p>Por Nequi o Bancolombia. En pago único: 50% para iniciar y 50% al entregar. En mensual: la inicial para iniciar y la cuota cada mes.</p></details>
+      <details><summary>¿Cómo funciona la agenda de citas?</summary><p>Tus clientes eligen día y hora desde tu web y ven solo las horas libres. Tú ves y administras las reservas en un panel privado con tu correo y contraseña. Incluida en el plan Pro.</p></details>
     </div>
   </div>
 </section>
@@ -255,7 +262,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 <footer>
   <div class="wrap">
     <span>© 2026 LV Studio · Colombia · WhatsApp 318 717 9215</span>
-    <a href="https://instagram.com/lv.studio.apps" target="_blank" rel="noopener">@lv.studio.apps</a>
+    <span><a href="https://luisvanegas15-wq.github.io/">Nuestras apps</a> · <a href="https://instagram.com/lv.studio.apps" target="_blank" rel="noopener">@lv.studio.apps</a></span>
   </div>
 </footer>
 
@@ -265,10 +272,66 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 
 <script>
 const WHATSAPP = "573187179215"; // WhatsApp Business de LV Studio
+const wa = t => "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(t);
+
+// ===== PLANES (edita precios aquí) =====
+const PLANES = [
+  {id:"Presencia", tiempo:"Entrega en 3 días hábiles",
+   unico:{p:"$350.000", renov:"$90.000/año"}, mensual:{ini:"$150.000", cuota:"$49.900", cambios:"Hasta 2 cambios al mes"},
+   inc:["Página de 1 sección","Diseño para celular","Botón de WhatsApp","Dominio propio (tunegocio.com)","Servicios, horarios y ubicación"]},
+  {id:"Negocio", tiempo:"Entrega en 5 a 7 días hábiles",
+   unico:{p:"$650.000", renov:"$90.000/año"}, mensual:{ini:"$250.000", cuota:"$79.900", cambios:"Hasta 4 cambios al mes"},
+   inc:["Hasta 4 secciones","Servicios, menú, galería o catálogo","Mapa y formulario de reservas","Dominio propio (tunegocio.com)","SEO básico para Google"]},
+  {id:"Pro con agenda", tiempo:"Entrega en 7 a 10 días hábiles", pro:true,
+   unico:{p:"$1.200.000", renov:"$150.000/año"}, mensual:{ini:"$350.000", cuota:"$119.900", cambios:"Hasta 4 cambios al mes y soporte de la agenda"},
+   inc:["Todo lo del plan Negocio","Agenda de citas en línea","Horas ocupadas bloqueadas en tiempo real","Panel privado para administrar reservas","Confirmación por WhatsApp","Capacitación de uso"]}
+];
+const TXT = {
+  unico:{
+    modo:"<b>Pagas una vez</b> y la web es tuya. Desde el segundo año solo pagas la renovación anual (dominio y web en línea). Incluye una ronda de ajustes antes de publicar; <b>no incluye cambios después</b>.",
+    legal:"<b>Pago único:</b> 50% para iniciar y 50% al entregar. Los cambios después de publicada se cotizan aparte. ¿Quieres cambios todo el año? Elige <b>Mensual con cambios</b>."
+  },
+  mensual:{
+    modo:"<b>Pagas una inicial más baja y una cuota mensual</b> que incluye cambios de textos, fotos, precios y horarios, soporte y tu web siempre en línea. Permanencia mínima de 12 meses.",
+    legal:"<b>Plan mensual:</b> inicial para empezar y cuota mensual por Nequi o Bancolombia. Un «cambio» es editar contenido; secciones o funciones nuevas se cotizan aparte. Si se suspende el pago, la web se pausa."
+  }
+};
+let modo = "unico";
+
+function pintarPlanes(){
+  document.getElementById("modeTxt").innerHTML = TXT[modo].modo;
+  document.getElementById("legal").innerHTML = TXT[modo].legal;
+  const cont = document.getElementById("plans"); cont.innerHTML = "";
+  PLANES.forEach(pl => {
+    const d = document.createElement("div");
+    d.className = "plan" + (pl.pro ? " pro" : "");
+    let precio, extra, msg;
+    if (modo === "unico") {
+      precio = '<div class="p">' + pl.unico.p + ' <small>COP</small></div><div class="p2">Pago único · desde el 2.º año <b>' + pl.unico.renov + '</b></div>';
+      extra = '<li class="no">Cambios después de publicar (se cotizan aparte)</li>';
+      msg = "Hola LV Studio, me interesa el plan " + pl.id.toUpperCase() + " en PAGO ÚNICO (" + pl.unico.p + ").";
+    } else {
+      precio = '<div class="p">' + pl.mensual.cuota + ' <small>/mes</small></div><div class="p2">Inicial <b>' + pl.mensual.ini + '</b> · permanencia 12 meses</div>';
+      extra = '<li>' + pl.mensual.cambios + '</li><li>Soporte y web siempre en línea</li>';
+      msg = "Hola LV Studio, me interesa el plan " + pl.id.toUpperCase() + " MENSUAL (inicial " + pl.mensual.ini + " + " + pl.mensual.cuota + "/mes).";
+    }
+    d.innerHTML = (pl.pro ? '<span class="tag">⭐ MÁS COMPLETO</span>' : '') +
+      '<h3>' + pl.id + '</h3>' + precio +
+      '<div class="time">⏱ ' + pl.tiempo + '<small>desde que recibimos tu material completo</small></div>' +
+      '<ul>' + pl.inc.map(i => '<li>' + i + '</li>').join("") + extra + '</ul>' +
+      '<a class="btn ' + (pl.pro ? 'btn-wa' : 'btn-amb') + '" href="' + wa(msg) + '" target="_blank" rel="noopener">Lo quiero</a>';
+    cont.appendChild(d);
+  });
+}
+document.querySelectorAll(".tg").forEach(b => b.addEventListener("click", () => {
+  modo = b.dataset.m;
+  document.querySelectorAll(".tg").forEach(x => x.classList.toggle("on", x === b));
+  pintarPlanes();
+}));
+pintarPlanes();
+
 document.querySelectorAll('[data-wa]').forEach(el => {
-  el.href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(el.dataset.wa);
-  el.target = "_blank";
-  el.rel = "noopener";
+  el.href = wa(el.dataset.wa); el.target = "_blank"; el.rel = "noopener";
 });
 </script>
 </body>
