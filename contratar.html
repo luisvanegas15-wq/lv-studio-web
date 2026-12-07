@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Firma tu aceptación · LV Studio Webs</title>
+<meta name="description" content="Lee y firma en línea los términos del servicio de páginas web de LV Studio. Recibes una copia en PDF.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="legal.css">
+<style>
+/* Hallmark · contratar: a form someone completes once · shares legal.css and tokens.css (Manifesto, mango y azul) */
+.intro { margin-top: var(--space-sm); max-width: 60ch; }
+.form { margin-top: var(--space-xl); }
+fieldset { margin: 0; padding: var(--space-lg) 0; border: 0; border-top: var(--rule-hair) solid var(--color-rule); }
+fieldset:first-of-type { border-top: var(--rule-bar) solid var(--color-ink); }
+legend { float: left; width: 100%; margin-bottom: var(--space-md); font: 400 var(--text-title)/1.02 var(--font-display); color: var(--color-ink); }
+.grid { clear: both; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-md) var(--space-lg); }
+@media (max-width: 40rem) { .grid { grid-template-columns: minmax(0, 1fr); } }
+.field { display: flex; flex-direction: column; gap: var(--space-2xs); }
+.field label, .group-label { font-size: var(--text-sm); font-weight: 600; color: var(--color-ink); }
+.field input, .field select { min-height: 48px; padding: 0 var(--space-sm); border: var(--rule-hair) solid var(--color-ink-2); border-radius: 0; background: var(--color-paper); color: var(--color-ink); font: 400 var(--text-md)/1.4 var(--font-body); transition: border-color var(--dur-short) var(--ease-out); }
+.field input:hover, .field select:hover { border-color: var(--color-ink); }
+.field input:focus-visible, .field select:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 1px; }
+.field input[aria-invalid="true"], .field select[aria-invalid="true"] { border-color: var(--color-error); }
+.field input:disabled { opacity: 0.55; cursor: not-allowed; }
+.err { min-height: 1.2em; font-size: var(--text-sm); color: var(--color-error); }
+.radios { clear: both; display: flex; flex-wrap: wrap; gap: var(--space-sm); }
+.radio, .check { display: flex; gap: var(--space-sm); align-items: flex-start; cursor: pointer; color: var(--color-ink-2); }
+.radio { min-height: 48px; align-items: center; padding: 0 var(--space-md); border: var(--rule-hair) solid var(--color-ink-2); transition: background-color var(--dur-short) var(--ease-out); }
+.radio:hover { background: var(--color-paper-2); }
+.radio:has(input:checked) { background: var(--color-ink); color: var(--color-paper); border-color: var(--color-ink); }
+.radio input, .check input { width: 20px; height: 20px; margin: 0; flex: none; accent-color: var(--color-accent-deep); }
+.radio input:focus-visible, .check input:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.checks { clear: both; display: flex; flex-direction: column; gap: var(--space-md); }
+.check input { margin-top: 3px; }
+.check b { color: var(--color-ink); }
+.terms { clear: both; margin-bottom: var(--space-lg); border: var(--rule-hair) solid var(--color-rule); }
+.terms summary { display: flex; justify-content: space-between; align-items: center; min-height: 48px; padding: 0 var(--space-md); font-weight: 600; color: var(--color-ink); cursor: pointer; list-style: none; }
+.terms summary::-webkit-details-marker { display: none; }
+.terms summary::after { content: "+"; font: 400 var(--text-xl)/1 var(--font-display); }
+.terms[open] summary::after { content: "−"; }
+.terms summary:hover { background: var(--color-paper-2); }
+.terms summary:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.terms-body { padding: var(--space-md); border-top: var(--rule-hair) solid var(--color-rule); font-size: var(--text-sm); }
+.terms-body h2 { font-size: var(--text-lg); margin: var(--space-md) 0 var(--space-2xs); }
+.terms-body ul { padding-left: var(--space-lg); }
+.pad-wrap { clear: both; }
+#pad { display: block; width: 100%; height: 200px; background: var(--color-paper); border: var(--rule-hair) solid var(--color-ink-2); touch-action: none; cursor: crosshair; }
+#pad:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.pad-row { display: flex; justify-content: space-between; align-items: center; gap: var(--space-md); margin-top: var(--space-xs); font-size: var(--text-sm); color: var(--color-muted); }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 var(--space-lg); border: var(--rule-hair) solid transparent; border-radius: 0; background: none; color: var(--color-ink); font: 600 var(--text-md)/1 var(--font-body); white-space: nowrap; cursor: pointer; text-decoration: none; transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out); }
+.btn:active { transform: translateY(1px); }
+.btn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+.btn--primary { background: var(--color-accent); color: var(--color-accent-ink); }
+.btn--primary:hover { background: var(--color-accent-deep); }
+.btn--quiet { min-height: 44px; padding: 0 var(--space-sm); border-color: var(--color-ink-2); }
+.btn--quiet:hover { background: var(--color-paper-2); }
+.submit { padding-top: var(--space-lg); border-top: var(--rule-bar) solid var(--color-ink); }
+.submit .btn { width: 100%; }
+.status { margin-top: var(--space-md); color: var(--color-ink); }
+.status[data-tone="error"] { color: var(--color-error); }
+.done { margin-top: var(--space-xl); padding: var(--space-lg); background: var(--color-paper-2); border-top: var(--rule-bar) solid var(--color-ink); }
+.done h2 { font-size: var(--text-2xl); }
+.done p { margin-top: var(--space-sm); }
+.done .code { display: block; margin-top: var(--space-2xs); white-space: nowrap; font: 400 var(--text-2xl)/1 var(--font-display); color: var(--color-ink); letter-spacing: var(--tracking-display); }
+.done .row { display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-lg); }
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="Principal">
+  <div class="container">
+    <a href="./" class="mark">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><rect class="logo-bg" width="40" height="40" rx="10"/><path class="logo-l" d="M10 9v20h9" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path class="logo-v" d="M21 21l4 5 8-12" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle class="logo-dot" cx="33" cy="30" r="2.6"/></svg>
+      LV Studio
+    </a>
+    <a class="link" href="./">Volver</a>
+  </div>
+</nav>
+
+<main class="doc">
+  <div class="container">
+    <h1>Firma tu aceptación</h1>
+    <p class="intro">Antes de empezar tu página, lee y firma los términos. Te queda una copia en PDF y nosotros guardamos otra, para tu tranquilidad y la nuestra.</p>
+
+    <form class="form" id="form" novalidate>
+      <fieldset>
+        <legend>1. Tus datos</legend>
+        <div class="grid">
+          <div class="field"><label for="nombre">Nombre completo</label><input id="nombre" name="nombre" autocomplete="name" required minlength="3" maxlength="80"><span class="err" id="nombre-err"></span></div>
+          <div class="field"><label for="documento">Cédula o NIT</label><input id="documento" name="documento" inputmode="numeric" required minlength="5" maxlength="20"><span class="err" id="documento-err"></span></div>
+          <div class="field"><label for="negocio">Nombre del negocio</label><input id="negocio" name="negocio" autocomplete="organization" required minlength="2" maxlength="80"><span class="err" id="negocio-err"></span></div>
+          <div class="field"><label for="whatsapp">WhatsApp</label><input id="whatsapp" name="whatsapp" type="tel" autocomplete="tel" inputmode="tel" required minlength="7" maxlength="20"><span class="err" id="whatsapp-err"></span></div>
+          <div class="field"><label for="correo">Correo</label><input id="correo" name="correo" type="email" autocomplete="email" required maxlength="120"><span class="err" id="correo-err"></span></div>
+          <div class="field"><label for="plan">Plan</label>
+            <select id="plan" name="plan" required><option value="">Elige un plan</option><option>Presencia</option><option>Negocio</option><option>Pro con agenda</option></select>
+            <span class="err" id="plan-err"></span></div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>2. Modalidad</legend>
+        <div class="radios" role="radiogroup" aria-label="Modalidad de pago">
+          <label class="radio"><input type="radio" name="modalidad" value="Pago único" checked> Pago único</label>
+          <label class="radio"><input type="radio" name="modalidad" value="Mensual con cambios"> Mensual con cambios</label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>3. Lee y acepta</legend>
+        <details class="terms" id="terms">
+          <summary>Leer los términos completos aquí</summary>
+          <div class="terms-body" id="terms-body">Cargando los términos…</div>
+        </details>
+        <div class="checks">
+          <label class="check"><input type="checkbox" id="acepta"> <span>Leí y acepto los <a class="link" href="terminos.html" target="_blank" rel="noopener">términos y condiciones</a> del servicio de páginas web.</span></label>
+          <label class="check" id="perm-row" hidden><input type="checkbox" id="permanencia"> <span>Acepto de forma expresa la <b>permanencia mínima de 12 meses</b> del plan mensual, a cambio de una inicial más baja. Si termino antes, pago solo la parte proporcional del descuento de la inicial (punto 4 de los términos).</span></label>
+          <label class="check"><input type="checkbox" id="datos"> <span>Autorizo a LV Studio a tratar mis datos para prestar el servicio, según la <a class="link" href="privacidad.html" target="_blank" rel="noopener">política de privacidad</a> (Ley 1581 de 2012).</span></label>
+          <span class="err" id="checks-err"></span>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>4. Tu firma</legend>
+        <div class="pad-wrap">
+          <canvas id="pad" tabindex="0" aria-label="Espacio para firmar con el dedo o el mouse"></canvas>
+          <div class="pad-row"><span>Firma con el dedo o con el mouse.</span><button class="btn btn--quiet" type="button" id="clear">Borrar firma</button></div>
+          <span class="err" id="pad-err"></span>
+        </div>
+      </fieldset>
+
+      <div class="submit">
+        <button class="btn btn--primary" type="submit" id="send">Firmar y descargar mi copia</button>
+        <p class="status" id="status" role="status" aria-live="polite"></p>
+      </div>
+    </form>
+
+    <div class="done" id="done" hidden tabindex="-1">
+      <h2>Aceptación firmada</h2>
+      <p>Tu código es <span class="code" id="code"></span></p>
+      <p id="done-msg">Tu copia en PDF se descargó en tu dispositivo. Envíanos el código por WhatsApp para empezar tu página.</p>
+      <div class="row">
+        <a class="btn btn--primary" id="wa" target="_blank" rel="noopener">Enviar el código por WhatsApp</a>
+        <button class="btn btn--quiet" type="button" id="again">Descargar mi copia otra vez</button>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="container">
+    <span>© 2026 LV Studio, Colombia</span>
+    <span class="foot-links"><a class="link" href="privacidad.html">Política de privacidad</a><a class="link" href="terminos.html">Términos y condiciones</a></span>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL = "https://dpyaydojbnycnnvnzdjv.supabase.co"; // proyecto Academia-LV (el mismo de las reseñas)
+const SUPABASE_KEY = "sb_publishable_7LiTxG5I2-4_dH-3bxcX1A_vfKOVdmj";
+const WHATSAPP = "573187179215";
+const VERSION = "Términos del servicio de páginas web, vigentes desde el 7 de diciembre de 2026";
+const $ = id => document.getElementById(id);
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+
+// Plan y modalidad desde el enlace (?plan=Negocio&modo=mensual)
+const qs = new URLSearchParams(location.search);
+if (qs.get("plan")) $("plan").value = qs.get("plan");
+if (qs.get("modo") === "mensual") document.querySelector('input[value="Mensual con cambios"]').checked = true;
+const modalidad = () => document.querySelector('input[name="modalidad"]:checked').value;
+function syncPerm(){ $("perm-row").hidden = modalidad() !== "Mensual con cambios"; if ($("perm-row").hidden) $("permanencia").checked = false; }
+document.querySelectorAll('input[name="modalidad"]').forEach(r => r.addEventListener("change", syncPerm)); syncPerm();
+
+// Términos completos, leídos de terminos.html (una sola fuente)
+let termsText = [];
+fetch("terminos.html").then(r => r.text()).then(h => {
+  const d = new DOMParser().parseFromString(h, "text/html");
+  const secs = d.querySelectorAll("main section");
+  $("terms-body").innerHTML = ""; termsText = [];
+  secs.forEach(s => {
+    $("terms-body").appendChild(document.importNode(s, true));
+    termsText.push({ h: s.querySelector("h2").textContent.trim(), p: [...s.querySelectorAll("p, li")].map(x => x.textContent.replace(/\s+/g, " ").trim()) });
+  });
+}).catch(() => { $("terms-body").innerHTML = 'No se pudieron cargar aquí. Léelos en <a class="link" href="terminos.html" target="_blank" rel="noopener">esta página</a>.'; });
+
+// Firma
+const pad = $("pad"), ctx = pad.getContext("2d"); let drawing = false, signed = false;
+function sizePad(){ const r = pad.getBoundingClientRect(), k = window.devicePixelRatio || 1; pad.width = r.width * k; pad.height = r.height * k; ctx.setTransform(k, 0, 0, k, 0, 0); ctx.lineWidth = 2.4; ctx.lineCap = "round"; ctx.lineJoin = "round"; ctx.strokeStyle = css("--color-ink"); signed = false; }
+sizePad(); window.addEventListener("resize", () => { if (!signed) sizePad(); });
+const pt = e => { const r = pad.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+pad.addEventListener("pointerdown", e => { drawing = true; pad.setPointerCapture(e.pointerId); const [x, y] = pt(e); ctx.beginPath(); ctx.moveTo(x, y); });
+pad.addEventListener("pointermove", e => { if (!drawing) return; const [x, y] = pt(e); ctx.lineTo(x, y); ctx.stroke(); signed = true; $("pad-err").textContent = ""; });
+["pointerup", "pointercancel", "pointerleave"].forEach(t => pad.addEventListener(t, () => drawing = false));
+$("clear").addEventListener("click", () => { ctx.clearRect(0, 0, pad.width, pad.height); signed = false; });
+
+// Validación
+const rules = {
+  nombre: v => v.length >= 3 || "Escribe tu nombre completo.",
+  documento: v => /^[0-9.\-\s]{5,20}$/.test(v) || "Escribe tu cédula o NIT, solo números.",
+  negocio: v => v.length >= 2 || "Escribe el nombre de tu negocio.",
+  whatsapp: v => /^[0-9+\s]{7,20}$/.test(v) || "Escribe un número de WhatsApp válido.",
+  correo: v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) || "Escribe un correo válido.",
+  plan: v => !!v || "Elige un plan."
+};
+function check(id){ const el = $(id), r = rules[id](el.value.trim()); const ok = r === true; el.setAttribute("aria-invalid", ok ? "false" : "true"); $(id + "-err").textContent = ok ? "" : r; return ok; }
+Object.keys(rules).forEach(id => $(id).addEventListener("blur", () => check(id)));
+
+const code = () => { const d = new Date(), z = n => String(n).padStart(2, "0"); const a = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; let r = ""; crypto.getRandomValues(new Uint8Array(5)).forEach(b => r += a[b % a.length]); return "LV-" + d.getFullYear() + z(d.getMonth() + 1) + z(d.getDate()) + "-" + r; };
+async function sha256(buf){ const h = await crypto.subtle.digest("SHA-256", buf); return [...new Uint8Array(h)].map(b => b.toString(16).padStart(2, "0")).join(""); }
+
+function buildPdf(data){
+  const { jsPDF } = window.jspdf; const doc = new jsPDF({ unit: "mm", format: "letter" });
+  const W = 216, M = 20, maxW = W - 2 * M; let y = 22;
+  const need = h => { if (y + h > 262) { doc.addPage(); y = 20; } };
+  const text = (t, size, bold) => { doc.setFont("helvetica", bold ? "bold" : "normal"); doc.setFontSize(size); doc.splitTextToSize(t, maxW).forEach(l => { need(size * 0.45); doc.text(l, M, y); y += size * 0.45; }); };
+  text("LV Studio · Aceptación de términos del servicio de páginas web", 14, true); y += 2;
+  text("Código: " + data.codigo + "     Fecha y hora: " + data.fecha + " (hora Colombia)", 10); y += 3;
+  text("Cliente", 12, true);
+  [["Nombre", data.nombre], ["Cédula o NIT", data.documento], ["Negocio", data.negocio], ["WhatsApp", data.whatsapp], ["Correo", data.correo], ["Plan", data.plan], ["Modalidad", data.modalidad]].forEach(([k, v]) => text(k + ": " + v, 10));
+  y += 3; text("Declaraciones", 12, true);
+  text("[X] Leí y acepto los términos y condiciones (" + VERSION + ").", 10);
+  if (data.modalidad === "Mensual con cambios") text("[X] Acepto de forma expresa la permanencia mínima de 12 meses del plan mensual, a cambio de una inicial más baja; si termino antes, pago solo la parte proporcional del descuento de la inicial.", 10);
+  text("[X] Autorizo a LV Studio a tratar mis datos según su política de privacidad (Ley 1581 de 2012).", 10);
+  y += 3; text("Firma del cliente", 12, true); need(42);
+  const sig = document.createElement("canvas"); sig.width = 600; sig.height = Math.round(600 * pad.height / pad.width); const sc = sig.getContext("2d"); sc.fillStyle = css("--color-sheet"); sc.fillRect(0, 0, sig.width, sig.height); sc.drawImage(pad, 0, 0, sig.width, sig.height);
+  doc.addImage(sig.toDataURL("image/jpeg", 0.85), "JPEG", M, y, 80, 80 * pad.height / pad.width); y += 80 * pad.height / pad.width + 2;
+  text(data.nombre + ", C.C./NIT " + data.documento, 10);
+  text("Prestador: Luis Adolfo Vanegas Lasso, LV Studio. lvstudio.apps@gmail.com, WhatsApp 318 717 9215.", 9);
+  text("Documento firmado electrónicamente (Ley 527 de 1999). LV Studio conserva una copia y la huella digital (SHA-256) de este archivo.", 9);
+  doc.addPage(); y = 20; text("Términos y condiciones aceptados", 14, true); text(VERSION, 9); y += 2;
+  termsText.forEach(s => { y += 2; text(s.h, 11, true); s.p.forEach(p => text(p, 9.5)); });
+  return doc;
+}
+
+let lastPdf = null, lastCode = "";
+$("form").addEventListener("submit", async e => {
+  e.preventDefault();
+  const okFields = Object.keys(rules).map(check).every(Boolean);
+  const mensual = modalidad() === "Mensual con cambios";
+  const okChecks = $("acepta").checked && $("datos").checked && (!mensual || $("permanencia").checked);
+  $("checks-err").textContent = okChecks ? "" : "Marca las casillas de aceptación para continuar.";
+  $("pad-err").textContent = signed ? "" : "Firma en el recuadro.";
+  if (!okFields || !okChecks || !signed) { const bad = document.querySelector('[aria-invalid="true"]'); (bad || (!okChecks ? $("acepta") : pad)).focus(); return; }
+  if (!termsText.length) { $("status").dataset.tone = "error"; $("status").textContent = "Aún no cargan los términos. Revisa tu conexión e inténtalo de nuevo."; return; }
+
+  $("send").disabled = true; $("status").dataset.tone = ""; $("status").textContent = "Generando tu copia firmada…";
+  const data = { codigo: code(), fecha: new Date().toLocaleString("es-CO", { timeZone: "America/Bogota" }), modalidad: modalidad() };
+  ["nombre", "documento", "negocio", "whatsapp", "correo", "plan"].forEach(k => data[k] = $(k).value.trim());
+  const doc = buildPdf(data); const bytes = doc.output("arraybuffer"); const hash = await sha256(bytes);
+  lastPdf = doc; lastCode = data.codigo;
+  doc.save(data.codigo + ".pdf");
+
+  let saved = false;
+  try {
+    const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+    const up = await sb.storage.from("contratos").upload(data.codigo + ".pdf", new Blob([bytes], { type: "application/pdf" }), { upsert: false });
+    if (up.error) throw up.error;
+    const ins = await sb.from("aceptaciones").insert({ codigo: data.codigo, nombre: data.nombre, documento: data.documento, negocio: data.negocio, whatsapp: data.whatsapp, correo: data.correo, plan: data.plan, modalidad: data.modalidad, acepta_terminos: true, acepta_permanencia: mensual, autoriza_datos: true, version_terminos: VERSION, hash_pdf: hash, archivo: data.codigo + ".pdf", navegador: navigator.userAgent.slice(0, 200) });
+    if (ins.error) throw ins.error;
+    saved = true;
+  } catch (err) { console.warn("No se guardó en el servidor:", err); }
+
+  $("code").textContent = data.codigo;
+  $("done-msg").textContent = saved
+    ? "Tu copia en PDF se descargó en tu dispositivo y nosotros guardamos otra. Envíanos el código por WhatsApp para empezar tu página."
+    : "Tu copia en PDF se descargó en tu dispositivo. No pudimos guardar nuestra copia en el servidor: envíanos el PDF por WhatsApp junto con el código.";
+  const msg = "Hola LV Studio, firmé la aceptación de términos. Código: " + data.codigo + ". Plan " + data.plan + " (" + data.modalidad + "). Huella del PDF: " + hash.slice(0, 16) + (saved ? "" : ". Te envío el PDF.");
+  $("wa").href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(msg);
+  $("form").hidden = true; $("done").hidden = false; $("done").focus();
+});
+$("again").addEventListener("click", () => lastPdf && lastPdf.save(lastCode + ".pdf"));
+</script>
+</body>
+</html>

@@ -4,7 +4,7 @@
 @import url("./tokens.css");
 @import url("./base.css");
 
-:root { --nav-h: 72px; --color-brand-navy: oklch(28% 0.07 262); --color-brand-green: oklch(72% 0.17 150); --color-brand-amber: oklch(82% 0.13 75); --color-brand-white: oklch(98% 0.01 90); }
+:root { --nav-h: 72px; --color-brand-navy: oklch(28% 0.07 262); --color-brand-green: oklch(72% 0.17 150); --color-brand-amber: oklch(82% 0.13 75); --color-brand-white: oklch(98% 0.01 90); --color-sheet: oklch(100% 0 0); }
 body { color: var(--color-ink-2); }
 h1, h2 { text-transform: uppercase; color: var(--color-ink); line-height: 1.02; }
 
