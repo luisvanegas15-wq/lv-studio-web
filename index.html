@@ -11,7 +11,7 @@
 <style>
 /* Hallmark · shape: Catalogue (swapped from Letter: the page sells plans) · genre: editorial · theme: Manifesto (deal 2/3, seed small-web-studio-selling-10b7·2c0668ee·2026-12-07·r0) · redesign: full · draw: 5cd0e3
  * hero: Poster · nav: slab · footer: colophon block · imagery: the product (captures of the three demos) · signature: the price set huge beside the headline
- * axes: dark/display-condensed/warm · posture: committed · contrast: pass · fold: pass · v2.0.0 */
+ * axes: light/display-condensed/warm · palette: mango y azul, from the LV logo (by request) · posture: committed · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H5 E4 S4 R4 V4 · weakest: S, a web studio page could be any studio; led with the real price and the real demos instead of claims */
 /* Hallmark · waive 38iii · the red word agenda sits once in the hero head · Manifesto names one red word in the hero as its signature */
 @import url("./tokens.css");
@@ -21,6 +21,7 @@
   --color-brand-navy: oklch(28% 0.07 262);
   --color-brand-green: oklch(72% 0.17 150);
   --color-brand-amber: oklch(82% 0.13 75);
+  --color-brand-white: oklch(98% 0.01 90);
   --nav-h: 72px;
 }
 
@@ -50,7 +51,7 @@ h1, h2, h3 { text-transform: uppercase; color: var(--color-ink); line-height: 1.
 .mark:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 4px; }
 .mark svg { width: 36px; height: 36px; }
 .logo-bg { fill: var(--color-brand-navy); }
-.logo-l { stroke: var(--color-ink); }
+.logo-l { stroke: var(--color-brand-white); }
 .logo-v { stroke: var(--color-brand-green); }
 .logo-dot { fill: var(--color-brand-amber); }
 .nav-links { display: flex; gap: var(--space-lg); margin-left: auto; font-size: var(--text-sm); font-weight: 500; }
@@ -163,8 +164,8 @@ details p { padding-bottom: var(--space-lg); color: var(--color-ink-2); }
 .close .container { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: var(--gap-columns); align-items: end; }
 .close h2 { color: var(--color-accent-ink); font-size: var(--text-display-s); max-width: 18ch; }
 .close p { margin-top: var(--space-md); }
-.close .btn { margin-top: var(--space-lg); background: var(--color-paper); color: var(--color-ink); }
-.close .btn:hover { background: var(--color-paper-3); }
+.close .btn { margin-top: var(--space-lg); background: var(--color-ink); color: var(--color-paper); }
+.close .btn:hover { background: var(--color-ink-2); }
 .close .btn:focus-visible { outline-color: var(--color-accent-ink); }
 .contact { display: flex; flex-direction: column; gap: var(--space-xs); font-size: var(--text-sm); }
 .contact a { color: var(--color-accent-ink); }
