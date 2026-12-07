@@ -1,0 +1,19 @@
+# Cómo actualizar esta web (lv-studio-web)
+
+La web está lista para producción. Para cambios mensuales no hace falta rediseñar nada: solo se tocan estos puntos.
+
+| Qué quieres cambiar | Dónde está | Qué se edita |
+| --- | --- | --- |
+| Precios, planes o lo que incluye cada plan | `index.html`, bloque `const PLANES = [...]` | Los valores `p`, `renov`, `ini`, `cuota` y la lista `inc` |
+| Textos de pago único / mensual | `index.html`, bloque `const TXT = {...}` | `modo` y `legal` |
+| Número de WhatsApp | `const WHATSAPP` en `index.html` y en cada demo | El número con 57 adelante |
+| Preguntas frecuentes | `index.html`, sección `id="faq"` | Un bloque `<details>` por pregunta |
+| Una demo nueva | Copiar una `demo-*.html`, cambiar textos y agregarla en la sección `id="portafolio"` | Captura en `images/demos/` |
+| Términos o privacidad | `terminos.html` y `privacidad.html` | Cambiar también la fecha "Vigente desde" y la constante `VERSION` en `contratar.html` |
+
+## Reglas para que no se dañe
+
+1. Los colores y letras viven en `tokens.css`. No se escriben colores sueltos en las páginas.
+2. Si cambias los términos, cambia la fecha y la constante `VERSION` de `contratar.html`: así cada contrato firmado queda ligado a la versión que aceptó el cliente.
+3. Las aceptaciones firmadas no se borran ni se editan (Supabase, tabla `aceptaciones` y carpeta `contratos`).
+4. Después de cada cambio, abre la web en el celular y revisa: botones de WhatsApp, cambio de pago único/mensual, demos y firma.
