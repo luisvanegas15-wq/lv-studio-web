@@ -4,231 +4,280 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>La Buena Mesa · Demo LV Studio</title>
-<meta name="description" content="Restaurante La Buena Mesa: comida colombiana, reservas y domicilios. Página de ejemplo creada por LV Studio.">
+<meta name="description" content="Demo de LV Studio: página de un restaurante con menú, galería, mapa y reservas por WhatsApp.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,500&display=swap" rel="stylesheet">
 <style>
-:root{--cream:#FFF8EE;--card:#FFFFFF;--dark:#2B1A12;--terra:#C2410C;--gold:#E9A23B;--mut:#7A6A5E;--line:#EADFD0;--green:#22C55E}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:'Poppins',sans-serif;background:var(--cream);color:var(--dark);line-height:1.6}
-a{color:inherit;text-decoration:none}
-.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
-.serif{font-family:'Playfair Display',serif}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 26px;border-radius:999px;font-weight:600;font-size:16px;border:none;cursor:pointer;font-family:inherit}
-.btn-terra{background:var(--terra);color:#fff}
-.btn-gold{background:var(--gold);color:var(--dark)}
-.btn-wa{background:var(--green);color:#fff}
-.btn-out{border:2px solid rgba(255,255,255,.6);color:#fff}
-/* Franja demo */
-.demo-bar{background:#8B7CF6;color:#fff;font-size:13px;text-align:center;padding:9px 14px;font-weight:500}
-.demo-bar a{font-weight:700;text-decoration:underline}
-/* Nav */
-nav{position:sticky;top:0;z-index:30;background:rgba(255,248,238,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:14px}
-.logo{font-family:'Playfair Display';font-size:22px;font-weight:700;white-space:nowrap}
-.logo i{color:var(--terra)}
-.menu-links{display:flex;gap:20px;font-size:15px;font-weight:500;overflow-x:auto}
-.menu-links a{white-space:nowrap;color:var(--mut)}
-.menu-links a:hover{color:var(--terra)}
-@media(max-width:700px){.menu-links{display:none}}
-/* Hero */
-.hero{color:#fff;padding:90px 0 80px;background:
- linear-gradient(180deg,rgba(43,26,18,.55),rgba(43,26,18,.9)),
- radial-gradient(circle at 75% 35%,#8a3b12 0,#4a200c 45%,#2B1A12 80%)}
-.hero small{color:var(--gold);letter-spacing:3px;font-weight:600;font-size:13px}
-.hero h1{font-size:clamp(44px,9vw,84px);line-height:1.05;margin:10px 0 6px}
-.hero h1 i{color:var(--gold)}
-.hero p{max-width:520px;color:#F1E4D6;font-size:17px}
-.hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
-.badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
-.badges span{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);padding:7px 14px;border-radius:999px;font-size:13px}
-/* Secciones */
-section{padding:70px 0}
-.st{text-align:center;margin-bottom:30px}
-.st small{color:var(--terra);font-weight:600;letter-spacing:2px;font-size:13px}
-.st h2{font-size:clamp(34px,6vw,50px);line-height:1.1}
-.st p{color:var(--mut);margin-top:6px}
-/* Menú */
-.tabs{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:26px}
-.tab{padding:10px 20px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-weight:600;font-size:15px;cursor:pointer;font-family:inherit;color:var(--dark)}
-.tab.on{background:var(--dark);color:#fff;border-color:var(--dark)}
-.items{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-@media(max-width:720px){.items{grid-template-columns:1fr}}
-.item{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px;display:flex;justify-content:space-between;gap:14px}
-.item b{font-size:17px}
-.item small{display:block;color:var(--mut);font-size:14px}
-.item .p{font-family:'Playfair Display';font-weight:700;font-size:20px;color:var(--terra);white-space:nowrap}
-.cat{display:none}.cat.on{display:grid}
-/* Galería */
-.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-@media(max-width:720px){.gal{grid-template-columns:1fr 1fr}}
-.ph{aspect-ratio:1;border-radius:20px;display:flex;align-items:flex-end;padding:16px;color:#fff;font-weight:600;font-size:15px;position:relative;overflow:hidden}
-.ph:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(0,0,0,.6))}
-.ph span{position:relative}
-.ph.big{grid-column:span 2;aspect-ratio:auto}
-@media(max-width:720px){.ph.big{grid-column:span 2;aspect-ratio:2/1}}
-.c1{background:radial-gradient(circle at 30% 30%,#E9A23B,#8a3b12)}
-.c2{background:radial-gradient(circle at 70% 30%,#7BAA4F,#2F5A1E)}
-.c3{background:radial-gradient(circle at 40% 60%,#F2C14E,#B4561C)}
-.c4{background:radial-gradient(circle at 60% 40%,#D9663A,#5A1F0B)}
-.c5{background:radial-gradient(circle at 30% 70%,#F4E1C1,#B98B5A)}
-.c6{background:radial-gradient(circle at 50% 50%,#9C4A2B,#2B1A12)}
-.gnote{text-align:center;color:var(--mut);font-size:13px;margin-top:12px}
-/* Contacto */
-.contact{display:grid;grid-template-columns:1fr 1fr;gap:22px}
-@media(max-width:820px){.contact{grid-template-columns:1fr}}
-.box{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px}
-.box h3{font-family:'Playfair Display';font-size:24px;margin-bottom:12px}
-.info{display:flex;flex-direction:column;gap:12px;margin-bottom:16px}
-.info div{display:flex;gap:12px;align-items:flex-start;font-size:15px}
-.info svg{width:22px;height:22px;flex:none;stroke:var(--terra);margin-top:2px}
-.map{width:100%;height:240px;border:0;border-radius:16px}
-form{display:flex;flex-direction:column;gap:12px}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-label{font-size:13px;font-weight:600;color:var(--mut);display:flex;flex-direction:column;gap:5px}
-input,select,textarea{font-family:inherit;font-size:15px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--cream);color:var(--dark)}
-input:focus,select:focus,textarea:focus{outline:none;border-color:var(--terra)}
-textarea{resize:vertical;min-height:80px}
-.ok{display:none;background:#E9F8EF;color:#166534;border-radius:12px;padding:12px;font-size:14px}
-/* Footer */
-footer{background:var(--dark);color:#D9C9B8;text-align:center;padding:34px 20px;font-size:14px}
-footer .logo{color:#fff;margin-bottom:6px}
-footer a{color:var(--gold);font-weight:600}
-.float{position:fixed;right:18px;bottom:18px;width:60px;height:60px;border-radius:50%;background:var(--green);display:grid;place-items:center;box-shadow:0 8px 28px rgba(34,197,94,.45);z-index:40}
-.float svg{width:30px;height:30px}
+/* Hallmark · shape: Menu-first (the carta is the page) · genre: editorial · theme: Riso (deal 3/3) · redesign: full
+ * hero: Split, head left and the hands on the dough right · nav: bar with three links and one action · footer: credit strip · imagery: three library photographs in the blue and pink drums · signature: the misregistered word enamora
+ * axes: light/grotesk-heavy/chromatic-pink · posture: committed · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: imagery, the library has no Colombian dishes; market, dough and knife in duotone stand in until the restaurant's own photos replace them */
+/* Hallmark · waive 38iii · .misreg on enamora, once · Riso's misregistered word is the theme's one sanctioned accent in the hero head */
+/* Hallmark · waive 81 · img src on upload.wikimedia.org in every slot · the photos load live; only the build sandbox blocks the host */
+@import url("./css/restaurante/tokens.css");
+@import url("./css/restaurante/base.css");
+
+body { color: var(--color-ink); }
+h1, h2, h3 { font-weight: var(--display-weight); color: var(--color-ink); }
+h1 { line-height: 0.92; } h2 { line-height: 0.98; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-xs); min-height: 48px; padding: 0 var(--space-lg); border: 1.5px solid transparent; border-radius: var(--radius-card); font: var(--display-weight) 0.9375rem/1 var(--font-display); text-decoration: none; white-space: nowrap; cursor: pointer; transition: background-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out); }
+.btn svg { width: 20px; height: 20px; fill: currentColor; }
+.btn:active { transform: translate(1px, 1px); }
+.btn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+.btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+.btn--primary { background: var(--color-accent); color: var(--color-accent-ink); }
+.btn--primary:hover { background: var(--color-paper-3); }
+.btn--secondary { border-color: var(--color-ink); color: var(--color-ink); }
+.btn--secondary:hover { background: var(--color-paper-2); }
+.link { color: var(--color-ink); text-decoration: underline; text-decoration-color: var(--color-accent); text-decoration-thickness: 2px; text-underline-offset: 0.2em; transition: text-decoration-thickness var(--dur-short) var(--ease-out); }
+.link:hover { text-decoration-thickness: 4px; }
+.link:active { color: var(--color-ink-2); }
+.link:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+
+.demo-bar { background: var(--color-ink); color: var(--color-paper); font-size: var(--text-sm); }
+.demo-bar .container { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-2xs) var(--space-sm); padding-block: var(--space-xs); text-align: center; }
+.demo-bar a { color: var(--color-paper); text-decoration: underline; text-decoration-color: var(--color-accent); }
+.demo-bar a:focus-visible { outline: 2px solid var(--color-paper); outline-offset: 2px; }
+
+.nav { border-bottom: 1.5px solid var(--color-ink); }
+.nav .container { display: flex; align-items: center; gap: var(--space-xl); min-height: 72px; }
+.brand { font: var(--display-weight) var(--text-xl)/1 var(--font-display); color: var(--color-ink); text-decoration: none; white-space: nowrap; letter-spacing: var(--tracking-display); }
+.brand:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+.nav-links { display: flex; gap: var(--space-lg); margin-left: auto; font-size: var(--text-sm); font-weight: 500; }
+.nav-links a { color: var(--color-ink); text-decoration: none; }
+.nav-links a:hover { text-decoration: underline; text-decoration-color: var(--color-accent); text-decoration-thickness: 2px; }
+.nav-links a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+@media (max-width: 52rem) { .nav-links { display: none; } .nav .btn { margin-left: auto; } }
+
+/* hero */
+.hero { padding-block: var(--space-2xl) var(--space-3xl); }
+.hero .container { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: var(--gap-columns); align-items: center; }
+.hero h1 { font-size: clamp(3.5rem, 8.5vw, 9rem); letter-spacing: var(--tracking-display); max-width: none; }
+.misreg { position: relative; display: inline-block; isolation: isolate; }
+.misreg::after { content: attr(data-text); position: absolute; inset: 0; z-index: -1; white-space: nowrap; pointer-events: none; color: var(--color-accent); transform: translate(0, 0); animation: settle var(--dur-long) var(--ease-out) forwards; }
+@keyframes settle { to { transform: translate(3px, 4px); } }
+.hero .lead { margin-top: var(--space-md); max-width: 36ch; font-size: var(--text-lg); }
+.actions { display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-lg); }
+.shot { margin: 0; }
+.shot .frame { aspect-ratio: 4 / 3; border-radius: var(--radius-card); }
+.shot figcaption { margin-top: var(--space-xs); font-size: var(--text-sm); font-weight: 500; color: var(--color-muted); }
+@media (max-width: 52rem) { .hero .container { grid-template-columns: minmax(0, 1fr); } }
+
+/* what the house offers */
+.offer { background: var(--color-paper-2); padding-block: var(--space-xl); }
+.offer ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-md); }
+.offer li { font: var(--display-weight) var(--text-xl)/1.05 var(--font-display); letter-spacing: var(--tracking-display); padding-left: var(--space-sm); border-left: 1.5px solid var(--color-ink); }
+@media (max-width: 52rem) { .offer ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+.section { padding-block: var(--section-gap-s); }
+.head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--space-sm); margin-bottom: var(--space-xl); }
+.head h2 { font-size: var(--text-display-s); letter-spacing: var(--tracking-display); }
+.head p { color: var(--color-muted); }
+
+/* the carta */
+.tabs { display: flex; flex-wrap: wrap; gap: var(--space-xs); margin-bottom: var(--space-lg); }
+.tab { min-height: 44px; padding: 0 var(--space-md); border: 1.5px solid var(--color-ink); border-radius: var(--radius-card); background: none; color: var(--color-ink); font: var(--display-weight) 0.9375rem/1 var(--font-display); cursor: pointer; transition: background-color var(--dur-short) var(--ease-out); }
+.tab:hover { background: var(--color-paper-2); }
+.tab:active { transform: translate(1px, 1px); }
+.tab:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.tab.on { background: var(--color-ink); color: var(--color-paper); }
+.cat { display: none; list-style: none; margin: 0; padding: 0; border-top: 1.5px solid var(--color-ink); grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-2xl); }
+.cat.on { display: grid; }
+.cat li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-2xs) var(--space-md); align-items: baseline; padding-block: var(--space-md); border-bottom: var(--rule-hair) solid var(--color-rule); }
+.cat h3 { font-size: var(--text-xl); letter-spacing: var(--tracking-display); }
+.cat .p { font: var(--display-weight) var(--text-xl)/1 var(--font-display); font-variant-numeric: tabular-nums; }
+.cat .d { grid-column: 1 / -1; font-size: var(--text-sm); color: var(--color-muted); }
+@media (max-width: 52rem) { .cat { grid-template-columns: minmax(0, 1fr); } }
+
+/* gallery */
+.gal { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); grid-template-rows: auto auto; gap: var(--space-md); }
+.gal .frame { border-radius: var(--radius-card); aspect-ratio: 4 / 3; }
+.gal figure { margin: 0; }
+.gal figure:first-child { grid-row: 1 / span 2; }
+.gal figure:first-child .frame { aspect-ratio: auto; height: 100%; min-height: 360px; }
+.gal figcaption { margin-top: var(--space-2xs); font-size: var(--text-sm); color: var(--color-muted); }
+.gnote { margin-top: var(--space-md); font-size: var(--text-sm); color: var(--color-muted); }
+@media (max-width: 52rem) { .gal { grid-template-columns: minmax(0, 1fr); } .gal figure:first-child { grid-row: auto; } .gal figure:first-child .frame { height: auto; min-height: 0; aspect-ratio: 4 / 3; } }
+
+/* contact and booking */
+.contact { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: var(--gap-columns); }
+.contact h3 { font-size: var(--text-2xl); letter-spacing: var(--tracking-display); margin-bottom: var(--space-md); }
+.info { list-style: none; margin: 0 0 var(--space-lg); padding: 0; border-top: 1.5px solid var(--color-ink); }
+.info li { padding-block: var(--space-sm); border-bottom: var(--rule-hair) solid var(--color-rule); }
+.info small { display: block; font-size: var(--text-sm); color: var(--color-muted); }
+.map { display: block; width: 100%; height: 260px; border: 1.5px solid var(--color-ink); border-radius: var(--radius-card); }
+.book { background: var(--color-paper-2); padding: var(--space-lg); border-radius: var(--radius-card); }
+form { display: flex; flex-direction: column; gap: var(--space-md); }
+.row2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-md); }
+.field { display: flex; flex-direction: column; gap: var(--space-2xs); font-size: var(--text-sm); font-weight: 500; }
+.field input, .field select, .field textarea { min-height: 48px; padding: var(--space-xs) var(--space-sm); border: 1.5px solid var(--color-ink); border-radius: var(--radius-card); background: var(--color-paper); color: var(--color-ink); font: 400 var(--text-md)/1.4 var(--font-body); transition: border-color var(--dur-short) var(--ease-out); }
+.field textarea { min-height: 96px; resize: vertical; }
+.field input:focus-visible, .field select:focus-visible, .field textarea:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 1px; }
+.field input:hover, .field select:hover, .field textarea:hover { border-color: var(--color-ink-2); }
+.field input[aria-invalid="true"] { border-color: var(--color-error); }
+.check .link { white-space: nowrap; }
+.check { display: flex; gap: var(--space-sm); align-items: flex-start; font-size: var(--text-sm); cursor: pointer; }
+.check input { width: 20px; height: 20px; margin: var(--space-3xs) 0 0; flex: none; accent-color: var(--color-ink); }
+.check input:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.err { min-height: 1.2em; font-size: var(--text-sm); color: var(--color-error); }
+.ok { font-size: var(--text-sm); font-weight: 500; color: var(--color-ink); }
+@media (max-width: 52rem) { .contact { grid-template-columns: minmax(0, 1fr); } }
+
+.foot { background: var(--color-ink); color: var(--color-paper); padding-block: var(--space-xl); font-size: var(--text-sm); }
+.foot .container { display: flex; flex-direction: column; gap: var(--space-xs); }
+.foot .brand { color: var(--color-paper); font-size: var(--text-2xl); }
+.foot a { white-space: nowrap; color: var(--color-paper); text-decoration: underline; text-decoration-color: var(--color-accent); text-decoration-thickness: 2px; }
+.foot a:hover { text-decoration-thickness: 4px; }
+.foot a:focus-visible { outline: 2px solid var(--color-paper); outline-offset: 2px; }
+
+.float { position: fixed; right: var(--space-md); bottom: var(--space-md); z-index: var(--z-raised); display: grid; place-items: center; width: 56px; height: 56px; border-radius: var(--radius-card); background: var(--color-accent); color: var(--color-accent-ink); transition: background-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out); }
+.float:hover { background: var(--color-paper-3); }
+.float:active { transform: translate(1px, 1px); }
+.float:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+.float svg { width: 28px; height: 28px; fill: currentColor; }
 </style>
 </head>
 <body>
 
-<div class="demo-bar">Página de ejemplo creada por LV Studio · Plan Negocio · <a data-wa="Hola LV Studio, vi la demo del RESTAURANTE y quiero una página así para mi negocio.">Quiero una así</a></div>
+<div class="demo-bar"><div class="container"><span>Página de ejemplo creada por LV Studio, plan Negocio.</span><a data-wa="Hola LV Studio, vi la demo del RESTAURANTE y quiero una página así para mi negocio.">Quiero una así</a></div></div>
 
-<nav>
-  <div class="wrap">
-    <a href="#inicio" class="logo">La Buena <i>Mesa</i></a>
-    <div class="menu-links">
-      <a href="#inicio">Inicio</a><a href="#menu">Menú</a><a href="#galeria">Galería</a><a href="#contacto">Contacto</a>
-    </div>
-    <a href="#contacto" class="btn btn-terra" style="padding:9px 18px;font-size:14px">Reservar</a>
+<nav class="nav" aria-label="Principal">
+  <div class="container">
+    <a href="#inicio" class="brand">La Buena Mesa</a>
+    <div class="nav-links"><a href="#menu">Menú</a><a href="#galeria">Galería</a><a href="#contacto">Contacto</a></div>
+    <a href="#contacto" class="btn btn--primary">Reservar</a>
   </div>
 </nav>
 
-<!-- 1. INICIO -->
 <header class="hero" id="inicio">
-  <div class="wrap">
-    <small>COCINA COLOMBIANA · PALMIRA</small>
-    <h1 class="serif">Sabor que <i>enamora</i></h1>
-    <p>Platos caseros hechos con ingredientes frescos del Valle. Ven a disfrutar en familia o pide a domicilio.</p>
-    <div class="cta">
-      <a href="#menu" class="btn btn-gold">Ver menú</a>
-      <a class="btn btn-out" data-wa="Hola, vi la demo de La Buena Mesa. Quiero hacer un pedido a domicilio.">Pedir a domicilio</a>
+  <div class="container">
+    <div>
+      <h1>Sabor que <span class="misreg" data-text="enamora">enamora</span></h1>
+      <p class="lead">Platos caseros con ingredientes frescos del Valle, en familia o a domicilio.</p>
+      <div class="actions">
+        <a href="#menu" class="btn btn--primary">Ver menú</a>
+        <a class="btn btn--secondary" data-wa="Hola, vi la demo de La Buena Mesa. Quiero hacer un pedido a domicilio.">Pedir a domicilio</a>
+      </div>
     </div>
-    <div class="badges"><span>🍽 Almuerzos ejecutivos</span><span>🛵 Domicilios</span><span>🎉 Eventos</span><span>🅿 Parqueadero</span></div>
+    <figure class="shot">
+      <div class="frame" data-slot="hero" data-alt="Foto de un plato o de la cocina del restaurante">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Kneading_Chapati_Dough_04.jpg/1280px-Kneading_Chapati_Dough_04.jpg" sizes="(max-width: 52rem) 100vw, 50vw" width="5772" height="4341" alt="Manos estirando masa con un rodillo de madera">
+      </div>
+      <figcaption>Aquí va la foto de tu plato estrella.</figcaption>
+    </figure>
   </div>
 </header>
 
-<!-- 2. MENÚ -->
-<section id="menu">
-  <div class="wrap">
-    <div class="st"><small>NUESTRA CARTA</small><h2 class="serif">Menú</h2><p>Precios de referencia en pesos colombianos.</p></div>
-    <div class="tabs">
-      <button class="tab on" data-cat="entradas">Entradas</button>
-      <button class="tab" data-cat="fuertes">Platos fuertes</button>
-      <button class="tab" data-cat="bebidas">Bebidas</button>
-      <button class="tab" data-cat="postres">Postres</button>
-    </div>
-    <div class="items cat on" id="entradas">
-      <div class="item"><div><b>Empanadas x3</b><small>Con ají de la casa</small></div><div class="p">$9.000</div></div>
-      <div class="item"><div><b>Patacón con hogao</b><small>Plátano verde crocante</small></div><div class="p">$12.000</div></div>
-      <div class="item"><div><b>Ceviche de camarón</b><small>Con galletas y aguacate</small></div><div class="p">$22.000</div></div>
-      <div class="item"><div><b>Chicharrón con arepa</b><small>Para compartir</small></div><div class="p">$16.000</div></div>
-    </div>
-    <div class="items cat" id="fuertes">
-      <div class="item"><div><b>Bandeja paisa</b><small>Frijoles, chicharrón, carne molida, huevo, arroz y aguacate</small></div><div class="p">$32.000</div></div>
-      <div class="item"><div><b>Churrasco 350 g</b><small>Con papa a la francesa y ensalada</small></div><div class="p">$45.000</div></div>
-      <div class="item"><div><b>Pechuga a la plancha</b><small>Con arroz, ensalada y patacón</small></div><div class="p">$28.000</div></div>
-      <div class="item"><div><b>Sancocho de gallina</b><small>Solo fines de semana</small></div><div class="p">$26.000</div></div>
-    </div>
-    <div class="items cat" id="bebidas">
-      <div class="item"><div><b>Limonada de coco</b><small>La favorita de la casa</small></div><div class="p">$9.000</div></div>
-      <div class="item"><div><b>Jugo natural</b><small>En agua o en leche</small></div><div class="p">$7.000</div></div>
-      <div class="item"><div><b>Gaseosa</b><small>Personal</small></div><div class="p">$5.000</div></div>
-      <div class="item"><div><b>Cerveza nacional</b><small>Fría</small></div><div class="p">$6.000</div></div>
-    </div>
-    <div class="items cat" id="postres">
-      <div class="item"><div><b>Tres leches</b><small>Receta de la abuela</small></div><div class="p">$10.000</div></div>
-      <div class="item"><div><b>Brownie con helado</b><small>Tibio, con salsa de chocolate</small></div><div class="p">$12.000</div></div>
-      <div class="item"><div><b>Arroz con leche</b><small>Con canela</small></div><div class="p">$8.000</div></div>
-      <div class="item"><div><b>Postre de natas</b><small>Tradicional vallecaucano</small></div><div class="p">$9.000</div></div>
-    </div>
+<section class="offer" aria-label="Lo que ofrecemos">
+  <div class="container">
+    <ul><li>Almuerzos ejecutivos</li><li>Domicilios</li><li>Eventos</li><li>Parqueadero</li></ul>
   </div>
 </section>
 
-<!-- 3. GALERÍA -->
-<section id="galeria" style="background:#fff">
-  <div class="wrap">
-    <div class="st"><small>MOMENTOS</small><h2 class="serif">Galería</h2></div>
+<section class="section" id="menu">
+  <div class="container">
+    <div class="head"><h2>Menú</h2><p>Precios de referencia en pesos colombianos.</p></div>
+    <div class="tabs" role="group" aria-label="Categorías del menú">
+      <button class="tab on" data-cat="entradas" type="button">Entradas</button>
+      <button class="tab" data-cat="fuertes" type="button">Platos fuertes</button>
+      <button class="tab" data-cat="bebidas" type="button">Bebidas</button>
+      <button class="tab" data-cat="postres" type="button">Postres</button>
+    </div>
+    <ul class="cat on" id="entradas">
+      <li><h3>Empanadas x3</h3><span class="p">$9.000</span><span class="d">Con ají de la casa</span></li>
+      <li><h3>Patacón con hogao</h3><span class="p">$12.000</span><span class="d">Plátano verde crocante</span></li>
+      <li><h3>Ceviche de camarón</h3><span class="p">$22.000</span><span class="d">Con galletas y aguacate</span></li>
+      <li><h3>Chicharrón con arepa</h3><span class="p">$16.000</span><span class="d">Para compartir</span></li>
+    </ul>
+    <ul class="cat" id="fuertes">
+      <li><h3>Bandeja paisa</h3><span class="p">$32.000</span><span class="d">Frijoles, chicharrón, carne molida, huevo, arroz y aguacate</span></li>
+      <li><h3>Churrasco 350 g</h3><span class="p">$45.000</span><span class="d">Con papa a la francesa y ensalada</span></li>
+      <li><h3>Pechuga a la plancha</h3><span class="p">$28.000</span><span class="d">Con arroz, ensalada y patacón</span></li>
+      <li><h3>Sancocho de gallina</h3><span class="p">$26.000</span><span class="d">Solo fines de semana</span></li>
+    </ul>
+    <ul class="cat" id="bebidas">
+      <li><h3>Limonada de coco</h3><span class="p">$9.000</span><span class="d">La favorita de la casa</span></li>
+      <li><h3>Jugo natural</h3><span class="p">$7.000</span><span class="d">En agua o en leche</span></li>
+      <li><h3>Gaseosa</h3><span class="p">$5.000</span><span class="d">Personal</span></li>
+      <li><h3>Cerveza nacional</h3><span class="p">$6.000</span><span class="d">Fría</span></li>
+    </ul>
+    <ul class="cat" id="postres">
+      <li><h3>Tres leches</h3><span class="p">$10.000</span><span class="d">Receta de la abuela</span></li>
+      <li><h3>Brownie con helado</h3><span class="p">$12.000</span><span class="d">Tibio, con salsa de chocolate</span></li>
+      <li><h3>Arroz con leche</h3><span class="p">$8.000</span><span class="d">Con canela</span></li>
+      <li><h3>Postre de natas</h3><span class="p">$9.000</span><span class="d">Tradicional vallecaucano</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section" id="galeria" style="padding-top: 0">
+  <div class="container">
+    <div class="head"><h2>Galería</h2></div>
     <div class="gal">
-      <div class="ph big c1"><span>Churrasco a la parrilla</span></div>
-      <div class="ph c2"><span>Ensaladas frescas</span></div>
-      <div class="ph c3"><span>Empanadas</span></div>
-      <div class="ph c4"><span>Bandeja paisa</span></div>
-      <div class="ph c5"><span>Postres caseros</span></div>
+      <figure><div class="frame" data-slot="g1" data-alt="Foto del restaurante"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Winterswijk_%28NL%29%2C_Wochenmarkt_--_2016_--_4139.jpg/1280px-Winterswijk_%28NL%29%2C_Wochenmarkt_--_2016_--_4139.jpg" sizes="(max-width: 52rem) 100vw, 58vw" width="5472" height="3648" alt="Cajas de madera llenas de naranjas" loading="lazy"></div><figcaption>Fruta fresca del mercado</figcaption></figure>
+      <figure><div class="frame" data-slot="g2" data-alt="Foto de un plato"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/Steelport_6-Inch_Chef_Knife_%282026%29-104A6580.jpg/1280px-Steelport_6-Inch_Chef_Knife_%282026%29-104A6580.jpg" sizes="(max-width: 52rem) 100vw, 42vw" width="5147" height="3676" alt="Cuchillo de cocina con chalotes, ají y romero" loading="lazy"></div><figcaption>Ají y hogao de la casa</figcaption></figure>
+      <figure><div class="frame" data-slot="g3" data-alt="Foto de un postre"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Kneading_Chapati_Dough_04.jpg/960px-Kneading_Chapati_Dough_04.jpg" sizes="(max-width: 52rem) 100vw, 42vw" width="5772" height="4341" alt="Manos estirando masa" loading="lazy"></div><figcaption>Arepas hechas a mano</figcaption></figure>
     </div>
     <p class="gnote">En la página del cliente aquí van las fotos reales de su restaurante.</p>
   </div>
 </section>
 
-<!-- 4. CONTACTO -->
-<section id="contacto">
-  <div class="wrap">
-    <div class="st"><small>VISÍTANOS</small><h2 class="serif">Contacto y reservas</h2></div>
+<section class="section" id="contacto" style="padding-top: 0">
+  <div class="container">
+    <div class="head"><h2>Contacto y reservas</h2></div>
     <div class="contact">
-      <div class="box">
+      <div>
         <h3>Dónde estamos</h3>
-        <div class="info">
-          <div><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Calle 30 # 25-40, Palmira, Valle<br><small style="color:var(--mut)">Dirección de ejemplo para la demo</small></span></div>
-          <div><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Lun a Sáb: 11:00 a. m. – 9:00 p. m.<br>Dom y festivos: 11:00 a. m. – 5:00 p. m.</span></div>
-        </div>
+        <ul class="info">
+          <li>Calle 30 # 25-40, Palmira, Valle<small>Dirección de ejemplo para la demo</small></li>
+          <li>Lunes a sábado, 11:00 a. m. a 9:00 p. m.<small>Domingos y festivos, 11:00 a. m. a 5:00 p. m.</small></li>
+        </ul>
         <iframe class="map" src="https://maps.google.com/maps?q=Palmira%2C%20Valle%20del%20Cauca&z=14&output=embed" loading="lazy" title="Mapa de ubicación"></iframe>
       </div>
-      <div class="box">
+      <div class="book">
         <h3>Reserva tu mesa</h3>
-        <form id="reserva">
-          <label>Nombre<input id="f-nombre" required placeholder="Tu nombre"></label>
-          <div class="row">
-            <label>Personas<select id="f-personas"><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>Más de 6</option></select></label>
-            <label>Fecha<input type="date" id="f-fecha" required></label>
+        <form id="reserva" novalidate>
+          <label class="field">Nombre<input id="f-nombre" required autocomplete="name"></label>
+          <div class="row2">
+            <label class="field">Personas<select id="f-personas"><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>Más de 6</option></select></label>
+            <label class="field">Fecha<input type="date" id="f-fecha" required></label>
           </div>
-          <label>Hora<select id="f-hora"><option>12:00 m.</option><option>1:00 p. m.</option><option>2:00 p. m.</option><option>6:00 p. m.</option><option>7:00 p. m.</option><option>8:00 p. m.</option></select></label>
-          <label>Comentario (opcional)<textarea id="f-msg" placeholder="Ej.: es un cumpleaños, necesitamos silla para bebé…"></textarea></label>
-          <button class="btn btn-wa" type="submit">Enviar reserva por WhatsApp</button>
-          <div class="ok" id="ok">¡Listo! Se abrió WhatsApp con tu reserva. Solo toca enviar.</div>
+          <label class="field">Hora<select id="f-hora"><option>12:00 m.</option><option>1:00 p. m.</option><option>2:00 p. m.</option><option>6:00 p. m.</option><option>7:00 p. m.</option><option>8:00 p. m.</option></select></label>
+          <label class="field">Comentario (opcional)<textarea id="f-msg"></textarea></label>
+          <label class="check"><input type="checkbox" id="f-acepta"> <span>Autorizo el tratamiento de mis datos personales para gestionar mi reserva (Ley 1581 de 2012), según la <a class="link" href="privacidad.html" target="_blank" rel="noopener">política de datos</a>.</span></label>
+          <span class="err" id="f-err" role="alert"></span>
+          <button class="btn btn--primary" type="submit">Enviar reserva por WhatsApp</button>
+          <p class="ok" id="ok" hidden>Listo. Se abrió WhatsApp con tu reserva; solo toca enviar.</p>
         </form>
       </div>
     </div>
   </div>
 </section>
 
-<footer>
-  <div class="logo serif">La Buena <i style="color:var(--gold)">Mesa</i></div>
-  Página de ejemplo creada por <a data-wa="Hola LV Studio, vi la demo del RESTAURANTE y quiero una página así para mi negocio.">LV Studio</a> · Plan Negocio desde $650.000<br>
-  <a href="index.html">← Volver a LV Studio</a>
+<footer class="foot">
+  <div class="container">
+    <span class="brand">La Buena Mesa</span>
+    <span>Página de ejemplo creada por <a data-wa="Hola LV Studio, vi la demo del RESTAURANTE y quiero una página así para mi negocio.">LV Studio</a>. Plan Negocio desde $650.000.</span>
+    <span><a href="./">Volver a LV Studio</a></span>
+    <span>Fotografías: <a href="https://commons.wikimedia.org/wiki/File:Kneading_Chapati_Dough_04.jpg" target="_blank" rel="noopener">Ssemmanda will</a>, <a href="https://commons.wikimedia.org/wiki/File:Winterswijk_(NL),_Wochenmarkt_--_2016_--_4139.jpg" target="_blank" rel="noopener">Dietmar Rabich</a>, <a href="https://commons.wikimedia.org/wiki/File:Steelport_6-Inch_Chef_Knife_(2026)-104A6580.jpg" target="_blank" rel="noopener">Frank Schulenburg</a> (CC BY-SA 4.0, Wikimedia Commons).</span>
+  </div>
 </footer>
 
-<a class="float" aria-label="WhatsApp" data-wa="Hola, vi la demo de La Buena Mesa. Quiero hacer un pedido.">
-  <svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>
+<a class="float" aria-label="Pedir por WhatsApp" data-wa="Hola, vi la demo de La Buena Mesa. Quiero hacer un pedido.">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>
 </a>
 
+<script>window.hallmarkSlots = (m) => { for (const [k, v] of Object.entries(m)) { const s = document.querySelector(`[data-slot="${k}"]`); if (!s) continue; const im = new Image(); im.src = typeof v === 'string' ? v : v.src; im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || ''; s.querySelectorAll(':scope > img').forEach((o) => o.remove()); s.prepend(im); } };
+document.querySelectorAll('[data-slot] img').forEach((i) => { if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove(), { once: true }); });</script>
 <script>
 // En la demo, todo llega al WhatsApp de LV Studio.
 // Para un cliente real, cambia este número por el del restaurante.
 const WHATSAPP = "573187179215";
 const wa = t => "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(t);
-
-document.querySelectorAll('[data-wa]').forEach(el => {
-  el.href = wa(el.dataset.wa); el.target = "_blank"; el.rel = "noopener";
-});
+document.querySelectorAll('[data-wa]').forEach(el => { el.href = wa(el.dataset.wa); el.target = "_blank"; el.rel = "noopener"; });
 
 // Pestañas del menú
 document.querySelectorAll('.tab').forEach(b => b.addEventListener('click', () => {
@@ -240,21 +289,29 @@ document.querySelectorAll('.tab').forEach(b => b.addEventListener('click', () =>
 
 // Fecha mínima = hoy
 const hoy = new Date(); hoy.setMinutes(hoy.getMinutes() - hoy.getTimezoneOffset());
-document.getElementById('f-fecha').min = hoy.toISOString().slice(0,10);
+document.getElementById('f-fecha').min = hoy.toISOString().slice(0, 10);
 
 // Formulario -> WhatsApp
 document.getElementById('reserva').addEventListener('submit', e => {
   e.preventDefault();
   const v = id => document.getElementById(id).value.trim();
-  const [y,m,d] = v('f-fecha').split('-');
+  const err = document.getElementById('f-err');
+  const nombre = document.getElementById('f-nombre'), fecha = document.getElementById('f-fecha');
+  nombre.setAttribute('aria-invalid', v('f-nombre') ? 'false' : 'true');
+  fecha.setAttribute('aria-invalid', v('f-fecha') ? 'false' : 'true');
+  if (!v('f-nombre') || !v('f-fecha')) { err.textContent = 'Escribe tu nombre y elige la fecha.'; (v('f-nombre') ? fecha : nombre).focus(); return; }
+  if (!document.getElementById('f-acepta').checked) { err.textContent = 'Marca la autorización de datos para enviar tu reserva.'; document.getElementById('f-acepta').focus(); return; }
+  err.textContent = '';
+  const [y, m, d] = v('f-fecha').split('-');
   let txt = "Hola, quiero reservar una mesa en La Buena Mesa (demo):\n" +
-    "• Nombre: " + v('f-nombre') + "\n" +
-    "• Personas: " + v('f-personas') + "\n" +
-    "• Fecha: " + d + "/" + m + "/" + y + "\n" +
-    "• Hora: " + v('f-hora');
-  if (v('f-msg')) txt += "\n• Comentario: " + v('f-msg');
+    "Nombre: " + v('f-nombre') + "\n" +
+    "Personas: " + v('f-personas') + "\n" +
+    "Fecha: " + d + "/" + m + "/" + y + "\n" +
+    "Hora: " + v('f-hora') + "\n" +
+    "Autorizo el tratamiento de mis datos para esta reserva.";
+  if (v('f-msg')) txt += "\nComentario: " + v('f-msg');
   window.open(wa(txt), "_blank");
-  document.getElementById('ok').style.display = "block";
+  document.getElementById('ok').hidden = false;
 });
 </script>
 </body>

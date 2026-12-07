@@ -231,7 +231,7 @@ function buildPdf(data){
   const sig = document.createElement("canvas"); sig.width = 600; sig.height = Math.round(600 * pad.height / pad.width); const sc = sig.getContext("2d"); sc.fillStyle = css("--color-sheet"); sc.fillRect(0, 0, sig.width, sig.height); sc.drawImage(pad, 0, 0, sig.width, sig.height);
   doc.addImage(sig.toDataURL("image/jpeg", 0.85), "JPEG", M, y, 80, 80 * pad.height / pad.width); y += 80 * pad.height / pad.width + 2;
   text(data.nombre + ", C.C./NIT " + data.documento, 10);
-  text("Prestador: Luis Adolfo Vanegas Lasso, LV Studio. lvstudio.apps@gmail.com, WhatsApp 318 717 9215.", 9);
+  text("Prestador: Luis Adolfo Vanegas Lasso, LV Studio, NIT 1006341866-7. Calle 3 # 24-81, Torre 1, Apto. 302, Palmira, Valle del Cauca. lvstudio.apps@gmail.com, WhatsApp 318 717 9215.", 9);
   text("Documento firmado electrónicamente (Ley 527 de 1999). LV Studio conserva una copia y la huella digital (SHA-256) de este archivo.", 9);
   doc.addPage(); y = 20; text("Términos y condiciones aceptados", 14, true); text(VERSION, 9); y += 2;
   termsText.forEach(s => { y += 2; text(s.h, 11, true); s.p.forEach(p => text(p, 9.5)); });
