@@ -55,11 +55,11 @@ h1, h2, h3 { text-transform: uppercase; color: var(--color-ink); line-height: 1.
 .logo-v { stroke: var(--color-brand-green); }
 .logo-dot { fill: var(--color-brand-amber); }
 .nav-links { display: flex; gap: var(--space-lg); margin-left: auto; font-size: var(--text-sm); font-weight: 500; }
-.nav-links a { color: var(--color-ink-2); text-decoration: none; }
+.nav-links a { color: var(--color-ink-2); text-decoration: none; white-space: nowrap; }
 .nav-links a:hover { color: var(--color-ink); text-decoration: underline; }
 .nav-links a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 .nav .btn { min-height: 44px; }
-@media (max-width: 60rem) {
+@media (max-width: 80rem) {
   .nav .container { flex-wrap: wrap; row-gap: 0; }
   .nav .btn { margin-left: auto; }
   .nav-links { order: 3; flex: 1 0 100%; margin: 0 calc(var(--gutter) * -1); padding: 0 var(--gutter); gap: var(--space-xs); overflow-x: auto; scrollbar-width: none; border-top: var(--rule-hair) solid var(--color-rule); }
