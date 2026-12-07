@@ -74,7 +74,7 @@ async function sha256(buf){ const h = await crypto.subtle.digest("SHA-256", buf)
 $("send").onclick = async () => {
   const e = $("em").value.trim().toLowerCase(); if (!e) return msg("Escribe tu correo.");
   $("send").disabled = true; const r = await sb.auth.signInWithOtp({ email: e, options: { shouldCreateUser: false } }); $("send").disabled = false;
-  if (r.error) return msg("No se pudo enviar: " + r.error.message);
+  if (r.error) return msg(/signup|not allowed/i.test(r.error.message) ? "Ese correo no tiene acceso. Entra con luisvanegas15@gmail.com o agrega este correo como usuario en Supabase." : "No se pudo enviar: " + r.error.message);
   ["code", "code-l", "ver"].forEach(i => $(i).hidden = false); $("code").focus(); msg("Revisa tu correo y escribe el código del último mensaje.");
 };
 $("ver").onclick = async () => {
