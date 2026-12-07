@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /admin-contratos.html
+Disallow: /contratar.html
+Disallow: /supabase/
+
+Sitemap: https://lvstudio-webs.luisvanegas15.workers.dev/sitemap.xml
