@@ -198,6 +198,7 @@ details p { padding-bottom: var(--space-lg); color: var(--color-ink-2); }
 .foot .container { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-lg); align-items: end; }
 .foot .mark { font-size: var(--text-3xl); }
 .foot p { white-space: nowrap; }
+.foot p.who { white-space: normal; max-width: 46ch; margin-block: var(--space-xs); color: var(--color-ink-2); }
 .foot-links { display: flex; flex-wrap: wrap; gap: var(--space-lg); }
 @media (max-width: 40rem) { .foot .container { grid-template-columns: minmax(0, 1fr); align-items: start; } .foot-links { gap: var(--space-sm) var(--space-lg); } }
 
@@ -386,6 +387,7 @@ details p { padding-bottom: var(--space-lg); color: var(--color-ink-2); }
   <div class="container">
     <div>
       <div class="mark">LV Studio</div>
+      <p class="who">LV de Luis Vanegas. Creamos apps y páginas web que facilitan la vida cotidiana de las personas y los negocios.</p>
       <p>© 2026 LV Studio, Colombia</p>
     </div>
     <div class="foot-links">
