@@ -1,0 +1,32 @@
+[
+ {
+  "shape": "Catalogue",
+  "theme": "manifesto",
+  "axes": "dark/display-condensed/warm",
+  "hero": "Poster",
+  "nav": "slab",
+  "footer": "colophon block",
+  "imagery": "product",
+  "photos": [],
+  "entry": "index.html",
+  "sections": [
+   "hero",
+   "record",
+   "plans",
+   "demos",
+   "record",
+   "material",
+   "faq",
+   "close"
+  ],
+  "signature": "the price set huge beside the headline",
+  "waived": [
+   "38iii"
+  ],
+  "prompt": "LV Studio web services page redesign",
+  "mode": "redesign",
+  "depth": "full",
+  "scope": "page",
+  "date": "2026-12-07"
+ }
+]
