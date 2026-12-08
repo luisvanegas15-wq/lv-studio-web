@@ -18,7 +18,7 @@ jobs:
         run: |
           K="sb_publishable_7LiTxG5I2-4_dH-3bxcX1A_vfKOVdmj"
           code=$(curl -s -o /dev/null -w '%{http_code}' --retry 3 --retry-delay 20 \
-            "https://dpyaydojbnycnnvnzdjv.supabase.co/rest/v1/resenas?select=id&aprobada=eq.true&limit=1" \
+            "https://dpyaydojbnycnnvnzdjv.supabase.co/rest/v1/resenas?select=creado&limit=1" \
             -H "apikey: $K" -H "Authorization: Bearer $K")
           echo "Academia-LV respondió $code"; [ "$code" = "200" ]
       - name: consulta-lv (apps de psicología, licencias y demo)
