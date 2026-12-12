@@ -140,6 +140,17 @@ h1, h2, h3 { text-transform: uppercase; color: var(--color-ink); line-height: 1.
 .accept .link { white-space: normal; }
 .accept { margin-top: var(--space-md); font-size: var(--text-sm); color: var(--color-ink-2); max-width: 70ch; }
 .noscript { margin-top: var(--space-lg); color: var(--color-ink); }
+/* extras */
+.extras-head { margin-top: var(--space-2xl); }
+.extras-head h3 { font-size: var(--text-2xl); }
+.extras-head p { color: var(--color-ink-2); max-width: 60ch; margin-top: var(--space-xs); }
+.extras { list-style: none; margin: var(--space-lg) 0 0; padding: 0; border-top: var(--rule-hair) solid var(--color-rule); }
+.extras li { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 6fr) minmax(0, 3fr) auto; gap: var(--gap-columns); align-items: center; padding-block: var(--space-lg); border-bottom: var(--rule-hair) solid var(--color-rule); }
+.extras h4 { font-size: var(--text-title); color: var(--color-ink); margin: 0; }
+.extras p { color: var(--color-ink-2); margin: 0; }
+.extras .xp { font: 400 var(--text-2xl)/1 var(--font-display); color: var(--color-ink); font-variant-numeric: tabular-nums; }
+.extras .xp small { display: block; font: 500 var(--text-sm)/1.3 var(--font-body); color: var(--color-muted); margin-top: var(--space-2xs); }
+@media (max-width: 60rem) { .extras li { grid-template-columns: minmax(0, 1fr); gap: var(--space-sm); } .extras .btn { width: 100%; } }
 @media (max-width: 60rem) { .plans { grid-template-columns: minmax(0, 1fr); } .plan { border-right: 0; border-bottom: var(--rule-hair) solid var(--color-rule); } }
 
 /* demos: one opened as the case, two beside it */
@@ -282,6 +293,11 @@ posthog.register({app:'LV-Studio-Web'});
     <div class="plans" id="plans"></div>
     <noscript><p class="noscript">Escríbenos al WhatsApp 318 717 9215 y te enviamos los planes y precios.</p></noscript>
     <div class="legal" id="legal"></div>
+    <div class="extras-head">
+      <h3>Extras para tu página</h3>
+      <p>Agrégalos a cualquier plan o pídelos solos.</p>
+    </div>
+    <ul class="extras" id="extras"></ul>
     <p class="accept">Antes de empezar, <a class="link" href="contratar.html">firma tu aceptación en línea</a>. Al contratar aceptas los <a class="link" href="terminos.html">términos y condiciones</a> y la <a class="link" href="privacidad.html">política de privacidad</a>. En el plan mensual, la permanencia y lo que pagas si terminas antes están explicados en los términos.</p>
   </div>
 </section>
@@ -379,7 +395,7 @@ posthog.register({app:'LV-Studio-Web'});
       <details><summary>¿Cuánto tarda mi página?</summary><p>Presencia: 3 días hábiles. Negocio: 5 a 7 días hábiles. Pro con agenda: 7 a 10 días hábiles. El tiempo empieza cuando recibimos todo tu material y el pago inicial. El dominio propio tarda de 24 a 48 horas en activarse; mientras tanto ves tu web en un enlace de prueba.</p></details>
       <details><summary>¿Mi página tendrá dominio propio?</summary><p>Sí. Todos los planes incluyen un dominio con el nombre de tu negocio, por ejemplo tunegocio.com, a tu nombre. En pago único viene incluido el primer año; en el mensual, mientras el plan esté activo.</p></details>
       <details><summary>¿Y si no tengo fotos o logo?</summary><p>No hay problema. Podemos usar imágenes de bancos gratuitos y escribir el nombre de tu negocio con una tipografía bonita. Igual te recomendamos tomar fotos reales de tu negocio: generan más confianza.</p></details>
-      <details><summary>¿Incluye correo con mi dominio?</summary><p>Sí, sin costo extra. Creamos un correo como contacto@tunegocio.com y los mensajes que te envíen llegan directo a tu Gmail. Si necesitas buzones completos para enviar desde ese correo o para varios empleados, te cotizamos el proveedor aparte.</p></details>
+      <details><summary>¿Incluye correo con mi dominio?</summary><p>Sí, sin costo extra. Creamos un correo como contacto@tunegocio.com y los mensajes que te envíen llegan directo a tu Gmail. Si quieres también enviar desde ese correo, con app en el celular y hasta 5 buzones, pide el extra <b>Correo empresarial completo</b>.</p></details>
       <details><summary>¿Mi página aparecerá en Google?</summary><p>Sí. Todos los planes incluyen SEO básico: título y descripción para buscadores, registro en Google y ayuda para crear o actualizar tu ficha en Google Maps. Aparecer en los primeros lugares depende también de tu competencia y de las reseñas de tus clientes.</p></details>
       <details><summary>¿Qué soporte me dan?</summary><p>Te atendemos por WhatsApp (318 717 9215) y correo, de lunes a sábado de 8 a. m. a 6 p. m., con respuesta en máximo 24 horas hábiles. Si tu web se cae, la atendemos el mismo día. En pago único arreglamos sin costo cualquier falla técnica mientras la renovación anual esté al día; los cambios de contenido se cotizan. En el plan mensual el soporte y los cambios están incluidos: hasta 2 al mes en Presencia, 4 en Negocio y 6 en Pro.</p></details>
       <details><summary>¿Qué cuenta como un «cambio» en el plan mensual?</summary><p>Editar textos, fotos, precios, horarios o datos de contacto. Agregar secciones o funciones nuevas se cotiza aparte.</p></details>
@@ -465,6 +481,23 @@ const TXT = {
     legal:"<b>Plan mensual:</b> inicial para empezar y cuota mensual por Nequi o Bancolombia. Un «cambio» es editar contenido; secciones o funciones nuevas se cotizan aparte. Si se suspende el pago, la web se pausa."
   }
 };
+// ===== EXTRAS (edita precios aquí) =====
+const EXTRAS = [
+  {id:"Link en bio con QR", p:"$80.000", nota:"Pago único",
+   d:"Una mini página con todos tus enlaces (WhatsApp, redes, ubicación, catálogo) para la bio de Instagram y TikTok, más un código QR listo para imprimir en tu local o en tus tarjetas."},
+  {id:"Correo empresarial completo", p:"$60.000", nota:"Configuración, pago único",
+   d:"Envía y recibe desde ventas@tunegocio.com con app en tu celular. Hasta 5 buzones sin mensualidad del proveedor; si necesitas más, se cotiza aparte."}
+];
+function pintarExtras(){
+  const ul = document.getElementById("extras"); ul.innerHTML = "";
+  EXTRAS.forEach(x => {
+    const li = document.createElement("li");
+    li.innerHTML = '<h4>' + x.id + '</h4><p>' + x.d + '</p><div class="xp">' + x.p + '<small>' + x.nota + '</small></div>' +
+      '<a class="btn btn--secondary" href="' + wa("Hola LV Studio, me interesa el extra " + x.id.toUpperCase() + " (" + x.p + ").") + '" target="_blank" rel="noopener">Lo quiero</a>';
+    ul.appendChild(li);
+  });
+}
+pintarExtras();
 let modo = "unico";
 
 function pintarPlanes(){
