@@ -15,6 +15,10 @@ La web está lista para producción. Para cambios mensuales no hace falta redise
 | Selector de colores (negocios, textos y paletas de ejemplo) | `selector.js`, bloque `const TIPOS = {...}` | Una línea por paleta: nombre, fondo, texto, forma, acento, texto del botón y el porqué |
 | Términos o privacidad | `terminos.html` y `privacidad.html` | Cambiar también la fecha "Vigente desde" y la constante `VERSION` en `contratar.html` |
 
+## Datos para Google
+
+Después de cambiar planes, precios, extras o preguntas, corre `node herramientas/datos-google.mjs`. Así Google y las IA leen los mismos precios que ven los clientes.
+
 ## Reglas para que no se dañe
 
 1. Los colores y letras viven en `tokens.css`. No se escriben colores sueltos en las páginas (la excepción son las paletas de ejemplo de `selector.js`).
