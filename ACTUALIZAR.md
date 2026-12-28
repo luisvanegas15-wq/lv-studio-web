@@ -10,11 +10,12 @@ La web está lista para producción. Para cambios mensuales no hace falta redise
 | Número de WhatsApp | `const WHATSAPP` en `index.html` y en cada demo | El número con 57 adelante |
 | Preguntas frecuentes | `index.html`, sección `id="faq"` | Un bloque `<details>` por pregunta |
 | Una demo nueva | Copiar una `demo-*.html`, cambiar textos y agregarla en la sección `id="portafolio"` | Captura en `images/demos/` |
+| Selector de colores (negocios, textos y paletas de ejemplo) | `selector.js`, bloque `const TIPOS = {...}` | Una línea por paleta: nombre, fondo, texto, forma, acento, texto del botón y el porqué |
 | Términos o privacidad | `terminos.html` y `privacidad.html` | Cambiar también la fecha "Vigente desde" y la constante `VERSION` en `contratar.html` |
 
 ## Reglas para que no se dañe
 
-1. Los colores y letras viven en `tokens.css`. No se escriben colores sueltos en las páginas.
+1. Los colores y letras viven en `tokens.css`. No se escriben colores sueltos en las páginas (la excepción son las paletas de ejemplo de `selector.js`).
 2. Si cambias los términos, cambia la fecha y la constante `VERSION` de `contratar.html`: así cada contrato firmado queda ligado a la versión que aceptó el cliente.
 3. Las aceptaciones firmadas no se borran ni se editan (Supabase, tabla `aceptaciones` y carpeta `contratos`).
 4. Después de cada cambio, abre la web en el celular y revisa: botones de WhatsApp, cambio de pago único/mensual, demos y firma.

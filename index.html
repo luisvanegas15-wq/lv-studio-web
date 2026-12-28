@@ -19,7 +19,8 @@
 <meta name="theme-color" content="#FBF5E3">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Serif+Display&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="selector.css" rel="stylesheet">
 <style>
 /* Hallmark · shape: Catalogue (swapped from Letter: the page sells plans) · genre: editorial · theme: Manifesto (deal 2/3, seed small-web-studio-selling-10b7·2c0668ee·2026-12-07·r0) · redesign: full · draw: 5cd0e3
  * hero: Poster · nav: slab · footer: colophon block · imagery: the product (captures of the three demos) · signature: the price set huge beside the headline
@@ -71,7 +72,7 @@ h1, h2, h3 { text-transform: uppercase; color: var(--color-ink); line-height: 1.
 .nav-links a:hover { color: var(--color-ink); text-decoration: underline; }
 .nav-links a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 .nav .btn { min-height: 44px; }
-@media (max-width: 80rem) {
+@media (max-width: 88rem) {
   .nav .container { flex-wrap: wrap; row-gap: 0; }
   .nav .btn { margin-left: auto; }
   .nav-links { order: 3; flex: 1 0 100%; margin: 0 calc(var(--gutter) * -1); padding: 0 var(--gutter); gap: var(--space-xs); overflow-x: auto; scrollbar-width: none; border-top: var(--rule-hair) solid var(--color-rule); }
@@ -237,7 +238,7 @@ posthog.register({app:'LV-Studio-Web'});
       LV Studio
     </a>
     <div class="nav-links">
-      <a href="#planes">Planes</a><a href="#portafolio">Demos</a><a href="#idea">Tu idea</a><a href="#nosotros">Quiénes somos</a><a href="#proceso">Cómo trabajamos</a><a href="contratar.html">Firmar</a><a href="#material">Qué necesitamos</a><a href="#faq">Preguntas</a><a href="https://lvstudioapps.com/">Nuestras apps</a>
+      <a href="#planes">Planes</a><a href="#colores">Colores</a><a href="#portafolio">Demos</a><a href="#idea">Tu idea</a><a href="#nosotros">Quiénes somos</a><a href="#proceso">Cómo trabajamos</a><a href="contratar.html">Firmar</a><a href="#material">Qué necesitamos</a><a href="#faq">Preguntas</a><a href="https://lvstudioapps.com/">Nuestras apps</a>
     </div>
     <a class="btn btn--secondary" data-wa="Hola LV Studio, quiero información sobre una página web.">WhatsApp</a>
   </div>
@@ -276,6 +277,49 @@ posthog.register({app:'LV-Studio-Web'});
       <li><span class="n">04</span><h3>Dominio propio</h3><p>Con el nombre de tu negocio, por ejemplo tunegocio.com, y correo con tu dominio.</p></li>
       <li><span class="n">05</span><h3>Visible en Google</h3><p>Título y descripción para buscadores, registro en Google y tu ficha en Google Maps.</p></li>
     </ol>
+  </div>
+</section>
+
+<!-- Selector de colores: textos y paletas en selector.js, estilos en selector.css -->
+<section class="sel ph-no-capture" id="colores" hidden>
+  <div class="container">
+    <div class="head">
+      <h2>Prueba los colores de tu página</h2>
+      <p>Elige tu negocio, cambia la paleta y mira cómo quedaría. Cuando te guste, nos la envías por WhatsApp.</p>
+    </div>
+    <fieldset>
+      <legend>Tu negocio</legend>
+      <div class="sel-tipos" id="selTipos"></div>
+    </fieldset>
+    <div class="sel-grid">
+      <div>
+        <div class="pv" id="pv" role="img" aria-label="Página de ejemplo">
+          <div class="pv-bar"><i></i><i></i><i></i><span class="pv-url" id="pvUrl"></span></div>
+          <div class="pv-web" id="pvWeb">
+            <div class="pv-top"><div class="pv-logo" id="pvLogo"></div><div class="pv-menu" id="pvMenu"></div></div>
+            <div class="pv-hero">
+              <div><div class="pv-tit" id="pvTit"></div><div class="pv-sub" id="pvSub"></div><span class="pv-btn" id="pvBtn"></span></div>
+              <div class="pv-art" id="pvArt"></div>
+            </div>
+            <div class="pv-serv" id="pvServ"></div>
+          </div>
+        </div>
+        <p class="sel-nota">Ejemplo con precios inventados. Tu página se diseña con tus fotos, tu logo y tus textos.</p>
+      </div>
+      <div class="sel-side">
+        <fieldset>
+          <legend>Los colores</legend>
+          <div class="sel-pals" id="selPals"></div>
+        </fieldset>
+        <div>
+          <label class="sel-acento"><input type="checkbox" id="selAcento" checked> Usar un color que resalte</label>
+          <p class="sel-why" id="selWhy" aria-live="polite"></p>
+        </div>
+        <label class="sel-nombre"><span class="lbl">Nombre de tu negocio (opcional)</span>
+          <input id="selNombre" type="text" maxlength="28" autocomplete="off" placeholder="Escríbelo y míralo en la página"></label>
+        <a class="btn btn--primary" id="selWa" target="_blank" rel="noopener">Quiero la mía así</a>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -535,5 +579,6 @@ document.querySelectorAll('[data-wa]').forEach(el => {
   el.href = wa(el.dataset.wa); el.target = "_blank"; el.rel = "noopener";
 });
 </script>
+<script src="selector.js"></script>
 </body>
 </html>
