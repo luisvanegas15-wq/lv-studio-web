@@ -9,6 +9,7 @@ La web está lista para producción. Para cambios mensuales no hace falta redise
 | Funciones a la medida («¿Necesitas algo más?») | `index.html`, bloque `const AMEDIDA = [...]` | Nombre `id` y descripción `d` |
 | Textos de pago único / mensual | `index.html`, bloque `const TXT = {...}` | `modo` y `legal` |
 | Número de WhatsApp | `const WHATSAPP` en `index.html` y en cada demo | El número con 57 adelante |
+| Formulario de material | `material.html` y `material.js`; se ve en `admin-material.html`; reglas en `supabase/materiales.sql` | Los campos del formulario deben coincidir con la tabla `materiales` |
 | Preguntas frecuentes | `index.html`, sección `id="faq"` | Un bloque `<details>` por pregunta |
 | Una demo nueva | Copiar una `demo-*.html`, cambiar textos y agregarla en la sección `id="portafolio"` | Captura en `images/demos/` |
 | Selector de colores (negocios, textos y paletas de ejemplo) | `selector.js`, bloque `const TIPOS = {...}` | Una línea por paleta: nombre, fondo, texto, forma, acento, texto del botón y el porqué |

@@ -1,7 +1,9 @@
 User-agent: *
 Allow: /
 Disallow: /admin-contratos.html
+Disallow: /admin-material.html
 Disallow: /contratar.html
+Disallow: /material.html
 Disallow: /supabase/
 
 Sitemap: https://webs.lvstudioapps.com/sitemap.xml

@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<script>if(location.hostname==="luisvanegas15-wq.github.io")location.replace("https://webs.lvstudioapps.com/"+location.pathname.replace(/^\/lv-studio-web\/?/,"")+location.search+location.hash)</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="only light">
+<meta name="darkreader-lock">
+<title>Envía tu material · LV Studio Webs</title>
+<meta name="description" content="Envía en un solo lugar el logo, las fotos y los textos para tu página web con LV Studio.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="legal.css">
+<style>
+/* Material del cliente · mismo estilo de contratar.html (legal.css y tokens.css) */
+.intro { margin-top: var(--space-sm); max-width: 60ch; }
+.form { margin-top: var(--space-xl); }
+fieldset { margin: 0; padding: var(--space-lg) 0; border: 0; border-top: var(--rule-hair) solid var(--color-rule); }
+fieldset:first-of-type { border-top: var(--rule-bar) solid var(--color-ink); }
+legend { float: left; width: 100%; margin-bottom: var(--space-md); font: 400 var(--text-title)/1.02 var(--font-display); color: var(--color-ink); }
+.grid { clear: both; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-md) var(--space-lg); }
+@media (max-width: 40rem) { .grid { grid-template-columns: minmax(0, 1fr); } }
+.field { display: flex; flex-direction: column; gap: var(--space-2xs); }
+.field label, .group-label { font-size: var(--text-sm); font-weight: 600; color: var(--color-ink); }
+.field input, .field select { min-height: 48px; padding: 0 var(--space-sm); border: var(--rule-hair) solid var(--color-ink-2); border-radius: 0; background: var(--color-paper); color: var(--color-ink); font: 400 var(--text-md)/1.4 var(--font-body); transition: border-color var(--dur-short) var(--ease-out); }
+.field input:hover, .field select:hover { border-color: var(--color-ink); }
+.field input:focus-visible, .field select:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 1px; }
+.field input[aria-invalid="true"], .field select[aria-invalid="true"] { border-color: var(--color-error); }
+.field input:disabled { opacity: 0.55; cursor: not-allowed; }
+.err { min-height: 1.2em; font-size: var(--text-sm); color: var(--color-error); }
+.checks { clear: both; display: flex; flex-direction: column; gap: var(--space-md); }
+.check input { margin-top: 3px; }
+.check b { color: var(--color-ink); }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 var(--space-lg); border: var(--rule-hair) solid transparent; border-radius: 0; background: none; color: var(--color-ink); font: 600 var(--text-md)/1 var(--font-body); white-space: nowrap; cursor: pointer; text-decoration: none; transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out); }
+.btn:active { transform: translateY(1px); }
+.btn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+.btn--primary { background: var(--color-accent); color: var(--color-accent-ink); }
+.btn--primary:hover { background: var(--color-accent-deep); }
+.btn--quiet { min-height: 44px; padding: 0 var(--space-sm); border-color: var(--color-ink-2); }
+.btn--quiet:hover { background: var(--color-paper-2); }
+.submit { padding-top: var(--space-lg); border-top: var(--rule-bar) solid var(--color-ink); }
+.submit .btn { width: 100%; }
+.status { margin-top: var(--space-md); color: var(--color-ink); }
+.status[data-tone="error"] { color: var(--color-error); }
+.done { margin-top: var(--space-xl); padding: var(--space-lg); background: var(--color-paper-2); border-top: var(--rule-bar) solid var(--color-ink); }
+.field.wide { grid-column: 1 / -1; }
+.field textarea { min-height: 120px; padding: var(--space-sm); border: var(--rule-hair) solid var(--color-ink-2); border-radius: 0; background: var(--color-paper); color: var(--color-ink); font: 400 var(--text-md)/1.45 var(--font-body); resize: vertical; }
+.field textarea:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 1px; }
+.field textarea[aria-invalid="true"] { border-color: var(--color-error); }
+.field ::placeholder { color: var(--color-muted); opacity: 1; }
+.check input { width: 20px; height: 20px; margin: 3px 0 0; flex: none; accent-color: var(--color-accent-deep); }
+.check { display: flex; gap: var(--space-sm); align-items: flex-start; cursor: pointer; color: var(--color-ink-2); }
+.hint { font-size: var(--text-sm); color: var(--color-muted); }
+.up { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-xs); }
+.up input[type="file"] { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.up label.btn { border-color: var(--color-ink-2); }
+.up label.btn:hover { background: var(--color-paper-2); }
+.up:has(input:focus-visible) label.btn { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.thumbs { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: var(--space-xs); width: 100%; }
+.th { position: relative; aspect-ratio: 1; border: var(--rule-hair) solid var(--color-rule); background: var(--color-paper-2); }
+.th img { width: 100%; height: 100%; object-fit: cover; }
+.th.logo img { object-fit: contain; }
+.th .file { display: grid; place-items: center; height: 100%; padding: var(--space-2xs); font-size: var(--text-xs); text-align: center; overflow-wrap: anywhere; }
+.th button { position: absolute; top: 0; right: 0; width: 44px; height: 44px; padding: 0; border: 0; background: none; cursor: pointer; }
+.th button::before { content: "×"; position: absolute; top: 0; right: 0; width: 28px; height: 28px; background: var(--color-ink); color: var(--color-paper); font: 600 20px/28px var(--font-body); }
+.th button:focus-visible { outline: 2px solid var(--color-focus); outline-offset: -2px; }
+progress { width: 100%; height: 12px; margin-top: var(--space-md); accent-color: var(--color-accent-deep); }
+.done h2 { font-size: var(--text-2xl); }
+.done p { margin-top: var(--space-sm); }
+.done .code { display: block; margin-top: var(--space-2xs); white-space: nowrap; font: 400 clamp(1.25rem, 6vw, 1.953rem)/1.1 var(--font-display); color: var(--color-ink); letter-spacing: var(--tracking-display); }
+.done .row { display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-lg); }
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="Principal">
+  <div class="container">
+    <a href="./" class="mark">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><rect class="logo-bg" width="40" height="40" rx="10"/><path class="logo-l" d="M10 9v20h9" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path class="logo-v" d="M21 21l4 5 8-12" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle class="logo-dot" cx="33" cy="30" r="2.6"/></svg>
+      LV Studio
+    </a>
+    <a class="link" href="./">Volver</a>
+  </div>
+</nav>
+
+<main class="doc">
+  <div class="container">
+    <h1>Envía tu material</h1>
+    <p class="intro">Aquí nos dejas todo lo de tu página en un solo lugar. Toma unos 10 minutos. Lo que dice «opcional» lo puedes dejar vacío.</p>
+
+    <form class="form" id="form" novalidate>
+      <fieldset>
+        <legend>1. Tu negocio</legend>
+        <div class="grid">
+          <div class="field"><label for="negocio">Nombre del negocio</label><input id="negocio" maxlength="80" placeholder="" autocomplete="organization"><span class="err" id="negocio-err"></span></div>
+          <div class="field"><label for="nombre">Tu nombre completo</label><input id="nombre" maxlength="80" placeholder="" autocomplete="name"><span class="err" id="nombre-err"></span></div>
+          <div class="field"><label for="whatsapp">WhatsApp para tus clientes</label><input id="whatsapp" maxlength="20" placeholder="300 123 4567" type="tel" inputmode="tel" autocomplete="tel"><span class="err" id="whatsapp-err"></span></div>
+          <div class="field"><label for="contrato">Código de tu contrato (opcional)</label><input id="contrato" maxlength="17" placeholder="LV-20261228-ABCDE" autocomplete="off" autocapitalize="characters"><span class="err" id="contrato-err"></span></div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>2. Logo y colores</legend>
+        <div class="grid">
+          <div class="up"><input type="file" id="f-logo" accept="image/jpeg,image/png,image/webp"><label class="btn" for="f-logo">Subir logo</label><span class="hint">Opcional. Mejor si es PNG con fondo transparente.</span><div class="thumbs" id="t-logo"></div><span class="err" id="f-logo-err"></span></div>
+          <div class="field"><label for="colores">Colores que te gustan (opcional)</label><input id="colores" maxlength="300" placeholder="Azul oscuro y dorado" ><span class="err" id="colores-err"></span></div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>3. Fotos</legend>
+        <div class="grid">
+          <div class="up field wide"><input type="file" id="f-fotos" accept="image/jpeg,image/png,image/webp" multiple><label class="btn" for="f-fotos">Agregar fotos</label><span class="hint" id="cuenta">De 5 a 15 fotos de tu local, productos, trabajos o equipo. Si no tienes, sigue sin fotos.</span><div class="thumbs" id="t-fotos"></div><span class="err" id="f-fotos-err"></span></div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>4. Servicios y textos</legend>
+        <div class="grid">
+          <div class="field wide"><label for="servicios">Servicios y precios</label><textarea id="servicios" maxlength="4000" placeholder="Corte clásico, $25.000, 30 minutos" ></textarea><span class="hint">Uno por línea, con precio y duración si aplica.</span><span class="err" id="servicios-err"></span></div>
+          <div class="up field wide"><input type="file" id="f-menu" accept="application/pdf,image/jpeg,image/png,image/webp"><label class="btn" for="f-menu">Subir menú o lista de precios</label><span class="hint">Opcional. Un PDF de hasta 5 MB o una foto.</span><div class="thumbs" id="t-menu"></div><span class="err" id="f-menu-err"></span></div>
+          <div class="field wide"><label for="historia">Cuéntanos de tu negocio (opcional)</label><textarea id="historia" maxlength="2000" placeholder="Desde cuándo trabajas, qué te hace diferente…" ></textarea><span class="err" id="historia-err"></span></div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>5. Horarios y ubicación</legend>
+        <div class="grid">
+          <div class="field"><label for="horarios">Horarios (opcional)</label><input id="horarios" maxlength="500" placeholder="Lunes a sábado, 9 a. m. a 7 p. m." ><span class="err" id="horarios-err"></span></div>
+          <div class="field"><label for="direccion">Dirección (opcional)</label><input id="direccion" maxlength="300" placeholder="Calle, barrio y ciudad" ><span class="err" id="direccion-err"></span></div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>6. Redes y referencias</legend>
+        <div class="grid">
+          <div class="field"><label for="redes">Redes sociales (opcional)</label><input id="redes" maxlength="500" placeholder="@tunegocio en Instagram" ><span class="err" id="redes-err"></span></div>
+          <div class="field"><label for="dominio">Dominio que te gustaría (opcional)</label><input id="dominio" maxlength="120" placeholder="tunegocio.com" autocapitalize="none" autocomplete="off"><span class="err" id="dominio-err"></span></div>
+          <div class="field wide"><label for="referencias">Páginas que te gustan (opcional)</label><textarea id="referencias" maxlength="1000" placeholder="El enlace y qué te gusta de cada una" ></textarea><span class="err" id="referencias-err"></span></div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>7. Autorización</legend>
+        <div class="checks">
+          <label class="check"><input type="checkbox" id="datos"> <span>Autorizo a LV Studio a usar estos datos y archivos para hacer mi página, según la <a class="link" href="privacidad.html" target="_blank" rel="noopener">política de privacidad</a> (Ley 1581 de 2012).</span></label>
+          <label class="check"><input type="checkbox" id="permiso"> <span>Las fotos y el logo son míos o tengo permiso para usarlos. Si aparecen personas, ellas también autorizaron salir en la página.</span></label>
+          <span class="err" id="checks-err"></span>
+        </div>
+      </fieldset>
+
+      <div class="submit">
+        <button class="btn btn--primary" type="submit" id="send">Enviar mi material</button>
+        <progress id="barra" max="100" value="0" hidden aria-label="Avance del envío"></progress>
+        <p class="status" id="status" role="status" aria-live="polite"></p>
+      </div>
+    </form>
+
+    <div class="done" id="done" hidden tabindex="-1">
+      <h2 id="done-t">Material enviado</h2>
+      <p>Tu código es <span class="code" id="code"></span></p>
+      <p id="done-msg"></p>
+      <div class="row">
+        <a class="btn btn--primary" id="wa" target="_blank" rel="noopener">Avisar por WhatsApp</a>
+        <button class="btn btn--quiet" type="button" id="retry" hidden>Reintentar los archivos</button>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="container">
+    <span>© 2026 LV Studio, Colombia</span>
+    <span class="foot-links"><a class="link" href="privacidad.html">Política de privacidad</a><a class="link" href="terminos.html">Términos y condiciones</a></span>
+  </div>
+</footer>
+
+<script src="vendor/supabase-2.120.0.js"></script>
+<script src="material.js"></script>
+</body>
+</html>

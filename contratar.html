@@ -157,6 +157,7 @@ posthog.register({app:'LV-Studio-Web'});
       <p id="done-msg">Tu copia en PDF se descargó en tu dispositivo. Envíanos el código por WhatsApp para empezar tu página.</p>
       <div class="row">
         <a class="btn btn--primary" id="wa" target="_blank" rel="noopener">Enviar el código por WhatsApp</a>
+        <a class="btn btn--quiet ph-no-capture" id="mat" href="material.html">Enviar mi material</a>
         <button class="btn btn--quiet" type="button" id="again">Descargar mi copia otra vez</button>
       </div>
     </div>
@@ -278,6 +279,7 @@ $("form").addEventListener("submit", async e => {
   } catch (err) { console.warn("No se guardó en el servidor:", err); }
 
   $("code").textContent = data.codigo;
+  $("mat").href = "material.html?contrato=" + data.codigo;
   $("done-msg").textContent = saved
     ? "Tu copia en PDF se descargó en tu dispositivo y nosotros guardamos otra. Envíanos el código por WhatsApp para empezar tu página."
     : "Tu copia en PDF se descargó en tu dispositivo. No pudimos guardar nuestra copia en el servidor: envíanos el PDF por WhatsApp junto con el código.";
