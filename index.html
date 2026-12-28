@@ -153,7 +153,8 @@ h1, h2, h3 { text-transform: uppercase; color: var(--color-ink); line-height: 1.
 .extras p { color: var(--color-ink-2); margin: 0; }
 .extras .xp { font: 400 var(--text-2xl)/1 var(--font-display); color: var(--color-ink); font-variant-numeric: tabular-nums; }
 .extras .xp small { display: block; font: 500 var(--text-sm)/1.3 var(--font-body); color: var(--color-muted); margin-top: var(--space-2xs); }
-@media (max-width: 60rem) { .extras li { grid-template-columns: minmax(0, 1fr); gap: var(--space-sm); } .extras .btn { width: 100%; } }
+#amedida li { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr) auto; }
+@media (max-width: 60rem) { .extras li, #amedida li { grid-template-columns: minmax(0, 1fr); gap: var(--space-sm); } .extras .btn { width: 100%; } }
 @media (max-width: 60rem) { .plans { grid-template-columns: minmax(0, 1fr); } .plan { border-right: 0; border-bottom: var(--rule-hair) solid var(--color-rule); } }
 
 /* demos: one opened as the case, two beside it */
@@ -346,7 +347,7 @@ posthog.register({app:'LV-Studio-Web'});
     <ul class="extras" id="extras"></ul>
     <div class="extras-head" id="algo-mas">
       <h3>¿Necesitas algo más?</h3>
-      <p>Si tu proyecto pide funciones que no están en los planes, también las hacemos. Antes de empezar te decimos cuánto cuesta y cuánto tarda.</p>
+      <p>Si tu proyecto pide funciones que no están en los planes, también las hacemos a tu medida. Antes de empezar te decimos cuánto cuesta y cuánto tarda.</p>
     </div>
     <ul class="extras" id="amedida"></ul>
     <p class="accept">Antes de empezar, <a class="link" href="contratar.html">firma tu aceptación en línea</a>. Al contratar aceptas los <a class="link" href="terminos.html">términos y condiciones</a> y la <a class="link" href="privacidad.html">política de privacidad</a>. En el plan mensual, la permanencia y lo que pagas si terminas antes están explicados en los términos.</p>
@@ -557,7 +558,7 @@ const AMEDIDA = [
   {id:"Integraciones", d:"Conectamos tu web con las herramientas que ya usas, como Google Sheets, tu correo o tu app de LV Studio."}
 ];
 document.getElementById("amedida").innerHTML = AMEDIDA.map(x =>
-  '<li><h4>' + x.id + '</h4><p>' + x.d + '</p><div class="xp">A tu medida<small>Se cotiza según tu proyecto</small></div>' +
+  '<li><h4>' + x.id + '</h4><p>' + x.d + '</p>' +
   '<a class="btn btn--secondary" href="' + wa("Hola LV Studio, quiero cotizar para mi página: " + x.id.toUpperCase() + ". Les cuento lo que necesito: ") + '" target="_blank" rel="noopener">Cotizar</a></li>').join("");
 let modo = "unico";
 
