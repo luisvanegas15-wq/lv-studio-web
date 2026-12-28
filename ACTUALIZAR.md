@@ -6,6 +6,7 @@ La web está lista para producción. Para cambios mensuales no hace falta redise
 | --- | --- | --- |
 | Precios, planes o lo que incluye cada plan | `index.html`, bloque `const PLANES = [...]` | Los valores `p`, `renov`, `ini`, `cuota` y la lista `inc` |
 | Extras (link en bio, correo completo) | `index.html`, bloque `const EXTRAS = [...]` | `p`, `nota` y la descripción `d` |
+| Funciones a la medida («¿Necesitas algo más?») | `index.html`, bloque `const AMEDIDA = [...]` | Nombre `id` y descripción `d` |
 | Textos de pago único / mensual | `index.html`, bloque `const TXT = {...}` | `modo` y `legal` |
 | Número de WhatsApp | `const WHATSAPP` en `index.html` y en cada demo | El número con 57 adelante |
 | Preguntas frecuentes | `index.html`, sección `id="faq"` | Un bloque `<details>` por pregunta |

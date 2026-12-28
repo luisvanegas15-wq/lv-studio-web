@@ -344,6 +344,11 @@ posthog.register({app:'LV-Studio-Web'});
       <p>Agrégalos a cualquier plan o pídelos solos.</p>
     </div>
     <ul class="extras" id="extras"></ul>
+    <div class="extras-head" id="algo-mas">
+      <h3>¿Necesitas algo más?</h3>
+      <p>Si tu proyecto pide funciones que no están en los planes, también las hacemos. Antes de empezar te decimos cuánto cuesta y cuánto tarda.</p>
+    </div>
+    <ul class="extras" id="amedida"></ul>
     <p class="accept">Antes de empezar, <a class="link" href="contratar.html">firma tu aceptación en línea</a>. Al contratar aceptas los <a class="link" href="terminos.html">términos y condiciones</a> y la <a class="link" href="privacidad.html">política de privacidad</a>. En el plan mensual, la permanencia y lo que pagas si terminas antes están explicados en los términos.</p>
   </div>
 </section>
@@ -544,6 +549,16 @@ function pintarExtras(){
   });
 }
 pintarExtras();
+// ===== A LA MEDIDA (se cotiza según el proyecto) =====
+const AMEDIDA = [
+  {id:"Tienda online", d:"Catálogo con carrito, pedidos y pago en línea. La pasarela de pagos cobra su propia comisión por venta."},
+  {id:"Área de clientes", d:"Cada cliente entra con su correo y contraseña para ver sus documentos, citas o pedidos."},
+  {id:"Panel para administrar", d:"Cambias tú mismo productos, precios y fotos desde el celular, sin pedirnos cada cambio."},
+  {id:"Integraciones", d:"Conectamos tu web con las herramientas que ya usas, como Google Sheets, tu correo o tu app de LV Studio."}
+];
+document.getElementById("amedida").innerHTML = AMEDIDA.map(x =>
+  '<li><h4>' + x.id + '</h4><p>' + x.d + '</p><div class="xp">A tu medida<small>Se cotiza según tu proyecto</small></div>' +
+  '<a class="btn btn--secondary" href="' + wa("Hola LV Studio, quiero cotizar para mi página: " + x.id.toUpperCase() + ". Les cuento lo que necesito: ") + '" target="_blank" rel="noopener">Cotizar</a></li>').join("");
 let modo = "unico";
 
 function pintarPlanes(){
