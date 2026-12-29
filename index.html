@@ -387,6 +387,18 @@ details p { padding-bottom: var(--space-lg); color: var(--color-ink-2); }
      },
      {
       "@type": "Offer",
+      "name": "Premium a la medida, pago único",
+      "description": "Todo lo del plan Pro y un efecto interactivo diseñado para el negocio. Desde $2.500.000. Entrega en 15 a 20 días hábiles.",
+      "priceCurrency": "COP",
+      "priceSpecification": {
+       "@type": "PriceSpecification",
+       "minPrice": 2500000,
+       "priceCurrency": "COP"
+      },
+      "url": "https://webs.lvstudioapps.com/demo-spa"
+     },
+     {
+      "@type": "Offer",
       "name": "Link en bio con QR",
       "description": "Una mini página con todos tus enlaces (WhatsApp, redes, ubicación, catálogo) para la bio de Instagram y TikTok, más un código QR listo para imprimir en tu local o en tus tarjetas.",
       "price": 80000,
@@ -438,7 +450,15 @@ details p { padding-bottom: var(--space-lg); color: var(--color-ink-2); }
      "name": "¿Cuánto cuesta una página web para mi negocio?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "En pago único: Presencia $350.000, Negocio $650.000 y Pro con agenda $1.200.000, con dominio propio incluido el primer año. En plan mensual con cambios: Presencia con inicial de $150.000 y $49.900 al mes, Negocio con inicial de $250.000 y $79.900 al mes y Pro con agenda con inicial de $350.000 y $119.900 al mes, con permanencia de 12 meses. Son precios en pesos colombianos."
+      "text": "En pago único: Presencia $350.000, Negocio $650.000 y Pro con agenda $1.200.000, con dominio propio incluido el primer año. En plan mensual con cambios: Presencia con inicial de $150.000 y $49.900 al mes, Negocio con inicial de $250.000 y $79.900 al mes y Pro con agenda con inicial de $350.000 y $119.900 al mes, con permanencia de 12 meses. La versión Premium a la medida va desde $2.500.000 en pago único. Son precios en pesos colombianos."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "¿Qué incluye el Premium a la medida?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Todo lo del plan Pro y un efecto interactivo diseñado para tu negocio, como el agua de la demo del spa. Va desde $2.500.000 en pago único, se entrega en 15 a 20 días hábiles y desde el segundo año pagas $150.000 de renovación. El valor final te lo confirmamos por WhatsApp antes de empezar."
      }
     },
     {
@@ -454,7 +474,7 @@ details p { padding-bottom: var(--space-lg); color: var(--color-ink-2); }
      "name": "¿Cuánto tarda mi página?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Presencia: 3 días hábiles. Negocio: 5 a 7 días hábiles. Pro con agenda: 7 a 10 días hábiles. El tiempo empieza cuando recibimos todo tu material y el pago inicial. El dominio propio tarda de 24 a 48 horas en activarse; mientras tanto ves tu web en un enlace de prueba."
+      "text": "Presencia: 3 días hábiles. Negocio: 5 a 7 días hábiles. Pro con agenda: 7 a 10 días hábiles. Premium a la medida: 15 a 20 días hábiles. El tiempo empieza cuando recibimos todo tu material y el pago inicial. El dominio propio tarda de 24 a 48 horas en activarse; mientras tanto ves tu web en un enlace de prueba."
      }
     },
     {
@@ -697,7 +717,7 @@ posthog.register({app:'LV-Studio-Web'});
           <div class="plan-name">Premium a la medida, desde $2.500.000</div>
           <h3>Spa</h3>
           <p>Toca el agua y hace ondas. Al bajar, la piscina cambia de color con cada temperatura.</p>
-          <p>Incluye todo lo del plan Pro y un efecto hecho para tu negocio. Pago único; desde el 2.º año, $150.000 al año.</p>
+          <p>Incluye todo lo del plan Pro y un efecto hecho para tu negocio. Pago único; desde el 2.º año, $150.000 al año. Entrega en 15 a 20 días hábiles.</p>
           <p><a class="link" href="demo-spa.html">Ver la demo de spa</a></p>
         </figcaption>
       </figure>
@@ -757,9 +777,10 @@ posthog.register({app:'LV-Studio-Web'});
   <div class="container faq-grid">
     <h2>Preguntas frecuentes</h2>
     <div class="faq">
-      <!-- precios:inicio --><details><summary>¿Cuánto cuesta una página web para mi negocio?</summary><p>En pago único: Presencia $350.000, Negocio $650.000 y Pro con agenda $1.200.000, con dominio propio incluido el primer año. En plan mensual con cambios: Presencia con inicial de $150.000 y $49.900 al mes, Negocio con inicial de $250.000 y $79.900 al mes y Pro con agenda con inicial de $350.000 y $119.900 al mes, con permanencia de 12 meses. Son precios en pesos colombianos.</p></details><!-- precios:fin -->
+      <!-- precios:inicio --><details><summary>¿Cuánto cuesta una página web para mi negocio?</summary><p>En pago único: Presencia $350.000, Negocio $650.000 y Pro con agenda $1.200.000, con dominio propio incluido el primer año. En plan mensual con cambios: Presencia con inicial de $150.000 y $49.900 al mes, Negocio con inicial de $250.000 y $79.900 al mes y Pro con agenda con inicial de $350.000 y $119.900 al mes, con permanencia de 12 meses. La versión Premium a la medida va desde $2.500.000 en pago único. Son precios en pesos colombianos.</p></details><!-- precios:fin -->
+      <details><summary>¿Qué incluye el Premium a la medida?</summary><p>Todo lo del plan Pro y un efecto interactivo diseñado para tu negocio, como el agua de la demo del spa. Va desde $2.500.000 en pago único, se entrega en 15 a 20 días hábiles y desde el segundo año pagas $150.000 de renovación. El valor final te lo confirmamos por WhatsApp antes de empezar.</p></details>
       <details><summary>¿Qué diferencia hay entre pago único y mensual?</summary><p>En el pago único pagas tu web una vez y desde el segundo año solo la renovación anual (dominio y web en línea); no incluye cambios después de publicada. En el mensual pagas una inicial más baja y una cuota que incluye cambios de textos, fotos, precios y horarios todo el año, con permanencia mínima de 12 meses.</p></details>
-      <details><summary>¿Cuánto tarda mi página?</summary><p>Presencia: 3 días hábiles. Negocio: 5 a 7 días hábiles. Pro con agenda: 7 a 10 días hábiles. El tiempo empieza cuando recibimos todo tu material y el pago inicial. El dominio propio tarda de 24 a 48 horas en activarse; mientras tanto ves tu web en un enlace de prueba.</p></details>
+      <details><summary>¿Cuánto tarda mi página?</summary><p>Presencia: 3 días hábiles. Negocio: 5 a 7 días hábiles. Pro con agenda: 7 a 10 días hábiles. Premium a la medida: 15 a 20 días hábiles. El tiempo empieza cuando recibimos todo tu material y el pago inicial. El dominio propio tarda de 24 a 48 horas en activarse; mientras tanto ves tu web en un enlace de prueba.</p></details>
       <details><summary>¿Mi página tendrá dominio propio?</summary><p>Sí. Todos los planes incluyen un dominio con el nombre de tu negocio, por ejemplo tunegocio.com, a tu nombre. En pago único viene incluido el primer año; en el mensual, mientras el plan esté activo.</p></details>
       <details><summary>¿Y si no tengo fotos o logo?</summary><p>No hay problema. Podemos usar imágenes de bancos gratuitos y escribir el nombre de tu negocio con una tipografía bonita. Igual te recomendamos tomar fotos reales de tu negocio: generan más confianza.</p></details>
       <details><summary>¿Incluye correo con mi dominio?</summary><p>Sí, sin costo extra. Creamos un correo como contacto@tunegocio.com y los mensajes que te envíen llegan directo a tu Gmail. Si quieres también enviar desde ese correo, con app en el celular y hasta 5 buzones, pide el extra <b>Correo empresarial completo</b>.</p></details>

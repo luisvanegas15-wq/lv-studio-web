@@ -12,7 +12,7 @@ const num = t => Number(t.replace(/\D/g, ""));
 poner("planes", PLANES.map(p => `<div class="plan${p.pro ? " pro" : ""}"><h3>${p.id}</h3>${p.pro ? '<div class="best">El más completo</div>' : ""}<div class="p">${p.unico.p} <small>COP</small></div><div class="p2">Pago único<br>Desde el 2.º año <b>${p.unico.renov}</b></div><div class="time"><b>${p.tiempo}</b><br>desde que recibimos tu material completo</div><ul>${p.inc.map(i => `<li>${i}</li>`).join("")}<li class="no">Cambios después de publicar (se cotizan aparte)</li></ul></div>`).join(""));
 
 const y = l => l.slice(0, -1).join(", ") + " y " + l.at(-1);
-poner("precios", `<details><summary>¿Cuánto cuesta una página web para mi negocio?</summary><p>En pago único: ${y(PLANES.map(p => `${p.id}, ${p.unico.p}`)).replace(/, (\$)/g, " $1")}, con dominio propio incluido el primer año. En plan mensual con cambios: ${y(PLANES.map(p => `${p.id} con inicial de ${p.mensual.ini} y ${p.mensual.cuota} al mes`))}, con permanencia de 12 meses. Son precios en pesos colombianos.</p></details>`);
+poner("precios", `<details><summary>¿Cuánto cuesta una página web para mi negocio?</summary><p>En pago único: ${y(PLANES.map(p => `${p.id}, ${p.unico.p}`)).replace(/, (\$)/g, " $1")}, con dominio propio incluido el primer año. En plan mensual con cambios: ${y(PLANES.map(p => `${p.id} con inicial de ${p.mensual.ini} y ${p.mensual.cuota} al mes`))}, con permanencia de 12 meses. La versión Premium a la medida va desde $2.500.000 en pago único. Son precios en pesos colombianos.</p></details>`);
 
 const limpio = t => t.replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
 const faq = [...html.slice(html.indexOf('id="faq"')).split("</section>")[0].matchAll(/<summary>([\s\S]*?)<\/summary>\s*<p>([\s\S]*?)<\/p>/g)].map(m => [limpio(m[1]), limpio(m[2])]);
@@ -32,6 +32,7 @@ const datos = { "@context": "https://schema.org", "@graph": [
       ...PLANES.map(p => oferta(`Plan ${p.id}, pago único`, p.inc.join(". ") + ". " + p.tiempo + ".", num(p.unico.p))),
       ...PLANES.map(p => { const { price, ...o } = oferta(`Plan ${p.id}, mensual con cambios`, `Inicial de ${p.mensual.ini} y cuota de ${p.mensual.cuota} al mes. ${p.mensual.cambios}. Permanencia de 12 meses.`, 0);
         return { ...o, priceSpecification: [{ "@type": "PriceSpecification", name: "Inicial", price: num(p.mensual.ini), priceCurrency: "COP" }, { "@type": "UnitPriceSpecification", name: "Cuota mensual", price: num(p.mensual.cuota), priceCurrency: "COP", unitCode: "MON" }] }; }),
+      { "@type": "Offer", name: "Premium a la medida, pago único", description: "Todo lo del plan Pro y un efecto interactivo diseñado para el negocio. Desde $2.500.000. Entrega en 15 a 20 días hábiles.", priceCurrency: "COP", priceSpecification: { "@type": "PriceSpecification", minPrice: 2500000, priceCurrency: "COP" }, url: U + "demo-spa" },
       ...EXTRAS.map(x => oferta(x.id, x.d, num(x.p))),
       ...AMEDIDA.map(x => ({ "@type": "Offer", name: x.id + " (a la medida)", description: x.d + " Se cotiza según el proyecto.", url: U + "#algo-mas" }))
     ] } },

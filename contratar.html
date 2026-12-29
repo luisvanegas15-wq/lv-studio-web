@@ -109,7 +109,7 @@ posthog.register({app:'LV-Studio-Web'});
           <div class="field"><label for="whatsapp">WhatsApp</label><input id="whatsapp" name="whatsapp" type="tel" autocomplete="tel" inputmode="tel" required minlength="7" maxlength="20"><span class="err" id="whatsapp-err"></span></div>
           <div class="field"><label for="correo">Correo</label><input id="correo" name="correo" type="email" autocomplete="email" required maxlength="120"><span class="err" id="correo-err"></span></div>
           <div class="field"><label for="plan">Plan</label>
-            <select id="plan" name="plan" required><option value="">Elige un plan</option><option>Presencia</option><option>Negocio</option><option>Pro con agenda</option></select>
+            <select id="plan" name="plan" required><option value="">Elige un plan</option><option>Presencia</option><option>Negocio</option><option>Pro con agenda</option><option>Premium a la medida</option></select>
             <span class="err" id="plan-err"></span></div>
         </div>
       </fieldset>
@@ -120,6 +120,7 @@ posthog.register({app:'LV-Studio-Web'});
           <label class="radio"><input type="radio" name="modalidad" value="Pago único" checked> Pago único</label>
           <label class="radio"><input type="radio" name="modalidad" value="Mensual con cambios"> Mensual con cambios</label>
         </div>
+        <p id="premium-nota" style="margin-top: var(--space-sm)" hidden>El Premium a la medida es solo de pago único. El valor final y el efecto que vas a recibir quedan confirmados por WhatsApp antes de que pagues.</p>
       </fieldset>
 
       <fieldset>
@@ -177,7 +178,7 @@ posthog.register({app:'LV-Studio-Web'});
 const SUPABASE_URL = "https://dpyaydojbnycnnvnzdjv.supabase.co"; // proyecto Academia-LV (el mismo de las reseñas)
 const SUPABASE_KEY = "sb_publishable_7LiTxG5I2-4_dH-3bxcX1A_vfKOVdmj";
 const WHATSAPP = "573187179215";
-const VERSION = "Términos del servicio de páginas web, vigentes desde el 7 de diciembre de 2026";
+const VERSION = "Términos del servicio de páginas web, vigentes desde el 28 de diciembre de 2026";
 const $ = id => document.getElementById(id);
 const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 
@@ -187,7 +188,14 @@ if (qs.get("plan")) $("plan").value = qs.get("plan");
 if (qs.get("modo") === "mensual") document.querySelector('input[value="Mensual con cambios"]').checked = true;
 const modalidad = () => document.querySelector('input[name="modalidad"]:checked').value;
 function syncPerm(){ $("perm-row").hidden = modalidad() !== "Mensual con cambios"; if ($("perm-row").hidden) $("permanencia").checked = false; }
-document.querySelectorAll('input[name="modalidad"]').forEach(r => r.addEventListener("change", syncPerm)); syncPerm();
+document.querySelectorAll('input[name="modalidad"]').forEach(r => r.addEventListener("change", syncPerm));
+// El Premium solo se contrata en pago único
+function syncPlan(){
+  const premium = $("plan").value === "Premium a la medida", mensual = document.querySelector('input[value="Mensual con cambios"]');
+  if (premium && mensual.checked) document.querySelector('input[value="Pago único"]').checked = true;
+  mensual.disabled = premium; mensual.closest("label").hidden = premium; $("premium-nota").hidden = !premium; syncPerm();
+}
+$("plan").addEventListener("change", syncPlan); syncPlan();
 
 // Términos completos, leídos de terminos.html (una sola fuente)
 let termsText = [];
@@ -237,6 +245,7 @@ function buildPdf(data){
   [["Nombre", data.nombre], ["Cédula o NIT", data.documento], ["Negocio", data.negocio], ["WhatsApp", data.whatsapp], ["Correo", data.correo], ["Plan", data.plan], ["Modalidad", data.modalidad]].forEach(([k, v]) => text(k + ": " + v, 10));
   y += 3; text("Declaraciones", 12, true);
   text("[X] Leí y acepto los términos y condiciones (" + VERSION + ").", 10);
+  if (data.plan === "Premium a la medida") text("El valor final y el efecto interactivo del Premium a la medida son los confirmados por escrito por WhatsApp antes del pago inicial.", 10);
   if (data.modalidad === "Mensual con cambios") text("[X] Acepto de forma expresa la permanencia mínima de 12 meses del plan mensual, a cambio de una inicial más baja; si termino antes, pago solo la parte proporcional del descuento de la inicial.", 10);
   text("[X] Autorizo a LV Studio a tratar mis datos según su política de privacidad (Ley 1581 de 2012).", 10);
   y += 3; text("Firma del cliente", 12, true); need(42);

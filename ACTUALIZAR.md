@@ -5,7 +5,7 @@ La web está lista para producción. Para cambios mensuales no hace falta redise
 | Qué quieres cambiar | Dónde está | Qué se edita |
 | --- | --- | --- |
 | Precios, planes o lo que incluye cada plan | `index.html`, bloque `const PLANES = [...]` | Los valores `p`, `renov`, `ini`, `cuota` y la lista `inc` |
-| Precio de la versión premium | `index.html`, sección `id="portafolio"`, y el pie de `demo-spa.html` | El valor «desde $2.500.000» en los dos lugares |
+| Precio de la versión premium | `index.html`, sección `id="portafolio"`, pregunta del Premium, pie de `demo-spa.html`, `terminos.html` y `herramientas/datos-google.mjs` | Busca «2.500.000» y cámbialo en todos |
 | Extras (link en bio, correo completo) | `index.html`, bloque `const EXTRAS = [...]` | `p`, `nota` y la descripción `d` |
 | Funciones a la medida («¿Necesitas algo más?») | `index.html`, bloque `const AMEDIDA = [...]` | Nombre `id` y descripción `d` |
 | Textos de pago único / mensual | `index.html`, bloque `const TXT = {...}` | `modo` y `legal` |
