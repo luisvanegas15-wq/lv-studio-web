@@ -170,7 +170,8 @@ h1, h2, h3 { text-transform: uppercase; color: var(--color-ink); line-height: 1.
 .demo h3 { font-size: var(--text-section); }
 .demo:not(.demo--case) h3 { font-size: var(--text-2xl); }
 .demo p { max-width: 48ch; }
-@media (max-width: 60rem) { .demos { grid-template-columns: minmax(0, 1fr); } .demo--case { grid-row: auto; } }
+.demo.demo--premium { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-md) var(--gap-columns); align-items: end; }
+@media (max-width: 60rem) { .demos, .demo.demo--premium { grid-template-columns: minmax(0, 1fr); } .demo--case { grid-row: auto; } }
 
 /* material */
 .need { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gap-columns); border-top: var(--rule-hair) solid var(--color-rule); }
@@ -660,7 +661,7 @@ posthog.register({app:'LV-Studio-Web'});
   <div class="container">
     <div class="head">
       <h2>Mira cómo quedaría</h2>
-      <p>Demos reales, una por cada plan. Ábrelas desde tu celular.</p>
+      <p>Una demo por cada plan y una premium hecha a la medida. Ábrelas desde tu celular.</p>
     </div>
     <div class="demos">
       <figure class="demo demo--case">
@@ -688,6 +689,15 @@ posthog.register({app:'LV-Studio-Web'});
           <h3>Restaurante</h3>
           <p>Menú, galería, ubicación en el mapa y formulario de reservas.</p>
           <p><a class="link" href="demo-restaurante.html">Ver la demo de restaurante</a></p>
+        </figcaption>
+      </figure>
+      <figure class="demo demo--premium">
+        <a class="shot" href="demo-spa.html" aria-label="Abrir la demo premium de spa"><img src="images/demos/spa.jpg" width="1440" height="900" alt="Página de ejemplo de un spa con una piscina de baldosas que hace ondas al tocarla" loading="lazy"></a>
+        <figcaption>
+          <div class="plan-name">Premium a la medida, se cotiza aparte</div>
+          <h3>Spa</h3>
+          <p>Toca el agua y hace ondas. Al bajar, la piscina cambia de color con cada temperatura.</p>
+          <p><a class="link" href="demo-spa.html">Ver la demo de spa</a></p>
         </figcaption>
       </figure>
     </div>
