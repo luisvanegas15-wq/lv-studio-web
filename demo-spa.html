@@ -45,26 +45,28 @@ h1, h2, h3 { font-weight: var(--display-weight); letter-spacing: var(--tracking-
 /* the pool: one canvas stays put while hero and temperatures pass over it */
 .pool { position: relative; isolation: isolate; background-color: var(--color-pool); background-image: linear-gradient(var(--color-pool-line) 3px, transparent 3px), linear-gradient(90deg, var(--color-pool-line) 3px, transparent 3px); background-size: 64px 64px; touch-action: pan-y; }
 .agua-marco { position: absolute; inset: 0; z-index: -1; }
-#agua { position: sticky; top: 0; display: block; width: 100%; height: 100vh; height: 100lvh; opacity: 0; }
+/* se pasa 96px por arriba y por abajo: en iPhone el agua llega detrás de la hora y de la barra de Safari */
+#agua { position: sticky; top: -96px; display: block; width: 100%; height: calc(100vh + 192px); height: calc(100lvh + 192px); max-height: 100%; opacity: 0; }
 #agua.listo { opacity: 1; }
 .nav { display: flex; align-items: center; justify-content: space-between; gap: var(--space-md); min-height: 88px; }
 .brand { font: 800 var(--text-xl)/1 var(--font-display); letter-spacing: var(--tracking-display); text-decoration: none; white-space: nowrap; }
 .nav .btn { min-height: 44px; }
-.hero { display: flex; flex-direction: column; min-height: calc(100svh - 40px); }
-.hero-text { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; padding-bottom: var(--space-3xl); }
+.hero { display: flex; flex-direction: column; }
+.hero-text { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; padding-block: var(--space-3xl) var(--space-2xl); }
 .hero h1 { max-width: 9ch; font-size: clamp(3.75rem, 11.5vw, 11rem); line-height: 0.88; letter-spacing: -0.05em; }
 .hero-base { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--space-lg); margin-top: var(--space-xl); }
 .hero .lead { max-width: 30ch; font-size: var(--text-lead); font-weight: 600; line-height: 1.35; }
 .actions { display: flex; flex-wrap: wrap; gap: var(--space-sm); }
 
-.etapa { display: flex; align-items: center; min-height: 100svh; padding-block: var(--space-2xl); }
+/* cada temperatura mide lo que mide su contenido */
+.etapa { padding-block: var(--space-2xl); }
 .etapa .container { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); align-items: end; gap: var(--gap-columns); }
 .etapa:nth-of-type(even) .container { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); }
 .etapa:nth-of-type(even) .grado { order: 2; text-align: right; }
-.grado { font: 800 clamp(11rem, 36vw, 34rem)/0.76 var(--font-display); letter-spacing: -0.045em; font-variant-numeric: tabular-nums; }
+.grado { font: 800 clamp(9rem, 26vw, 24rem)/0.76 var(--font-display); letter-spacing: -0.045em; font-variant-numeric: tabular-nums; }
 .etapa h2 { font-size: var(--text-section); }
 .etapa p { margin-top: var(--space-sm); max-width: 32ch; font-size: var(--text-lg); font-weight: 600; line-height: 1.4; }
-.pausa { position: sticky; bottom: var(--space-md); display: block; width: max-content; min-height: 44px; margin: 0 0 var(--space-md) var(--gutter); padding: 0 var(--space-md); border: 0; border-radius: var(--radius-pill); background: var(--color-paper); color: var(--color-ink); font: 600 var(--text-sm)/1 var(--font-body); cursor: pointer; }
+.pausa { min-height: 52px; padding: 0 var(--space-md); border: 0; border-radius: var(--radius-pill); background: var(--color-paper); color: var(--color-ink); font: 600 var(--text-sm)/1 var(--font-body); cursor: pointer; }
 .pausa:hover { background: var(--color-paper-2); }
 .pausa:active { transform: translateY(1px); }
 .pausa:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
@@ -120,13 +122,14 @@ legend { padding: 0; margin-bottom: var(--space-sm); font-weight: 700; }
 
 @media (max-width: 60rem) {
   .reserva, .antes .container, .visita .container { grid-template-columns: minmax(0, 1fr); }
-  .etapa .container, .etapa:nth-of-type(even) .container { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
+  .etapa .container, .etapa:nth-of-type(even) .container { grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); }
+  .etapa { padding-block: var(--space-xl); }
   .etapa:nth-of-type(even) .grado { order: 0; text-align: left; }
-  .grado { font-size: clamp(11rem, 54vw, 26rem); }
-  .hero-text { padding-bottom: var(--space-md); }
-  .hero { min-height: calc(100svh - 72px); }
+  .grado { font-size: clamp(8rem, 42vw, 18rem); }
+  .hero-text { padding-block: var(--space-3xl) var(--space-xl); }
+  .section { padding-block: var(--space-2xl); }
+  .reserva { margin-top: var(--space-lg); gap: var(--space-xl); }
   .mapa { height: 320px; }
-  .pausa { margin-left: auto; margin-right: var(--gutter); }
 }
 </style>
 <!-- PostHog analytics (LV Studio) - modo normal -->
@@ -153,7 +156,7 @@ posthog.register({app:'LV-Studio-Web'});
       <h1>Baja despacio al agua</h1>
       <div class="hero-base">
         <p class="lead">Un spa de cuatro temperaturas en Palmira. Toca el agua mientras decides.</p>
-        <div class="actions"><a class="btn btn--primary" href="#reserva">Reservar mi hora</a></div>
+        <div class="actions"><a class="btn btn--primary" href="#reserva">Reservar mi hora</a><button class="pausa" id="pausa" type="button" hidden>Detener el agua</button></div>
       </div>
     </div>
   </header>
@@ -175,7 +178,6 @@ posthog.register({app:'LV-Studio-Web'});
     <div><h2>Patio de reposo</h2><p>Hamaca, infusión y veinte minutos sin celular.</p></div>
   </div></section>
 
-  <button class="pausa" id="pausa" type="button" hidden>Detener el agua</button>
 </div>
 
 <section class="section" id="reserva">
