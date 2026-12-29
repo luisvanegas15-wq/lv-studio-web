@@ -313,7 +313,7 @@ details p { padding-bottom: var(--space-lg); color: var(--color-ink-2); }
      {
       "@type": "Offer",
       "name": "Plan Pro con agenda, pago único",
-      "description": "Todo lo del plan Negocio. Agenda de citas en línea. Horas ocupadas bloqueadas en tiempo real. Panel privado para administrar reservas. Confirmación por WhatsApp. Capacitación de uso. Entrega en 7 a 10 días hábiles.",
+      "description": "Todo lo del plan Negocio. Agenda de citas en línea. Horas ocupadas bloqueadas en tiempo real. Panel privado para administrar reservas. Confirmación por WhatsApp. Estadísticas de visitas en un enlace privado. Capacitación de uso. Entrega en 7 a 10 días hábiles.",
       "price": 1200000,
       "priceCurrency": "COP",
       "url": "https://webs.lvstudioapps.com/#planes"
@@ -639,7 +639,7 @@ posthog.register({app:'LV-Studio-Web'});
       <button class="tg" data-m="mensual" type="button">Mensual con cambios</button>
     </div>
     <p class="mode-txt" id="modeTxt"></p>
-    <div class="plans" id="plans"><!-- planes:inicio --><div class="plan"><h3>Presencia</h3><div class="p">$350.000 <small>COP</small></div><div class="p2">Pago único<br>Desde el 2.º año <b>$90.000/año</b></div><div class="time"><b>Entrega en 3 días hábiles</b><br>desde que recibimos tu material completo</div><ul><li>Hasta 3 secciones (inicio, servicios y contacto)</li><li>Diseño para celular</li><li>Botón de WhatsApp</li><li>Dominio propio (tunegocio.com)</li><li>Correo con tu dominio que llega a tu Gmail</li><li>SEO básico: aparece en Google y Google Maps</li><li class="no">Cambios después de publicar (se cotizan aparte)</li></ul></div><div class="plan"><h3>Negocio</h3><div class="p">$650.000 <small>COP</small></div><div class="p2">Pago único<br>Desde el 2.º año <b>$90.000/año</b></div><div class="time"><b>Entrega en 5 a 7 días hábiles</b><br>desde que recibimos tu material completo</div><ul><li>Hasta 6 secciones</li><li>Servicios, menú, galería o catálogo</li><li>Mapa y formulario de reservas</li><li>Dominio propio y correo con tu dominio</li><li>SEO básico: aparece en Google y Google Maps</li><li class="no">Cambios después de publicar (se cotizan aparte)</li></ul></div><div class="plan pro"><h3>Pro con agenda</h3><div class="best">El más completo</div><div class="p">$1.200.000 <small>COP</small></div><div class="p2">Pago único<br>Desde el 2.º año <b>$150.000/año</b></div><div class="time"><b>Entrega en 7 a 10 días hábiles</b><br>desde que recibimos tu material completo</div><ul><li>Todo lo del plan Negocio</li><li>Agenda de citas en línea</li><li>Horas ocupadas bloqueadas en tiempo real</li><li>Panel privado para administrar reservas</li><li>Confirmación por WhatsApp</li><li>Capacitación de uso</li><li class="no">Cambios después de publicar (se cotizan aparte)</li></ul></div><!-- planes:fin --></div>
+    <div class="plans" id="plans"><!-- planes:inicio --><div class="plan"><h3>Presencia</h3><div class="p">$350.000 <small>COP</small></div><div class="p2">Pago único<br>Desde el 2.º año <b>$90.000/año</b></div><div class="time"><b>Entrega en 3 días hábiles</b><br>desde que recibimos tu material completo</div><ul><li>Hasta 3 secciones (inicio, servicios y contacto)</li><li>Diseño para celular</li><li>Botón de WhatsApp</li><li>Dominio propio (tunegocio.com)</li><li>Correo con tu dominio que llega a tu Gmail</li><li>SEO básico: aparece en Google y Google Maps</li><li class="no">Cambios después de publicar (se cotizan aparte)</li></ul></div><div class="plan"><h3>Negocio</h3><div class="p">$650.000 <small>COP</small></div><div class="p2">Pago único<br>Desde el 2.º año <b>$90.000/año</b></div><div class="time"><b>Entrega en 5 a 7 días hábiles</b><br>desde que recibimos tu material completo</div><ul><li>Hasta 6 secciones</li><li>Servicios, menú, galería o catálogo</li><li>Mapa y formulario de reservas</li><li>Dominio propio y correo con tu dominio</li><li>SEO básico: aparece en Google y Google Maps</li><li class="no">Cambios después de publicar (se cotizan aparte)</li></ul></div><div class="plan pro"><h3>Pro con agenda</h3><div class="best">El más completo</div><div class="p">$1.200.000 <small>COP</small></div><div class="p2">Pago único<br>Desde el 2.º año <b>$150.000/año</b></div><div class="time"><b>Entrega en 7 a 10 días hábiles</b><br>desde que recibimos tu material completo</div><ul><li>Todo lo del plan Negocio</li><li>Agenda de citas en línea</li><li>Horas ocupadas bloqueadas en tiempo real</li><li>Panel privado para administrar reservas</li><li>Confirmación por WhatsApp</li><li>Estadísticas de visitas en un enlace privado</li><li>Capacitación de uso</li><li class="no">Cambios después de publicar (se cotizan aparte)</li></ul></div><!-- planes:fin --></div>
     <noscript><p class="noscript">Para contratar o ver el plan mensual, escríbenos al WhatsApp 318 717 9215.</p></noscript>
     <div class="legal" id="legal"></div>
     <div class="extras-head">
@@ -825,7 +825,7 @@ const PLANES = [
    inc:["Hasta 6 secciones","Servicios, menú, galería o catálogo","Mapa y formulario de reservas","Dominio propio y correo con tu dominio","SEO básico: aparece en Google y Google Maps"]},
   {id:"Pro con agenda", tiempo:"Entrega en 7 a 10 días hábiles", pro:true,
    unico:{p:"$1.200.000", renov:"$150.000/año"}, mensual:{ini:"$350.000", cuota:"$119.900", cambios:"Hasta 6 cambios al mes y soporte de la agenda"},
-   inc:["Todo lo del plan Negocio","Agenda de citas en línea","Horas ocupadas bloqueadas en tiempo real","Panel privado para administrar reservas","Confirmación por WhatsApp","Capacitación de uso"]}
+   inc:["Todo lo del plan Negocio","Agenda de citas en línea","Horas ocupadas bloqueadas en tiempo real","Panel privado para administrar reservas","Confirmación por WhatsApp","Estadísticas de visitas en un enlace privado","Capacitación de uso"]}
 ];
 const TXT = {
   unico:{
@@ -902,5 +902,6 @@ document.querySelectorAll('[data-wa]').forEach(el => {
 });
 </script>
 <script src="selector.js"></script>
+<script src="visitas.js" defer></script>
 </body>
 </html>

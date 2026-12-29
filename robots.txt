@@ -1,6 +1,7 @@
 User-agent: *
 Allow: /
 Disallow: /admin-contratos.html
+Disallow: /admin-estadisticas.html
 Disallow: /admin-material.html
 Disallow: /contratar.html
 Disallow: /material.html

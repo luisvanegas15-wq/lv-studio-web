@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="only light">
+<meta name="darkreader-lock">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Estadísticas de tu página · LV Studio</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="legal.css">
+<style>
+.doc .container { max-width: calc(60rem + 2 * var(--gutter)); }
+.tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: var(--space-xl); border-top: var(--rule-bar) solid var(--color-ink); border-bottom: var(--rule-hair) solid var(--color-rule); }
+.tile { padding: var(--space-lg) var(--space-lg) var(--space-lg) 0; }
+.tile + .tile { padding-left: var(--space-lg); border-left: var(--rule-hair) solid var(--color-rule); }
+.tile .l { font-weight: 600; color: var(--color-ink); }
+.tile .v { margin-top: var(--space-2xs); font-size: var(--text-3xl); font-weight: 600; line-height: 1.1; color: var(--color-ink); }
+.tile .c { margin-top: var(--space-2xs); font-size: var(--text-sm); color: var(--color-muted); }
+.blk { margin-top: var(--space-2xl); }
+.blk h2 { margin: 0; }
+.blk > p { margin-top: var(--space-2xs); color: var(--color-ink-2); }
+.plot { position: relative; margin-top: var(--space-md); min-height: 220px; }
+.plot svg { width: 100%; }
+.plot .bar { fill: var(--color-ink); }
+.plot .on .bar { fill: var(--color-accent-text); }
+.plot .hit { fill: transparent; }
+.plot .gl { stroke: var(--color-rule); stroke-width: 1; }
+.plot text { fill: var(--color-muted); font: 400 13px var(--font-body); }
+.tip { position: absolute; top: 0; z-index: 2; padding: 4px var(--space-xs); background: var(--color-ink); color: var(--color-paper); font-size: var(--text-sm); line-height: 1.4; white-space: nowrap; pointer-events: none; }
+.doc ul.src { display: grid; gap: var(--space-sm); margin: var(--space-md) 0 0; padding: 0; list-style: none; }
+.src li { display: grid; grid-template-columns: minmax(0, 9rem) minmax(0, 1fr) auto; gap: var(--space-sm); align-items: center; color: var(--color-ink); }
+.src i { display: block; min-width: 3px; height: 14px; border-radius: 0 4px 4px 0; background: var(--color-ink); }
+.src span:last-child { font-variant-numeric: tabular-nums; }
+details { margin-top: var(--space-2xl); border-block: var(--rule-hair) solid var(--color-rule); }
+summary { padding-block: var(--space-sm); font-weight: 600; color: var(--color-ink); cursor: pointer; }
+summary:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+table { width: 100%; margin-bottom: var(--space-md); border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th, td { padding: var(--space-xs) 0; border-top: var(--rule-hair) solid var(--color-rule); text-align: right; }
+th:first-child, td:first-child { text-align: left; }
+.nota { margin-top: var(--space-xl); max-width: 65ch; font-size: var(--text-sm); color: var(--color-muted); }
+@media (max-width: 40rem) {
+  .tiles { grid-template-columns: minmax(0, 1fr); }
+  .tile, .tile + .tile { padding: var(--space-md) 0; border-left: 0; }
+  .tile + .tile { border-top: var(--rule-hair) solid var(--color-rule); }
+  .src li { grid-template-columns: minmax(0, 8rem) minmax(0, 1fr) auto; }
+}
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Principal">
+  <div class="container">
+    <a href="https://webs.lvstudioapps.com/" class="mark">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><rect class="logo-bg" width="40" height="40" rx="10"/><path class="logo-l" d="M10 9v20h9" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path class="logo-v" d="M21 21l4 5 8-12" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle class="logo-dot" cx="33" cy="30" r="2.6"/></svg>
+      LV Studio
+    </a>
+  </div>
+</nav>
+<main class="doc">
+  <div class="container">
+    <h1 id="tit">Tu página en números</h1>
+    <p class="date" id="sub" role="status">Cargando…</p>
+    <div id="cont" hidden>
+      <div class="tiles" id="tiles"></div>
+      <div class="blk"><h2>Visitas por día</h2><p>Últimos 30 días. Toca una barra para ver el detalle.</p><div class="plot" id="plot"></div></div>
+      <div class="blk"><h2>De dónde llegaron</h2><p id="srcp"></p><ul class="src" id="src"></ul></div>
+      <details><summary>Ver la tabla por día</summary><table><thead><tr><th>Día</th><th>Visitas</th><th>WhatsApp</th></tr></thead><tbody id="tb"></tbody></table></details>
+      <p class="nota">Contamos una visita cada vez que alguien abre tu página; si vuelve más tarde, cuenta otra vez. «Directo» es quien escribió la dirección, usó un código QR o llegó desde una app que no dice de dónde viene. Son cifras aproximadas y no guardan datos de tus visitantes. Este enlace es privado: compártelo solo con quien deba verlo.</p>
+    </div>
+  </div>
+</main>
+<script src="estadisticas.js"></script>
+</body>
+</html>
