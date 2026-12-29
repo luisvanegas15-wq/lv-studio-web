@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<script>if(location.hostname==="luisvanegas15-wq.github.io")location.replace("https://webs.lvstudioapps.com/"+location.pathname.replace(/^\/lv-studio-web\/?/,"")+location.search+location.hash)</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="only light">
+<meta name="darkreader-lock">
+<title>Casa Marea · Demo LV Studio</title>
+<meta name="description" content="Demo premium de LV Studio: página de un spa con agua interactiva y reservas por WhatsApp.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://webs.lvstudioapps.com/demo-spa">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://webs.lvstudioapps.com/demo-spa">
+<meta property="og:title" content="Casa Marea · Demo LV Studio">
+<meta property="og:description" content="Demo premium de LV Studio: página de un spa con agua interactiva y reservas por WhatsApp.">
+<meta property="og:image" content="https://webs.lvstudioapps.com/images/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:locale" content="es_CO">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#8FDDE3">
+<meta name="robots" content="noindex">
+<link rel="preload" href="css/spa/fonts/rethink-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* Hallmark · shape: Descent (one pool, five temperatures) · genre: playful · theme: custom · job: book · idea: "the page is the pool: you go down it and the water changes temperature" · vibe: "bright tiled water, warm, unhurried"
+ * paper: oklch(97% 0.018 205) · accent: oklch(76% 0.17 52) · display: Rethink Sans · body: Hanken Grotesk · hero: full-screen tiled water that ripples under the finger · nav: wordmark and one action over the water · footer: a single closing block · imagery: none, the water is drawn live · signature: water you can touch, tinted by each temperature
+ * axes: light/grotesk-sans/chromatic-orange · posture: committed, the pool is the ground of the first five screens and orange marks only the action · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H5 E4 S4 R4 V5 · weakest: S, any spa could claim calm; led with the four temperatures and their minutes instead */
+@import url("./css/spa/tokens.css");
+@import url("./css/spa/base.css");
+
+h1, h2, h3 { font-weight: var(--display-weight); letter-spacing: var(--tracking-display); line-height: 1; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 var(--space-lg); border: 2px solid transparent; border-radius: var(--radius-pill); font: 700 var(--text-md)/1 var(--font-body); text-decoration: none; white-space: nowrap; cursor: pointer; transition: background-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out); }
+.btn--primary { background: var(--color-accent); color: var(--color-accent-ink); }
+.btn--primary:hover { background: var(--color-accent-hover); }
+.btn--line { border-color: var(--color-ink); color: var(--color-ink); }
+.btn--line:hover { background: var(--color-paper); }
+.btn:active { transform: translateY(2px); }
+.btn:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
+.btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+
+.demo-bar { background: var(--color-ink); color: var(--color-paper); font-size: var(--text-sm); }
+.demo-bar .container { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-2xs) var(--space-sm); padding-block: var(--space-xs); text-align: center; }
+.demo-bar a:focus-visible, .foot a:focus-visible { outline: 2px solid var(--color-paper); outline-offset: 2px; }
+
+/* the pool: one canvas stays put while hero and temperatures pass over it */
+.pool { position: relative; isolation: isolate; background-color: var(--color-pool); background-image: linear-gradient(var(--color-pool-line) 3px, transparent 3px), linear-gradient(90deg, var(--color-pool-line) 3px, transparent 3px); background-size: 64px 64px; touch-action: pan-y; }
+.agua-marco { position: absolute; inset: 0; z-index: -1; }
+#agua { position: sticky; top: 0; display: block; width: 100%; height: 100vh; height: 100lvh; opacity: 0; }
+#agua.listo { opacity: 1; }
+.nav { display: flex; align-items: center; justify-content: space-between; gap: var(--space-md); min-height: 88px; }
+.brand { font: 800 var(--text-xl)/1 var(--font-display); letter-spacing: var(--tracking-display); text-decoration: none; white-space: nowrap; }
+.nav .btn { min-height: 44px; }
+.hero { display: flex; flex-direction: column; min-height: calc(100svh - 40px); }
+.hero-text { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; padding-bottom: var(--space-3xl); }
+.hero h1 { max-width: 9ch; font-size: clamp(3.75rem, 11.5vw, 11rem); line-height: 0.88; letter-spacing: -0.05em; }
+.hero-base { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--space-lg); margin-top: var(--space-xl); }
+.hero .lead { max-width: 30ch; font-size: var(--text-lead); font-weight: 600; line-height: 1.35; }
+.actions { display: flex; flex-wrap: wrap; gap: var(--space-sm); }
+
+.etapa { display: flex; align-items: center; min-height: 100svh; padding-block: var(--space-2xl); }
+.etapa .container { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); align-items: end; gap: var(--gap-columns); }
+.etapa:nth-of-type(even) .container { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); }
+.etapa:nth-of-type(even) .grado { order: 2; text-align: right; }
+.grado { font: 800 clamp(11rem, 36vw, 34rem)/0.76 var(--font-display); letter-spacing: -0.045em; font-variant-numeric: tabular-nums; }
+.etapa h2 { font-size: var(--text-section); }
+.etapa p { margin-top: var(--space-sm); max-width: 32ch; font-size: var(--text-lg); font-weight: 600; line-height: 1.4; }
+.pausa { position: sticky; bottom: var(--space-md); display: block; width: max-content; min-height: 44px; margin: 0 0 var(--space-md) var(--gutter); padding: 0 var(--space-md); border: 0; border-radius: var(--radius-pill); background: var(--color-paper); color: var(--color-ink); font: 600 var(--text-sm)/1 var(--font-body); cursor: pointer; }
+.pausa:hover { background: var(--color-paper-2); }
+.pausa:active { transform: translateY(1px); }
+.pausa:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
+
+/* booking */
+.section { padding-block: var(--section-gap); }
+.section h2 { font-size: var(--text-display); }
+.reserva { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-2xl) var(--space-3xl); margin-top: var(--space-xl); align-items: start; }
+fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+legend { padding: 0; margin-bottom: var(--space-sm); font-weight: 700; }
+.ritual { position: relative; border-top: 2px solid var(--color-ink); }
+.ritual:last-of-type { border-bottom: 2px solid var(--color-ink); }
+.ritual input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.ritual label { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-2xs) var(--space-md); align-items: baseline; padding: var(--space-lg) 0; cursor: pointer; transition: background-color var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out); }
+.ritual b { font: 700 var(--text-2xl)/1.05 var(--font-display); letter-spacing: var(--tracking-display); }
+.ritual .precio { font: 700 var(--text-xl)/1 var(--font-display); font-variant-numeric: tabular-nums; }
+.ritual .que { grid-column: 1 / -1; max-width: 52ch; color: var(--color-muted); }
+.ritual label:hover { background: var(--color-paper-2); }
+.ritual input:checked + label { background: var(--color-pool); padding-inline: var(--space-lg); }
+.ritual input:checked + label .que { color: var(--color-ink); }
+.ritual input:focus-visible + label { outline: 3px solid var(--color-focus); outline-offset: 2px; }
+
+.datos { display: flex; flex-direction: column; gap: var(--space-md); }
+.row2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-md); }
+.field { display: flex; flex-direction: column; gap: var(--space-2xs); font-weight: 600; font-size: var(--text-sm); min-width: 0; }
+.field input, .field select { width: 100%; min-width: 0; min-height: 52px; padding: 0 var(--space-md); border: 2px solid var(--color-ink); border-radius: var(--radius-sm, 12px); background: var(--color-paper); color: var(--color-ink); font: 500 var(--text-md)/1.4 var(--font-body); }
+.field input { -webkit-appearance: none; appearance: none; }
+.field input:hover, .field select:hover { background: var(--color-paper-2); }
+.field input:focus-visible, .field select:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
+.field [aria-invalid="true"] { border-color: var(--color-error); }
+.total { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-md); padding-top: var(--space-md); font-weight: 600; }
+.total output { font: 800 var(--text-3xl)/1 var(--font-display); letter-spacing: var(--tracking-display); font-variant-numeric: tabular-nums; }
+.check { display: flex; gap: var(--space-sm); align-items: flex-start; font-size: var(--text-sm); cursor: pointer; }
+.check input { flex: none; width: 24px; height: 24px; margin: 0; accent-color: var(--color-ink); }
+.check input:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
+.err { min-height: 1.3em; font-size: var(--text-sm); font-weight: 600; color: var(--color-error); }
+.ok { font-weight: 600; color: var(--color-success); }
+
+/* before you come */
+.antes { background: var(--color-paper-2); }
+.antes .container { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-xl) var(--space-3xl); align-items: start; }
+.antes ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: var(--space-lg); }
+.antes li { max-width: 46ch; font-size: var(--text-xl); font-weight: 500; line-height: 1.3; }
+
+.visita .container { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-xl) var(--space-3xl); align-items: end; }
+.visita p { margin-top: var(--space-md); max-width: 34ch; font-size: var(--text-lg); }
+.mapa { display: block; width: 100%; height: 420px; border: 0; border-radius: var(--radius-card); background: var(--color-paper-2); }
+
+.foot { background: var(--color-ink); color: var(--color-paper); padding-block: var(--space-2xl); }
+.foot .container { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: var(--space-lg); }
+.foot .brand { font-size: var(--text-3xl); }
+.foot p { max-width: 46ch; }
+
+@media (max-width: 60rem) {
+  .reserva, .antes .container, .visita .container { grid-template-columns: minmax(0, 1fr); }
+  .etapa .container, .etapa:nth-of-type(even) .container { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
+  .etapa:nth-of-type(even) .grado { order: 0; text-align: left; }
+  .grado { font-size: clamp(11rem, 54vw, 26rem); }
+  .hero-text { padding-bottom: var(--space-md); }
+  .mapa { height: 320px; }
+  .pausa { margin-left: auto; margin-right: var(--gutter); }
+}
+</style>
+<!-- PostHog analytics (LV Studio) - modo normal -->
+<script>
+!function(t,e){var o,n,p,r;e.__SV||(window.posthog&&window.posthog.__loaded)||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags onFeatureFlags onSessionId identify setPersonProperties group resetGroups reset get_distinct_id get_session_id alias set_config startSessionRecording stopSessionRecording captureException opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+posthog.init('phc_wbsKMr3Mfpk6WetAkL3f6s6enkakuzpiB46aPQARQpzi',{api_host:'https://us.i.posthog.com',person_profiles:'identified_only',capture_pageleave:true,disable_session_recording:true,advanced_disable_flags:true,before_send:function(e){var c=function(o,n){if(o&&typeof o==='object'&&n<5)for(var k in o){if(typeof o[k]==='string'){if(/^https?:/i.test(o[k]))o[k]=o[k].split(/[?#]/)[0]}else c(o[k],n+1)}};if(e){c(e.properties,0);c(e.$set,0);c(e.$set_once,0)}return e}});
+posthog.register({app:'LV-Studio-Web'});
+</script>
+</head>
+<body>
+
+<div class="demo-bar"><div class="container"><span>Página de ejemplo de LV Studio, versión premium.</span><a data-wa="Hola LV Studio, vi la demo PREMIUM del spa y quiero una página así para mi negocio.">Quiero una así</a></div></div>
+
+<main>
+<div class="pool" id="inicio">
+  <div class="agua-marco" aria-hidden="true"><canvas id="agua"></canvas></div>
+
+  <header class="hero container" data-agua="inicio">
+    <nav class="nav" aria-label="Principal">
+      <a class="brand" href="#inicio">Casa Marea</a>
+      <a class="btn btn--line" href="#visita">Cómo llegar</a>
+    </nav>
+    <div class="hero-text">
+      <h1>Baja despacio al agua</h1>
+      <div class="hero-base">
+        <p class="lead">Un spa de cuatro temperaturas en Palmira. Toca el agua mientras decides.</p>
+        <div class="actions"><a class="btn btn--primary" href="#reserva">Reservar mi hora</a></div>
+      </div>
+    </div>
+  </header>
+
+  <section class="etapa" data-agua="tibia"><div class="container">
+    <div class="grado" aria-hidden="true">36°</div>
+    <div><h2>Piscina tibia</h2><p>Quince minutos a 36 grados, casi tu propia temperatura.</p></div>
+  </div></section>
+  <section class="etapa" data-agua="fria"><div class="container">
+    <div class="grado" aria-hidden="true">14°</div>
+    <div><h2>Agua fría</h2><p>Un minuto a 14 grados. Entras y sales acompañado.</p></div>
+  </div></section>
+  <section class="etapa" data-agua="vapor"><div class="container">
+    <div class="grado" aria-hidden="true">42°</div>
+    <div><h2>Vapor con eucalipto</h2><p>Diez minutos a 42 grados, con agua para tomar al lado.</p></div>
+  </div></section>
+  <section class="etapa" data-agua="reposo"><div class="container">
+    <div class="grado" aria-hidden="true">26°</div>
+    <div><h2>Patio de reposo</h2><p>Hamaca, infusión y veinte minutos sin celular.</p></div>
+  </div></section>
+
+  <button class="pausa" id="pausa" type="button" hidden>Detener el agua</button>
+</div>
+
+<section class="section" id="reserva">
+  <div class="container">
+    <h2>Arma tu visita</h2>
+    <form class="reserva" id="form" novalidate>
+      <fieldset>
+        <legend>Elige el plan, precio por persona</legend>
+        <div class="ritual"><input type="radio" name="plan" id="p1" value="Circuito de agua" data-precio="85000" checked><label for="p1"><b>Circuito de agua</b><span class="precio">$85.000</span><span class="que">Las cuatro temperaturas, una hora en total.</span></label></div>
+        <div class="ritual"><input type="radio" name="plan" id="p2" value="Circuito y masaje" data-precio="160000"><label for="p2"><b>Circuito y masaje</b><span class="precio">$160.000</span><span class="que">El circuito completo y cincuenta minutos de masaje.</span></label></div>
+        <div class="ritual"><input type="radio" name="plan" id="p3" value="Noche en el agua" data-precio="210000"><label for="p3"><b>Noche en el agua</b><span class="precio">$210.000</span><span class="que">Circuito, masaje y cena ligera. Viernes y sábado.</span></label></div>
+      </fieldset>
+      <div class="datos">
+        <label class="field">Nombre<input id="f-nombre" autocomplete="name" required></label>
+        <div class="row2">
+          <label class="field">Personas<select id="f-personas"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
+          <label class="field">Hora<select id="f-hora"><option>9:00 a. m.</option><option>11:00 a. m.</option><option>2:00 p. m.</option><option>4:00 p. m.</option><option>6:00 p. m.</option></select></label>
+        </div>
+        <label class="field">Fecha<input type="date" id="f-fecha" required></label>
+        <div class="total"><span>Total</span><output id="total" for="p1 p2 p3 f-personas">$170.000</output></div>
+        <label class="check"><input type="checkbox" id="f-acepta"><span>Autorizo el uso de mis datos para gestionar la reserva (Ley 1581 de 2012), según la <a href="privacidad.html" target="_blank" rel="noopener">política de datos</a>.</span></label>
+        <p class="err" id="f-err" role="alert"></p>
+        <button class="btn btn--primary" type="submit">Enviar por WhatsApp</button>
+        <p class="ok" id="ok" role="status" hidden>Se abrió WhatsApp con tu reserva. Solo falta enviarla.</p>
+      </div>
+    </form>
+  </div>
+</section>
+
+<section class="section antes">
+  <div class="container">
+    <h2>Antes de venir</h2>
+    <ul>
+      <li>Trae vestido de baño y sandalias. La toalla y el casillero van incluidos.</li>
+      <li>Llega quince minutos antes para la ducha.</li>
+      <li>Si estás en embarazo o tienes problemas del corazón o de la presión, consulta primero con tu médico.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section visita" id="visita">
+  <div class="container">
+    <div>
+      <h2>Palmira, Valle</h2>
+      <p>Martes a domingo, de 9 de la mañana a 8 de la noche. La dirección es de ejemplo.</p>
+    </div>
+    <iframe class="mapa" src="https://maps.google.com/maps?q=Palmira%2C%20Valle%20del%20Cauca&z=14&output=embed" loading="lazy" title="Mapa de Palmira, Valle del Cauca"></iframe>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="container">
+    <span class="brand">Casa Marea</span>
+    <p>Negocio, precios y horarios de ejemplo. Página creada por <a href="./">LV Studio</a>.</p>
+  </div>
+</footer>
+
+<script src="css/spa/agua.js" defer></script>
+<script>
+// En la demo, todo llega al WhatsApp de LV Studio. Para un cliente, cambia este número.
+const WHATSAPP = "573187179215";
+const wa = t => "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(t);
+document.querySelectorAll('[data-wa]').forEach(el => { el.href = wa(el.dataset.wa); el.target = "_blank"; el.rel = "noopener"; });
+const $ = id => document.getElementById(id), form = $('form');
+const plan = () => form.querySelector('[name=plan]:checked');
+const pesos = n => '$' + n.toLocaleString('es-CO');
+const total = () => plan().dataset.precio * $('f-personas').value;
+form.addEventListener('change', () => { $('total').textContent = pesos(total()); });
+const hoy = new Date(); hoy.setMinutes(hoy.getMinutes() - hoy.getTimezoneOffset());
+const minimo = $('f-fecha').min = hoy.toISOString().slice(0, 10);
+form.addEventListener('submit', e => {
+  e.preventDefault(); $('ok').hidden = true;
+  const nombre = $('f-nombre'), fecha = $('f-fecha'), falla = (el, m) => { $('f-err').textContent = m; el.focus(); };
+  const dia = fecha.value ? new Date(fecha.value + 'T12:00').getDay() : -1;
+  const malaFecha = !fecha.value || fecha.value < minimo ? 'Elige una fecha desde hoy.' : dia === 1 ? 'Los lunes no abrimos. Elige otro día.' : plan().id === 'p3' && dia !== 5 && dia !== 6 ? 'La Noche en el agua es viernes o sábado.' : '';
+  nombre.setAttribute('aria-invalid', !nombre.value.trim()); fecha.setAttribute('aria-invalid', !!malaFecha);
+  if (!nombre.value.trim()) return falla(nombre, 'Escribe tu nombre.');
+  if (malaFecha) return falla(fecha, malaFecha);
+  if (!$('f-acepta').checked) return falla($('f-acepta'), 'Marca la autorización de datos para enviar.');
+  $('f-err').textContent = '';
+  window.open(wa("Hola, quiero reservar en Casa Marea (demo):\nPlan: " + plan().value + "\nNombre: " + nombre.value.trim() + "\nPersonas: " + $('f-personas').value + "\nFecha: " + fecha.value.split('-').reverse().join('/') + "\nHora: " + $('f-hora').value + "\nTotal: " + pesos(total()) + "\nAutorizo el tratamiento de mis datos para esta reserva."), "_blank", "noopener");
+  $('ok').hidden = false;
+});
+</script>
+</body>
+</html>
